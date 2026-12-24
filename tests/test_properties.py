@@ -205,3 +205,20 @@ def test_deny_mode_never_executes_destructive(tmp_path):
     anyio.run(run)
     assert {n for n, _ in executed} == {"read_a", "read_b", "write_a", "write_b"}
     assert len(executed) == 50 * 4
+
+
+def test_non_json_numbers_are_refused_before_approval(tmp_path):
+    """Regression for a Hypothesis finding: {'amount': inf} was approved, then sent upstream as
+    {'amount': None}. The approver must see exactly what executes, so such calls are denied."""
+    cfg = make_cfg(tmp_path, {"read": "allow", "write": "allow", "destructive": "approve"}, [], [])
+    executed: list = []
+    appr = CallbackApprover(lambda req: True)
+
+    async def run():
+        async with GuardProxy(cfg, approver=appr, upstream_overrides={"spy": spy_server(executed)}) as proxy:
+            for bad in (float("inf"), float("-inf"), float("nan")):
+                r = await proxy.call("destroy_a", {"amount": bad})
+                assert r.is_error and "strict JSON" in r.content[0].text
+
+    anyio.run(run)
+    assert executed == [] and appr.requests == []

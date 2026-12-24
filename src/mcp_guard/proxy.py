@@ -9,6 +9,7 @@ needs its own policy before it is safe to pass through.
 
 from __future__ import annotations
 
+import json
 import time
 import uuid
 from contextlib import AsyncExitStack
@@ -25,7 +26,7 @@ from mcp_guard.approval import ApprovalRequest, Approver, make_approver
 from mcp_guard.audit import AuditLog
 from mcp_guard.classifier import ClaudeCliClassifier
 from mcp_guard.config import GuardConfig, Tier
-from mcp_guard.policy import Action, PolicyEngine, ToolInfo, matches_any
+from mcp_guard.policy import Action, Decision, PolicyEngine, ToolInfo, matches_any
 from mcp_guard.sanitizer import Sanitizer
 
 
@@ -158,6 +159,18 @@ class GuardProxy:
         principal = principal or self.cfg.principal
         tool = self.tools.get(name)
         decision = self.policy.decide(tool, name, args, principal_tiers)
+        # Policy and approval must see exactly what the upstream will receive. Values that
+        # have no strict-JSON form (NaN, Infinity) can be rewritten in transit (for example
+        # to null), so refuse them instead of approving one value and sending another.
+        try:
+            json.dumps(args, allow_nan=False)
+        except (TypeError, ValueError):
+            decision = Decision(
+                Action.DENY,
+                decision.tier,
+                ("arguments must be strict JSON (no NaN or Infinity)",),
+                stage="schema",
+            )
         t_policy = time.perf_counter()
         entry: dict[str, Any] = {
             "event": "tool_call",

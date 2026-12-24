@@ -1,0 +1,52 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Kumail786/mcp-guard",
+  "title": "mcp-guard",
+  "description": "Policy proxy for MCP servers: tool tiers, human approval, audit log, injection filter.",
+  "version": "0.1.0",
+  "repository": {
+    "url": "https://github.com/Kumail786/mcp-guard",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "pypi",
+      "registryBaseUrl": "https://pypi.org",
+      "identifier": "mcp-guard",
+      "version": "0.1.0",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "run"
+        },
+        {
+          "type": "named",
+          "name": "--config",
+          "description": "Path to the mcp-guard YAML policy file. It names the upstream MCP server(s) to protect.",
+          "isRequired": true,
+          "format": "filepath",
+          "value": "{config_path}",
+          "variables": {
+            "config_path": {
+              "description": "Path to your guard.yaml",
+              "isRequired": true,
+              "format": "filepath"
+            }
+          }
+        }
+      ],
+      "environmentVariables": [
+        {
+          "name": "MCP_GUARD_AUDIT_KEY",
+          "description": "Optional HMAC key for hashing tool arguments in the audit log. Referenced from the config as ${env:MCP_GUARD_AUDIT_KEY}.",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}
