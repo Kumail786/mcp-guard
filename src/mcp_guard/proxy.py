@@ -45,7 +45,9 @@ class GuardProxy:
     ):
         self.cfg = cfg
         self.policy = PolicyEngine(cfg)
-        self.approver = approver or make_approver(cfg.approval.mode, cfg.approval.timeout_s)
+        self.approver = approver or make_approver(
+            cfg.approval.mode, cfg.approval.timeout_s, cfg.approval.script_path
+        )
         self.audit = audit or AuditLog(cfg.audit.path, cfg.audit.hmac_key, cfg.audit.fsync)
         if sanitizer is None:
             clf = None

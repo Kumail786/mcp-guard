@@ -100,8 +100,9 @@ class RuleConfig(_Strict):
 
 
 class ApprovalConfig(_Strict):
-    mode: Literal["deny", "cli", "auto"] = "deny"
+    mode: Literal["deny", "cli", "auto", "script"] = "deny"
     timeout_s: float = 120.0
+    script_path: str | None = None
 
 
 class LLMClassifierConfig(_Strict):

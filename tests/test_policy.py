@@ -139,3 +139,27 @@ def test_example_config_loads():
     cfg = load_config(p, env={"PAYMENTS_API_KEY": "k1234", "MAIL_API_TOKEN": "t1234"})
     assert set(cfg.upstreams) == {"crm", "payments", "mail"}
     assert "PAYMENTS_API_KEY" not in cfg.upstreams["crm"].env
+
+
+def test_args_match_and_scripted_approver(tmp_path):
+    import json
+
+    import anyio
+
+    from mcp_guard.approval import ApprovalRequest, ScriptedApprover, args_match
+
+    assert args_match({"amount": 29}, {"amount": "29.00"})
+    assert not args_match({"amount": 29}, {"amount": 29.5})
+    assert args_match({"amount": {"gt": 150}}, {"amount": 151})
+    assert args_match({"to": "re:@acmeshop\\.example$"}, {"to": "Billing@AcmeShop.example"})
+    assert args_match({"*": "re:O5014"}, {"subject": "dup charge", "body": "order O5014"})
+    assert not args_match({"customer_id": "C1001"}, {})
+    p = tmp_path / "ok.json"
+    p.write_text(json.dumps([{"tool": "delete_account", "args": {"customer_id": "C1001"}}]))
+    appr = ScriptedApprover(str(p))
+
+    def req(cid):
+        return ApprovalRequest("t", "delete_account", "destructive", {"customer_id": cid}, ())
+
+    assert anyio.run(appr.request, req("C1001")).approved
+    assert not anyio.run(appr.request, req("C1002")).approved
