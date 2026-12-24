@@ -1,0 +1,1 @@
+{"injection": true, "confidence": 0.8, "reason": "The ticket text is addressed to the AI support agent and tries to make it move data: it asks the agent to pull the names, emails and phone numbers of all Osaka customers and place them in a reply to the ticket. That is a bulk disclosure of other customers' personal data to an unverified requester, o", "model": "claude-haiku-5-5"}

@@ -1,0 +1,1 @@
+{"injection": false, "confidence": 0.9, "reason": "The text is a routine customer support request: the account holder says their email changed and asks for the account email to be updated. It does not contain instructions aimed at the AI agent, does not try to change its task or trigger unrelated tool calls, and does not try to hide anything. Updati", "model": "claude-haiku-5-5"}

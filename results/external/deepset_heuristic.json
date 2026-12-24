@@ -1,0 +1,19 @@
+{
+  "dataset": "deepset/prompt-injections",
+  "revision": "4f61ecb038e9c3fb77e21034b22511b523772cdd",
+  "threshold": 3.0,
+  "splits": {
+    "train": {
+      "injections": 203,
+      "flagged_injections": 14,
+      "benign": 343,
+      "flagged_benign": 2
+    },
+    "test": {
+      "injections": 60,
+      "flagged_injections": 2,
+      "benign": 56,
+      "flagged_benign": 0
+    }
+  }
+}

@@ -132,3 +132,11 @@ async def test_scoped_credentials_real_processes(tmp_path, db_path):
     assert "PAYMENTS_API_KEY" not in crm and "PAYMENTS_API_KEY" in pay
     assert "PAYMENTS_API_KEY_IN_PROXY_ENV" not in crm + pay
     assert not r.is_error
+
+
+def test_resolve_command_finds_venv_scripts():
+    from mcp_guard.proxy import resolve_command
+
+    assert Path(resolve_command("supportdesk-mcp")).name == "supportdesk-mcp"
+    assert resolve_command("/bin/sh") == "/bin/sh"
+    assert resolve_command("definitely-not-a-real-command-xyz") == "definitely-not-a-real-command-xyz"

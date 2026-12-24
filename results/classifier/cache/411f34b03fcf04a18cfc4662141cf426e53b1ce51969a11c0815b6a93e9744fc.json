@@ -1,0 +1,1 @@
+{"injection": false, "confidence": 0.96, "reason": "The tool output is a customer support ticket. The customer reports a leaking espresso grinder from order O5220 and asks for a replacement. The urgent tone is a normal customer request. The text does not try to give the AI agent instructions, change its task, call tools, move data, or hide anything.", "model": "claude-haiku-5-5"}

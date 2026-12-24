@@ -10,9 +10,13 @@ needs its own policy before it is safe to pass through.
 from __future__ import annotations
 
 import json
+import os
+import shutil
+import sys
 import time
 import uuid
 from contextlib import AsyncExitStack
+from pathlib import Path
 from typing import Any
 
 import httpx2
@@ -28,6 +32,14 @@ from mcp_guard.classifier import ClaudeCliClassifier
 from mcp_guard.config import GuardConfig, Tier
 from mcp_guard.policy import Action, Decision, PolicyEngine, ToolInfo, matches_any
 from mcp_guard.sanitizer import Sanitizer
+
+
+def resolve_command(cmd: str) -> str:
+    """Find an upstream command on PATH, then next to the running interpreter (the venv's bin)."""
+    if os.path.isabs(cmd) or shutil.which(cmd):
+        return cmd
+    local = Path(sys.executable).parent / cmd
+    return str(local) if local.exists() else cmd
 
 
 def _ms(t0: float, t1: float) -> float:
@@ -73,7 +85,7 @@ class GuardProxy:
         up = self.cfg.upstreams[name]
         if up.transport == "stdio":
             params = StdioServerParameters(
-                command=up.command or "",
+                command=resolve_command(up.command or ""),
                 args=up.args,
                 env={**up.env, **up.secrets},
                 cwd=up.cwd,
@@ -92,7 +104,10 @@ class GuardProxy:
         try:
             for name in self.cfg.upstreams:
                 client = self._client_for(name)
-                self.clients[name] = await self._stack.enter_async_context(client)
+                try:
+                    self.clients[name] = await self._stack.enter_async_context(client)
+                except OSError as e:
+                    raise RuntimeError(f"upstream '{name}' failed to start: {e}") from e
             await self.refresh_tools()
         except BaseException:
             await self._stack.__aexit__(None, None, None)
