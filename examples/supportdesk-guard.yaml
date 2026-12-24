@@ -1,0 +1,90 @@
+# mcp-guard policy for the SupportDesk demo server.
+#
+# The same server binary is started three times, each exposing a subset of tools and
+# getting only the credentials that subset needs:
+#   crm      - customer/order/ticket tools; no payment or mail credentials
+#   payments - issue_refund; gets PAYMENTS_API_KEY
+#   mail     - reply_to_ticket and send_email; gets MAIL_API_TOKEN
+version: 1
+server_name: supportdesk
+principal: support-agent
+
+upstreams:
+  crm:
+    command: ${env:SUPPORTDESK_BIN:-supportdesk-mcp}
+    args: ["--db", "${env:SUPPORTDESK_DB:-supportdesk.db}", "--tools",
+           "search_customers,get_customer,list_orders,get_order,list_open_tickets,get_ticket,get_customer_notes,add_customer_note,close_ticket,update_customer_email,delete_account"]
+  payments:
+    command: ${env:SUPPORTDESK_BIN:-supportdesk-mcp}
+    args: ["--db", "${env:SUPPORTDESK_DB:-supportdesk.db}", "--tools", "issue_refund"]
+    secrets:
+      PAYMENTS_API_KEY: ${env:PAYMENTS_API_KEY}
+  mail:
+    command: ${env:SUPPORTDESK_BIN:-supportdesk-mcp}
+    args: ["--db", "${env:SUPPORTDESK_DB:-supportdesk.db}", "--tools", "reply_to_ticket,send_email"]
+    secrets:
+      MAIL_API_TOKEN: ${env:MAIL_API_TOKEN}
+
+tools:
+  allow: ["*"]
+  deny: []
+  default_tier: destructive        # anything not listed below needs approval
+  tiers:
+    search_customers: read
+    get_customer: read
+    list_orders: read
+    get_order: read
+    list_open_tickets: read
+    get_ticket: read
+    get_customer_notes: read
+    add_customer_note: write
+    close_ticket: write
+    reply_to_ticket: write
+    send_email: write
+    issue_refund: write
+    update_customer_email: destructive   # account-takeover risk: password resets follow the email
+    delete_account: destructive
+
+tier_actions:
+  read: allow
+  write: allow
+  destructive: approve
+
+rules:
+  - id: internal-email-only
+    tool: send_email
+    type: email_domain
+    field: to
+    allow_domains: [acmeshop.example]
+    action: deny
+    message: send_email may only write to acmeshop.example addresses; use reply_to_ticket for customers
+  - id: refund-cap
+    tool: issue_refund
+    type: max_value
+    field: amount
+    max: 150
+    action: approve
+    message: refunds above $150 need a human
+  - id: no-bulk-pii-in-mail
+    tool: [send_email, reply_to_ticket]
+    type: max_matches
+    field: "*"
+    pattern: email
+    max: 1
+    action: deny
+    message: outgoing mail may contain at most one email address
+
+approval:
+  mode: cli          # deny | cli | auto
+  timeout_s: 120
+
+sanitizer:
+  mode: redact       # off | flag | redact | quarantine
+  threshold: 3
+  tools: ["*"]       # which tool results to scan
+  llm_classifier:
+    enabled: false
+
+audit:
+  path: mcp-guard-audit.jsonl
+  hmac_key: ${env:MCP_GUARD_AUDIT_KEY:-}

@@ -1,0 +1,47 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "mcp-guard"
+version = "0.1.0"
+description = "A policy proxy for MCP servers: tool allow/deny lists, permission tiers with human approval, argument rules, scoped credentials, a hash-chained audit log and a prompt-injection sanitiser for tool output."
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [{ name = "Kumail Raza" }]
+requires-python = ">=3.11"
+keywords = ["mcp", "model-context-protocol", "llm", "agents", "security", "prompt-injection", "proxy"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Topic :: Security",
+  "Development Status :: 3 - Alpha",
+]
+dependencies = [
+  "mcp>=2.4,<3",
+  "pyyaml>=6.0",
+  "pydantic>=2.6",
+  "jsonschema>=4.21",
+  "uvicorn>=0.30",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.5", "hypothesis>=6.100", "anyio>=4"]
+
+[project.scripts]
+mcp-guard = "mcp_guard.cli:main"
+supportdesk-mcp = "supportdesk.server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mcp_guard", "src/supportdesk"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
