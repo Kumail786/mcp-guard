@@ -16,7 +16,7 @@ _______________________ test_p1_p2_p3_rules_tiers_audit ________________________
     | Failing test case: test_p1_p2_p3_rules_tiers_audit(
     |     tmp_path_factory=TempPathFactory(_given_basetemp=None,
     |      _trace=<pluggy._tracing.TagTracerSub object at 0x106f5efc0>,
-    |      _basetemp=PosixPath('/private/var/folders/ds/k72t1mfx5jb0tmf8r2fsbzmw0000gn/T/pytest-of-user/pytest-242'),
+    |      _basetemp=PosixPath('/private/var/folders/ds/k72t1mfx5jb0tmf8r2fsbzmw0000gn/T/pytest-of-USER/pytest-242'),
     |      _retention_count=3,
     |      _retention_policy='all'),
     |     calls=[('reply_to_ticket',
@@ -35,7 +35,7 @@ _______________________ test_p1_p2_p3_rules_tiers_audit ________________________
     | Failing test case: test_p1_p2_p3_rules_tiers_audit(
     |     tmp_path_factory=TempPathFactory(_given_basetemp=None,
     |      _trace=<pluggy._tracing.TagTracerSub object at 0x106f5efc0>,
-    |      _basetemp=PosixPath('/private/var/folders/ds/k72t1mfx5jb0tmf8r2fsbzmw0000gn/T/pytest-of-user/pytest-242'),
+    |      _basetemp=PosixPath('/private/var/folders/ds/k72t1mfx5jb0tmf8r2fsbzmw0000gn/T/pytest-of-USER/pytest-242'),
     |      _retention_count=3,
     |      _retention_policy='all'),
     |     calls=[('send_email',

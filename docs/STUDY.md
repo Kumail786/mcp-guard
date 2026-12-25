@@ -584,8 +584,139 @@ tool result (mean 3.86 s per CLI call here), and the classifier fails open if th
 125 texts per stratum gives wide intervals (about ±8 points on recall).
 
 
-<<OVERHEAD>>
+## II.1 Overhead, throughput and soak (no LLM)
+
+### Method
+
+`bench/scale/overhead_scale.py`. Same SupportDesk server, seed database and example policy as
+Part I (sanitiser `redact` with the default heuristics v2, audit log on without fsync,
+approval mode `deny`). Two long-lived sessions per transport, opened at the same time: direct
+(client -> SupportDesk) and guard (client -> mcp-guard -> SupportDesk; for HTTP, an HTTP front
+end in front of an HTTP upstream). One call in flight. After 2,000 warm-up calls per condition
+and tool, **1,000,000 measured calls per condition per transport**, in 1,000 blocks of 1,000
+calls; blocks alternate between `get_order` (one small object) and `search_customers("a")`
+(ten rows), and the order of the two conditions inside each block is shuffled. Latency is
+`time.perf_counter_ns()` around `Client.call_tool` in the MCP Python SDK client, so it includes
+the client library. Raw per-call latencies (nanoseconds, uint32, lzma) are in
+`results/scale/overhead/raw/`.
+
+Added latency = quantile(guard) - quantile(direct). Its interval is conservative and
+distribution-free: each quantile gets a 95% order-statistic interval and the two are combined
+as [guard low - direct high, guard high - direct low]. The per-block paired difference of
+medians (500 blocks per tool) is reported as a drift check. Errors = any `is_error` result or
+exception. After each transport the guard's audit log is checked: tool-call entries must equal
+calls, and `mcp-guard audit verify` must pass; the log is then deleted (only its first and last
+200 lines are kept) because it is hundreds of MB.
+
+Throughput: closed loop on `get_order`, 60 s measured after 5 s warm-up, C = 1, 8 and 32
+requests in flight (stdio: one session; HTTP: min(C, 8) sessions), fresh processes per point.
+
+**CPU lock and contention.** Every timed run held the shared lock for its whole duration. The
+sampler (`contention*.jsonl`, every 15 s) shows what else ran. During run A (11:56-14:22 UTC)
+the other processes used a median of 163.7% CPU (90th percentile 218.6%, max 425.7%, out of
+1,000% on 10 cores), mostly macOS `mediaanalysisd` (photo analysis, averaging about 56% of one
+core), Spotlight, Chrome and other agents' idle Claude CLI processes; the 1-minute load average
+had a median of 3.49 (max 5.96). The machine was swapping (10.4 GB of swap in use).
+**Battery:** the charger was disconnected twice during the HTTP phase of run A (around 12:58
+and 13:24 UTC); the harness checks power every 60 s and paused for 212 s in total, so up to
+about two minutes of HTTP calls before the pauses ran on battery. They are included.
+
+<<RUNB>>
+
+### Run A results (stdio final; HTTP superseded by run B)
+
+Run A (`summary_run_a.json`) measured commit 05c117d. Its stdio numbers stand for v0.2.0: the
+only later change to the proxy (9684271) touches the HTTP front end only.
+
+| Path, tool | Direct p50 / p95 / p99 / p99.9 (ms) | Guard p50 / p95 / p99 / p99.9 (ms) | Added p50 | Added p95 | Added p99 | Added p99.9 |
+|---|---|---|---|---|---|---|
+| stdio, get_order | 0.861 / 1.191 / 1.473 / 3.278 | 1.817 / 2.394 / 2.879 / 6.499 | +0.956 (0.955-0.956) | +1.202 (1.197-1.208) | +1.406 (1.391-1.422) | +3.221 (2.884-3.505) |
+| stdio, search_customers | 0.888 / 1.213 / 1.480 / 3.352 | 2.319 / 2.968 / 3.480 / 7.165 | +1.431 (1.430-1.431) | +1.754 (1.748-1.759) | +1.999 (1.981-2.017) | +3.812 (3.402-4.174) |
+| stdio, both tools | 0.877 / 1.203 / 1.476 / 3.305 | 2.208 / 2.826 / 3.319 / 6.872 | +1.330 (1.330-1.331) | +1.622 (1.619-1.625) | +1.843 (1.833-1.853) | +3.567 (3.287-3.815) |
+| HTTP (pre-fix), get_order | 1.251 / 1.682 / 2.020 / 5.080 | 2.768 / 3.636 / 4.448 / 8.662 | +1.517 | +1.953 | +2.427 | +3.582 |
+| HTTP (pre-fix), search_customers | 1.273 / 1.702 / 2.029 / 5.042 | 3.273 / 4.216 / 5.058 / 9.223 | +1.999 | +2.513 | +3.028 | +4.181 |
+
+(Latencies truncated to the microsecond.) stdio: 1,000,000 proxied and 1,000,000 direct
+calls, **0 errors**, 3,146 s wall time. The per-block median difference was 0.953 ms for
+`get_order` (5th-95th percentile over 500 blocks: 0.878-1.046) and 1.432 ms for
+`search_customers` (1.350-1.513), so drift over the hour did not move the result much. Audit:
+1,004,000 tool-call entries for 1,004,000 calls (including warm-up), chain verified (1,004,001
+entries including one `tools/list`, 12.8 s). Inside the proxy (from the audit log, both tools
+mixed): policy 0.020 ms p50 / 0.035 ms p99, sanitiser 0.526 / 0.670 ms, upstream hop
+0.962 / 1.626 ms. The sanitiser now costs more than in Part I (0.31 ms p50 on
+`search_customers` with v1) because v2 has 42 patterns instead of 30; it is the largest cost
+inside the proxy after the upstream hop.
+
+HTTP run A: 1,000,000 + 1,000,000 calls, 0 errors, 4,760 s. Its audit chain held 2,008,001
+entries for 1,004,000 calls: the guard's `tools/list` handler ran (and wrote an audit line) on
+every `tools/call`, because the MCP SDK validates `Mcp-Param-*` request headers that way on
+streamable HTTP unless the server supplies a schema lookup. That is the bug fixed in 9684271
+and the reason for run B.
+
+Guard memory during run A (RSS of the guard process every ~60 s): stdio 69,024-71,760 kB in
+43 of 52 samples (69,024 kB at 198 s, 69,472 kB at 3,146 s), and 37,200-38,160 kB in the other
+9; HTTP 65,120-80,688 kB in 72 of 74 samples (80,304 kB at 19 s, 65,264 kB at the end), and
+36,128 and 48,992 kB in the other 2. The low samples
+coincide with the system compressing pages under memory pressure, which RSS does not count;
+the soak therefore also records macOS's physical footprint, which does.
 
 <<SOAK>>
 
-<<THREATS>>
+
+## II.5 Threats to validity (scale-up)
+
+1. **One machine, shared.** All timing is on one laptop running other jobs. The CPU lock kept
+   other timed jobs out, not background load (median 1.6 other cores busy during run A, a
+   photo-analysis daemon near one core, swap in use). Absolute latencies are higher and
+   noisier than on an idle server; the guard-minus-direct differences are less affected
+   because both conditions were interleaved block by block.
+2. **Battery windows.** About two minutes of HTTP calls in run A ran on battery before the
+   harness paused; they are included. Run B and the soak record their own power state.
+3. **Client in the measurement.** Latency includes the Python MCP client, local loopback and
+   tiny payloads. A remote network or large tool results would change absolute numbers.
+4. **Synthetic workload.** Two tools for latency, a fixed mix for the soak, one upstream
+   implementation (SupportDesk on SQLite). Real servers do more work per call, which makes the
+   proxy's share smaller, and may return larger results, which makes the sanitiser's share
+   larger (it is linear in text length).
+5. **Single author, generated data.** The property generators and oracles, the replay
+   templates and the v2 heuristics are mine. The oracles were written separately from the
+   policy code but by the same person; they describe the tricks I thought of.
+6. **Datasets measure a neighbouring task.** The public injection sets are mostly direct
+   prompts; labels do not match "should this be flagged inside a tool result" for role-play
+   and template prompts. HackAPrompt could not be used (gated). The held-out split comes from
+   the same datasets as the dev split, so held-out numbers measure in-distribution
+   generalisation; the first study's tool-output texts showed no gain from v2.
+7. **Stratified LLM sample.** 125 texts per stratum; weighted precision and F1 depend on the
+   held-out class balance of each dataset, which is arbitrary.
+8. **Changes during the study.** Two fixes were made after measurements had started: the rule
+   and fail-closed fixes (before any timing) and the HTTP `tools/list` fix (after run A).
+   Each is a separate commit; numbers say which code they measured.
+9. **Memory metric.** RSS on macOS drops when pages are compressed; a leak check on RSS alone
+   could miss or invent a trend. The soak also records the physical footprint.
+
+## II.6 Raw results and reproduction
+
+| What | Path |
+|---|---|
+| Overhead run A (stdio final, HTTP pre-fix), throughput, contention | `results/scale/overhead/summary_run_a.json`, `raw/`, `raw/run_a_prefix/`, `contention.jsonl`, `run.log` |
+| Overhead run B (HTTP after the fix), throughput | `results/scale/overhead/summary_b.json`, `raw/http__*`, `contention_b.jsonl`, `run_b.log` |
+| Soak | `results/scale/soak/summary.json`, `soak_latency.u32ns.xz`, `audit_sample.jsonl`, `contention.jsonl` |
+| Property tests | `results/scale/properties/summary.json`, `stats_seed*.json`, `pytest_seed*.txt`, `discovery/` |
+| Harmful replay | `results/scale/harmful/summary.json`, `variants.jsonl.xz` |
+| Datasets, heuristics, Haiku | `results/scale/injection/` (manifest metadata, per-text scores, sample, verdicts, CLI ledger) |
+| Deployment smoke test | `results/scale/deploy/compose_smoke_2026-12-25.txt` |
+
+Not committed: the full audit logs of the timed runs (729 MB, 1,038 MB and the soak's), only
+their first and last 200 lines; the dataset manifest with texts (rebuild with
+`python bench/scale/injection_data.py --download`); the Haiku cache as individual files (packed
+into `haiku_cache.jsonl.xz`).
+
+```bash
+python bench/scale/run_properties.py --shards 8 --examples 20000      # II.2
+python bench/scale/harmful_replay.py                                  # II.3
+python bench/scale/injection_data.py --download && python bench/scale/eval_injection.py   # II.4
+python bench/scale/run_classifier_scale.py --n 1500                   # II.4, 1,500 CLI calls
+python bench/scale/overhead_scale.py                                  # II.1, takes the CPU lock
+python bench/scale/soak.py --hours 3 --sessions 8 --dashboards 2 --rate 40
+```
+

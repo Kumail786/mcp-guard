@@ -18,7 +18,13 @@ All notable changes to this project are documented here. The project follows
   and sanitiser crashes now produce one audit entry and an error result. A broken approver
   means "no"; a sanitiser crash withholds the result; if the audit log cannot be written the
   proxy refuses all further calls.
-- `one_of` no longer treats `True` as `1`. The strict-JSON check runs before the policy and also
+- `one_of` no longer treats `True` as `1`.
+
+### Fixed
+- **Streamable HTTP ran the `tools/list` handler on every `tools/call`** (found in the 1M-call
+  overhead run): the MCP SDK validates `Mcp-Param-*` headers that way unless the server
+  supplies a schema lookup, so every call did extra work and wrote an extra `list_tools` audit
+  entry. The proxy now supplies `get_tool_input_schema`. The strict-JSON check runs before the policy and also
   rejects non-string keys.
 
 ### Added
@@ -35,9 +41,9 @@ All notable changes to this project are documented here. The project follows
   16 characters. `mcp-guard check` warns about risky but valid settings.
 - Dockerfile (non-root, read-only friendly), `deploy/docker-compose.yml` example, CI workflow
   (lint, format, tests on Python 3.11 and 3.12, image build), SECURITY.md, this changelog.
-- Scale-up study (docs/STUDY.md, part II): 1,000,000 proxied calls per transport, a multi-hour
-  soak, 1.27 million generated property-test calls, 25,400 replayed harmful and benign variants,
-  76,926 public dataset texts.
+- Scale-up study (docs/STUDY.md, Part II): 1,000,000 proxied calls per transport, a multi-hour
+  soak, 1,271,214 generated property-test calls, 25,400 replayed harmful and benign variants,
+  76,926 public dataset texts, a 1,500-text LLM-classifier sample.
 
 ### Changed
 - `scan` defaults to heuristics v2 (`--heuristics v1` for the old set).
