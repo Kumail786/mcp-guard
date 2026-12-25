@@ -93,7 +93,7 @@ audit: {path: mcp-guard-audit.jsonl, hmac_key: "${env:MCP_GUARD_AUDIT_KEY:-}"}
 ## Architecture
 
 ```mermaid
-flowchart LR
+flowchart TB
     client["MCP client<br/>(Claude Code, IDE, agent)"] -- "stdio or HTTP<br/>(bearer token = caller + tiers)" --> toolfilter
     subgraph guard["mcp-guard"]
         toolfilter["tools/list filter<br/>(allow/deny)"] --> policy["policy engine<br/>exists, list, caller tier,<br/>JSON schema, rules, tier action"]
