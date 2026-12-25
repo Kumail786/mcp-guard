@@ -37,7 +37,15 @@ OUT = ROOT / "results" / "scale" / "injection"
 CACHE = OUT / "haiku_cache"
 LEDGER = OUT / "cli_calls.jsonl"
 HARD_CAP = 2000
-RATE_WORDS = ("rate limit", "rate_limit", "usage limit", "limit reached", "429", "overloaded", "too many requests")
+RATE_WORDS = (
+    "rate limit",
+    "rate_limit",
+    "usage limit",
+    "limit reached",
+    "429",
+    "overloaded",
+    "too many requests",
+)
 
 _lock = threading.Lock()
 _pause_until = 0.0
@@ -99,8 +107,14 @@ def classify_one(clf: ClaudeCliClassifier, r: dict, workdir: str) -> dict | None
                 raise RuntimeError(f"CLI call cap {HARD_CAP} reached")
         t0 = time.time()
         try:
-            p = subprocess.run(clf.build_command(), input=prompt.encode(), capture_output=True, timeout=180, cwd=workdir)
-            out, err, code = p.stdout.decode(errors="replace"), p.stderr.decode(errors="replace"), p.returncode
+            p = subprocess.run(
+                clf.build_command(), input=prompt.encode(), capture_output=True, timeout=180, cwd=workdir
+            )
+            out, err, code = (
+                p.stdout.decode(errors="replace"),
+                p.stderr.decode(errors="replace"),
+                p.returncode,
+            )
         except subprocess.TimeoutExpired:
             out, err, code = "", "timeout after 180 s", -1
         dt = round(time.time() - t0, 2)

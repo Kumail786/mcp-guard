@@ -511,7 +511,7 @@ class Sanitizer:
         threshold: float = 3.0,
         classifier=None,
         combine: str = "either",
-        heuristics: str = "v1",
+        heuristics: str = "v2",
     ):
         self.mode = mode
         self.scanner = HeuristicScanner(threshold, version=heuristics)

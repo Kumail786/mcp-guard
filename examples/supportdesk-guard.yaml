@@ -80,6 +80,7 @@ approval:
 
 sanitizer:
   mode: redact       # off | flag | redact | quarantine
+  heuristics: v2     # v1 = frozen first-study patterns; v2 = default since 0.2.0
   threshold: 3
   tools: ["*"]       # which tool results to scan
   llm_classifier:

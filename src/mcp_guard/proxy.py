@@ -134,6 +134,10 @@ class GuardProxy:
                 except OSError as e:
                     raise RuntimeError(f"upstream '{name}' failed to start: {e}") from e
             await self.refresh_tools()
+            log.info(
+                "upstreams connected",
+                extra={"upstreams": list(self.clients), "tools": len(self.tools), "session": self.session_id},
+            )
         except BaseException:
             await self._stack.__aexit__(None, None, None)
             raise

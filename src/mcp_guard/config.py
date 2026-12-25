@@ -7,6 +7,7 @@ a secret name fails at start-up instead of silently passing an empty credential.
 
 from __future__ import annotations
 
+import difflib
 import os
 import re
 from enum import StrEnum
@@ -14,7 +15,7 @@ from pathlib import Path
 from typing import Any, Literal
 
 import yaml
-from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
+from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator, model_validator
 
 _ENV_REF = re.compile(r"\$\{env:([A-Za-z_][A-Za-z0-9_]*)(?::-([^}]*))?\}")
 
@@ -98,11 +99,40 @@ class RuleConfig(_Strict):
     def _as_list(cls, v: str | list[str]) -> list[str]:
         return [v] if isinstance(v, str) else v
 
+    @model_validator(mode="after")
+    def _check_type_fields(self) -> RuleConfig:
+        t = self.type
+        if t == "email_domain" and self.allow_domains is None and self.deny_domains is None:
+            raise ValueError("email_domain rule needs allow_domains or deny_domains")
+        if t == "max_value" and self.max is None:
+            raise ValueError("max_value rule needs 'max'")
+        if t == "min_value" and self.min is None:
+            raise ValueError("min_value rule needs 'min'")
+        if t in ("regex", "max_matches"):
+            if not self.pattern:
+                raise ValueError(f"{t} rule needs 'pattern' (a regex, or one of: email, phone)")
+            if self.pattern not in ("email", "phone"):
+                try:
+                    re.compile(self.pattern)
+                except re.error as e:
+                    raise ValueError(f"pattern is not a valid regular expression: {e}") from e
+        if t == "max_matches" and (self.max is None or self.max < 0):
+            raise ValueError("max_matches rule needs 'max' >= 0")
+        if t == "one_of" and not self.values:
+            raise ValueError("one_of rule needs a non-empty 'values' list")
+        return self
+
 
 class ApprovalConfig(_Strict):
     mode: Literal["deny", "cli", "auto", "script"] = "deny"
-    timeout_s: float = 120.0
+    timeout_s: float = Field(120.0, gt=0)
     script_path: str | None = None
+
+    @model_validator(mode="after")
+    def _check(self) -> ApprovalConfig:
+        if self.mode == "script" and not self.script_path:
+            raise ValueError("approval mode 'script' needs 'script_path'")
+        return self
 
 
 class LLMClassifierConfig(_Strict):
@@ -116,7 +146,7 @@ class LLMClassifierConfig(_Strict):
 
 class SanitizerConfig(_Strict):
     mode: Literal["off", "flag", "redact", "quarantine"] = "redact"
-    heuristics: Literal["v1", "v2"] = "v1"
+    heuristics: Literal["v1", "v2"] = "v2"
     """Heuristic pattern set. v1 is frozen (first study); v2 adds patterns developed on public
     datasets (scale-up study). See docs/STUDY.md."""
     threshold: float = 3.0
@@ -132,16 +162,28 @@ class AuditConfig(_Strict):
 
 class ClientConfig(_Strict):
     name: str
-    token: str
+    token: str = Field(min_length=16, description="bearer token; at least 16 characters")
     tiers: list[Tier] = Field(default_factory=lambda: [Tier.READ])
 
 
 class HttpConfig(_Strict):
     host: str = "127.0.0.1"
-    port: int = 8790
+    port: int = Field(8790, ge=1, le=65535)
     path: str = "/mcp"
     clients: list[ClientConfig] = Field(default_factory=list)
     """Bearer tokens accepted by the HTTP front end. Empty means no auth (localhost only)."""
+
+    @model_validator(mode="after")
+    def _check(self) -> HttpConfig:
+        names = [c.name for c in self.clients]
+        if len(names) != len(set(names)):
+            raise ValueError("http.clients names must be unique")
+        toks = [c.token for c in self.clients]
+        if len(toks) != len(set(toks)):
+            raise ValueError("http.clients tokens must be unique")
+        if not self.path.startswith("/"):
+            raise ValueError("http.path must start with '/'")
+        return self
 
 
 class GuardConfig(_Strict):
@@ -186,6 +228,45 @@ class GuardConfig(_Strict):
         return out
 
 
+def _known_keys(loc: tuple) -> list[str]:
+    """Field names valid at a location, for 'did you mean' hints on unknown keys."""
+    model: Any = GuardConfig
+    skip_key = False
+    for part in loc[:-1]:
+        if skip_key:  # a key inside a dict[str, Model] field
+            skip_key = False
+            continue
+        if isinstance(part, int) or model is None:
+            continue
+        field = getattr(model, "model_fields", {}).get(part)
+        if field is None:
+            return []
+        ann = field.annotation
+        args = getattr(ann, "__args__", ()) or ()
+        skip_key = getattr(ann, "__origin__", None) is dict
+        cand = [a for a in (ann, *args) if isinstance(a, type) and issubclass(a, BaseModel)]
+        model = cand[0] if cand else None
+    return list(getattr(model, "model_fields", {})) if model else []
+
+
+def format_validation_error(e: ValidationError, data: Any = None) -> str:
+    """One line per problem: 'path: message', with a suggestion for misspelt keys."""
+    lines = [f"{e.error_count()} problem(s) in the config:"]
+    for err in e.errors():
+        loc = tuple(err.get("loc", ()))
+        path = "".join(
+            f"[{p}]" if isinstance(p, int) else (f".{p}" if i else str(p)) for i, p in enumerate(loc)
+        )
+        msg = err.get("msg", "invalid")
+        if msg.startswith("Value error, "):
+            msg = msg[len("Value error, ") :]
+        if err.get("type") == "extra_forbidden" and loc:
+            hint = difflib.get_close_matches(str(loc[-1]), _known_keys(loc), n=1)
+            msg = "unknown key" + (f" (did you mean '{hint[0]}'?)" if hint else "")
+        lines.append(f"  - {path or '(root)'}: {msg}")
+    return "\n".join(lines)
+
+
 def _interpolate(value: Any, env: dict[str, str]) -> Any:
     if isinstance(value, str):
 
@@ -220,8 +301,8 @@ def load_config(source: str | Path | dict[str, Any], env: dict[str, str] | None 
     data = _interpolate(raw, env)
     try:
         cfg = GuardConfig.model_validate(data)
-    except Exception as e:  # pydantic.ValidationError
-        raise ConfigError(str(e)) from e
+    except ValidationError as e:
+        raise ConfigError(format_validation_error(e, data)) from e
     # Relative audit paths are relative to the config file.
     ap = Path(cfg.audit.path)
     if not ap.is_absolute():

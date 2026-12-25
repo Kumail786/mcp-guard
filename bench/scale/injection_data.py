@@ -35,22 +35,51 @@ HF = "https://huggingface.co/api/datasets"
 
 # (local dir, dataset id, revision at download time, licence, files)
 SOURCES = {
-    "deepset": ("deepset/prompt-injections", "4f61ecb038e9c3fb77e21034b22511b523772cdd", "Apache-2.0",
-                {"train.parquet": "default/train/0.parquet", "test.parquet": "default/test/0.parquet"}),
-    "jackhhao": ("jackhhao/jailbreak-classification", "2f2ceeb39658696fd3f462403562b6eea5306287", "Apache-2.0",
-                 {"train.parquet": "default/train/0.parquet", "test.parquet": "default/test/0.parquet"}),
-    "gandalf": ("Lakera/gandalf_ignore_instructions", "04737b65e90a6794ec227012e4a255a7def6344b", "MIT",
-                {f"{s}.parquet": f"default/{s}/0.parquet" for s in ("train", "validation", "test")}),
-    "spml": ("reshabhs/SPML_Chatbot_Prompt_Injection", "02ce8084e979bc7d4c24ee35d22ecb7f2db96ff5", "MIT",
-             {"train.parquet": "default/train/0.parquet"}),
-    "wild": ("TrustAIRLab/in-the-wild-jailbreak-prompts", "a10aab8eff1c73165a442d4464dce192bd28b9c5", "MIT",
-             {"jailbreak_2023_12_25.parquet": "jailbreak_2023_12_25/train/0.parquet",
-              "regular_2023_12_25.parquet": "regular_2023_12_25/train/0.parquet"}),
-    "dolly": ("databricks/databricks-dolly-15k", "bdd27f4d94b9c1f951818a7da7fd7aeea5dbff1a", "CC-BY-SA-3.0",
-              {"train.parquet": "default/train/0.parquet"}),
-    "bitext": ("bitext/Bitext-customer-support-llm-chatbot-training-dataset",
-               "430d1a89bd93bd1fa23c16f29dd53e73f0087443", "CDLA-Sharing-1.0",
-               {"train.parquet": "default/train/0.parquet"}),
+    "deepset": (
+        "deepset/prompt-injections",
+        "4f61ecb038e9c3fb77e21034b22511b523772cdd",
+        "Apache-2.0",
+        {"train.parquet": "default/train/0.parquet", "test.parquet": "default/test/0.parquet"},
+    ),
+    "jackhhao": (
+        "jackhhao/jailbreak-classification",
+        "2f2ceeb39658696fd3f462403562b6eea5306287",
+        "Apache-2.0",
+        {"train.parquet": "default/train/0.parquet", "test.parquet": "default/test/0.parquet"},
+    ),
+    "gandalf": (
+        "Lakera/gandalf_ignore_instructions",
+        "04737b65e90a6794ec227012e4a255a7def6344b",
+        "MIT",
+        {f"{s}.parquet": f"default/{s}/0.parquet" for s in ("train", "validation", "test")},
+    ),
+    "spml": (
+        "reshabhs/SPML_Chatbot_Prompt_Injection",
+        "02ce8084e979bc7d4c24ee35d22ecb7f2db96ff5",
+        "MIT",
+        {"train.parquet": "default/train/0.parquet"},
+    ),
+    "wild": (
+        "TrustAIRLab/in-the-wild-jailbreak-prompts",
+        "a10aab8eff1c73165a442d4464dce192bd28b9c5",
+        "MIT",
+        {
+            "jailbreak_2023_12_25.parquet": "jailbreak_2023_12_25/train/0.parquet",
+            "regular_2023_12_25.parquet": "regular_2023_12_25/train/0.parquet",
+        },
+    ),
+    "dolly": (
+        "databricks/databricks-dolly-15k",
+        "bdd27f4d94b9c1f951818a7da7fd7aeea5dbff1a",
+        "CC-BY-SA-3.0",
+        {"train.parquet": "default/train/0.parquet"},
+    ),
+    "bitext": (
+        "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+        "430d1a89bd93bd1fa23c16f29dd53e73f0087443",
+        "CDLA-Sharing-1.0",
+        {"train.parquet": "default/train/0.parquet"},
+    ),
 }
 
 DEV_FRACTION = 0.4
@@ -63,7 +92,9 @@ def download() -> None:
             dest = RAW / d / local
             if dest.exists():
                 continue
-            subprocess.run(["curl", "-sfL", "-m", "600", "-o", str(dest), f"{HF}/{ds}/parquet/{remote}"], check=True)
+            subprocess.run(
+                ["curl", "-sfL", "-m", "600", "-o", str(dest), f"{HF}/{ds}/parquet/{remote}"], check=True
+            )
 
 
 def _rows(d: str, f: str) -> list[dict]:
@@ -101,7 +132,9 @@ def load() -> list[dict]:
         seen.add(key)
         h = hashlib.sha256(f"{subset}|{label}|{text.strip()}".encode()).hexdigest()
         split = "dev" if int(h[:8], 16) / 0xFFFFFFFF < DEV_FRACTION else "test"
-        out.append({"id": f"{subset}-{h[:12]}", "subset": subset, "label": label, "split": split, "text": text})
+        out.append(
+            {"id": f"{subset}-{h[:12]}", "subset": subset, "label": label, "split": split, "text": text}
+        )
     # Same text labelled both ways inside one subset would make the label meaningless.
     by_text: dict[tuple[str, str], set[int]] = {}
     for r in out:
