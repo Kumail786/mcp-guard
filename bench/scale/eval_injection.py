@@ -110,7 +110,7 @@ def heuristics_summary(recs, scores) -> dict:
                 pos = [scores[r["id"]][v] >= THRESHOLD for r in rs if r["label"] == 1]
                 neg = [scores[r["id"]][v] >= THRESHOLD for r in rs if r["label"] == 0]
                 out["subsets"].setdefault(sub, {}).setdefault(split, {})[v] = metrics(pos, neg)
-    # Pre-registered rule for the default (commit 1b0d309).
+    # Pre-registered rule for the default (commit d638e13).
     t = {s: out["subsets"][s]["test"] for s in out["subsets"]}
     recall_up = {s: t[s]["v2"]["recall"] > t[s]["v1"]["recall"] for s in ATTACK_SUBSETS}
     fpr_ok = {s: t[s]["v2"]["fpr"] <= t[s]["v1"]["fpr"] for s in TOOL_LIKE_BENIGN}

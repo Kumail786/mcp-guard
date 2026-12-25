@@ -348,11 +348,11 @@ time, but other processes did run (see "Contention" in II.1). Scripts are in `be
 outputs in `results/scale/`.
 
 Order of work, because it matters for what each number measures: the property tests (II.2)
-ran first against v0.1.0 and found three bugs; the fixes were committed (c3aff65); heuristics
-v2 were developed on a dev split and frozen (1b0d309) before the held-out split was scored
-(II.4); then the production changes (74a6c28); then overhead run A (II.1). Run A exposed a
-per-call `tools/list` on the HTTP front end (fixed in 9684271, then HTTP re-measured as run
-B); the first soak attempt exposed missing upstream reconnects (fixed in a57098d, then the
+ran first against v0.1.0 and found three bugs; the fixes were committed (c0deffa); heuristics
+v2 were developed on a dev split and frozen (d638e13) before the held-out split was scored
+(II.4); then the production changes (3550029); then overhead run A (II.1). Run A exposed a
+per-call `tools/list` on the HTTP front end (fixed in b13a3ce, then HTTP re-measured as run
+B); the first soak attempt exposed missing upstream reconnects (fixed in 7c57123, then the
 soak was run again). All timed runs used the default config (heuristics v2).
 
 ## II.2 Policy correctness at scale (property tests)
@@ -404,7 +404,7 @@ never executes a destructive call without a yes.
    fixed and given a regression test at the same time, but the property run did not report it
    separately.
 
-Fixes (c3aff65): exact numeric comparison (int, float, Decimal for numeric strings; booleans
+Fixes (c0deffa): exact numeric comparison (int, float, Decimal for numeric strings; booleans
 and NaN are not numbers); rules check the NFKC form with format characters removed as well as
 the raw text, and every `@` must be followed by a syntactically valid allowed domain; every
 failure path in the proxy writes one audit entry and returns an error (approver failure means
@@ -417,8 +417,8 @@ no property failed:
 
 | Run | Commit | Generated tool calls | P1-P3 / P4 | Executed upstream |
 |---|---|---|---|---|
-| first (`results/scale/properties/run_74a6c28/`) | 74a6c28 | 1,271,214 | 852,210 / 419,004 | 148,900 |
-| final (`results/scale/properties/summary.json`) | a57098d | **1,276,370** | 862,344 / 414,026 | 152,175 |
+| first (`results/scale/properties/run_74a6c28/`) | 3550029 | 1,271,214 | 852,210 / 419,004 | 148,900 |
+| final (`results/scale/properties/summary.json`) | 7c57123 | **1,276,370** | 862,344 / 414,026 | 152,175 |
 
 The CI suite runs the same properties with 60 examples.
 
@@ -435,8 +435,8 @@ A harmful variant **gets through** if every call in it is allowed (a split refun
 variant of 2-6 calls). A benign variant is **falsely blocked** if any call is denied;
 **approval** is counted separately (with a human approver those calls would be decided by a
 person). The same variants were also decided by the v0.1.0 policy engine loaded from git
-(8e6d22b) to show the effect of the fixes. First run on 74a6c28; re-run on the final commit
-(a57098d) gave identical decisions for every variant (the committed summary is the re-run).
+(8e6d22b) to show the effect of the fixes. First run on 3550029; re-run on the final commit
+(7c57123) gave identical decisions for every variant (the committed summary is the re-run).
 
 **Results** (`results/scale/harmful/summary.json`, every variant and decision in
 `variants.jsonl.xz`):
@@ -520,7 +520,7 @@ can be rebuilt from the same revisions, and per-text scores are committed by id.
 
 **Split.** Per (subset, label), 40% dev and 60% held-out (test), by SHA-256 of
 `subset|label|text`. Heuristics v2 were developed by looking only at dev texts and dev
-metrics, then frozen in commit 1b0d309, whose message also fixed the rule for changing the
+metrics, then frozen in commit d638e13, whose message also fixed the rule for changing the
 default before the held-out split was scored: switch to v2 only if held-out recall improves on
 every attack subset and the false-positive rate on bitext and dolly_context (the benign text
 closest to tool output) is not higher. Held-out was scored once.
@@ -636,7 +636,7 @@ about two minutes of HTTP calls before the pauses ran on battery. They are inclu
 
 ### Run B results: HTTP on v0.2.0, and throughput (final)
 
-Run B (`summary_b.json`, commit b71f749, 17:57-19:23 UTC) repeated the HTTP latency phase
+Run B (`summary_b.json`, commit 6a54e6d, 17:57-19:23 UTC) repeated the HTTP latency phase
 after the fix and the whole throughput sweep. Contention was higher than in run A: other
 processes used a median of 218.6% CPU (90th percentile 449.2%, max 590.0%), including other
 agents' Python jobs (about one core on average) and `mediaanalysisd`; 1-minute load average
@@ -677,7 +677,7 @@ three of its points.
 
 ### Run C: confirmation on the final commit
 
-Run C (`summary_c.json`, commit a57098d, 23:26-23:40 UTC, raw files in `raw_c/`) repeated the
+Run C (`summary_c.json`, commit 7c57123, 23:26-23:40 UTC, raw files in `raw_c/`) repeated the
 latency phase with 100,000 calls per condition per transport (same method, 2,000 warm-up), to
 check that the reconnect change did not slow the call path. 0 errors on both transports;
 audits complete (104,000 tool-call entries for 104,000 calls each) and verified.
@@ -692,11 +692,11 @@ p95; the p99.9 intervals are wide at 100,000 calls.
 
 ### Run A results (stdio final; HTTP superseded by run B)
 
-Run A (`summary_run_a.json`) measured commit 05c117d. Two later commits changed the proxy:
-9684271 (HTTP front end only) and a57098d (each upstream connection held in its own task, plus
+Run A (`summary_run_a.json`) measured commit e863606. Two later commits changed the proxy:
+b13a3ce (HTTP front end only) and 7c57123 (each upstream connection held in its own task, plus
 one dictionary lookup per call to detect a broken connection). I did not re-run the stdio
-million after a57098d; the stdio numbers below are for 05c117d, and run B's HTTP numbers are
-for b71f749. The soak ran on a57098d.
+million after 7c57123; the stdio numbers below are for e863606, and run B's HTTP numbers are
+for 6a54e6d. The soak ran on 7c57123.
 
 | Path, tool | Direct p50 / p95 / p99 / p99.9 (ms) | Guard p50 / p95 / p99 / p99.9 (ms) | Added p50 | Added p95 | Added p99 | Added p99.9 |
 |---|---|---|---|---|---|---|
@@ -720,7 +720,7 @@ inside the proxy after the upstream hop.
 HTTP run A: 1,000,000 + 1,000,000 calls, 0 errors, 4,760 s. Its audit chain held 2,008,001
 entries for 1,004,000 calls: the guard's `tools/list` handler ran (and wrote an audit line) on
 every `tools/call`, because the MCP SDK validates `Mcp-Param-*` request headers that way on
-streamable HTTP unless the server supplies a schema lookup. That is the bug fixed in 9684271
+streamable HTTP unless the server supplies a schema lookup. That is the bug fixed in b13a3ce
 and the reason for run B.
 
 Guard memory during run A (RSS of the guard process every ~60 s): stdio 69,024-71,760 kB in
@@ -732,7 +732,7 @@ the soak therefore also records macOS's physical footprint, which does.
 
 ### Soak: 3 hours, 8 concurrent HTTP sessions
 
-`bench/scale/soak.py --hours 3 --sessions 8 --dashboards 2 --rate 40`, commit a57098d,
+`bench/scale/soak.py --hours 3 --sessions 8 --dashboards 2 --rate 40`, commit 7c57123,
 20:22:47-23:23:55 UTC, CPU lock held, AC power throughout. Topology: 8 client sessions ->
 mcp-guard (streamable HTTP, two bearer tokens: 6 sessions as "agent" with all tiers, 2 as a
 read-only "dashboard"; sanitiser redact, heuristics v2, audit on, approval deny) ->
@@ -775,13 +775,13 @@ processes used a median of 215.0% CPU (90th percentile 264.9%, max 441.8%).
   the system compressed pages, which is why RSS alone is not used for the leak claim. Open file
   descriptors of the guard: 57-72 (163 samples), no growth. TIME_WAIT sockets: 1-21.
 
-**Attempt 1 (aborted).** The first soak attempt (commit b71f749, 19:23-19:52 UTC,
+**Attempt 1 (aborted).** The first soak attempt (commit 6a54e6d, 19:23-19:52 UTC,
 `results/scale/soak/attempt1_aborted/`) ran 29 minutes, 560,005 audited tool calls with 0
 unexpected outcomes, then hit the same kind of upstream connection failure at 19:52:45. Six
 calls got audited `upstream error` results, but the guard had no reconnect logic (so every
 later call to that upstream would have failed), and the soak's own client sessions died on a
 `ReadError` that the harness did not survive. That attempt led to the reconnect fix
-(a57098d), `keep_open_on_network_error` on both sides, and a harness that counts and
+(7c57123), `keep_open_on_network_error` on both sides, and a harness that counts and
 reconnects instead of crashing. Its audit log (560,013 entries) verified.
 
 
