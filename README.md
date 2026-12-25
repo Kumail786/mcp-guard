@@ -94,21 +94,21 @@ audit: {path: mcp-guard-audit.jsonl, hmac_key: "${env:MCP_GUARD_AUDIT_KEY:-}"}
 
 ```mermaid
 flowchart LR
-    client["MCP client<br/>(Claude Code, IDE, agent)"] -- "stdio or HTTP<br/>(bearer token = caller + tiers)" --> list
+    client["MCP client<br/>(Claude Code, IDE, agent)"] -- "stdio or HTTP<br/>(bearer token = caller + tiers)" --> toolfilter
     subgraph guard["mcp-guard"]
-        list["tools/list filter<br/>(allow/deny)"] --> policy["policy engine<br/>exists, list, caller tier,<br/>JSON schema, rules, tier action"]
+        toolfilter["tools/list filter<br/>(allow/deny)"] --> policy["policy engine<br/>exists, list, caller tier,<br/>JSON schema, rules, tier action"]
         policy -- approve --> approval["approval hook<br/>deny / cli / script"]
-        policy -- allow --> call["upstream call"]
-        approval -- yes --> call
-        call --> scrub["secret scrub"] --> sanitizer["sanitiser<br/>heuristics (+ LLM)"]
+        policy -- allow --> upstream["upstream call"]
+        approval -- yes --> upstream
+        upstream --> scrub["secret scrub"] --> sanitizer["sanitiser<br/>heuristics (+ LLM)"]
         policy -. every decision .-> audit[("audit.jsonl<br/>hash chain")]
         approval -.-> audit
         sanitizer -.-> audit
     end
     sanitizer -- result --> client
-    call -- "env: DB path only" --> crm["crm process"]
-    call -- "env: PAYMENTS_API_KEY" --> pay["payments process"]
-    call -- "env: MAIL_API_TOKEN" --> mail["mail process"]
+    upstream -- "env: DB path only" --> crm["crm process"]
+    upstream -- "env: PAYMENTS_API_KEY" --> pay["payments process"]
+    upstream -- "env: MAIL_API_TOKEN" --> mail["mail process"]
 ```
 
 The policy engine is a pure function (no I/O), so it is tested exhaustively, including with
