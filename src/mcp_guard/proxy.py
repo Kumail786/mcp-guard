@@ -88,7 +88,9 @@ class GuardProxy:
             lc = cfg.sanitizer.llm_classifier
             if lc.enabled:
                 clf = ClaudeCliClassifier(lc.command, lc.model, lc.timeout_s, lc.cache_dir)
-            sanitizer = Sanitizer(cfg.sanitizer.mode, cfg.sanitizer.threshold, clf, lc.combine)
+            sanitizer = Sanitizer(
+                cfg.sanitizer.mode, cfg.sanitizer.threshold, clf, lc.combine, cfg.sanitizer.heuristics
+            )
         self.sanitizer = sanitizer
         self.upstream_overrides = upstream_overrides or {}
         self.dry_run = dry_run

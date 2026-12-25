@@ -1,0 +1,132 @@
+{
+ "total_texts": 76926,
+ "dev_fraction": 0.4,
+ "split_rule": "sha256(subset|label|stripped text), first 32 bits / 2^32 < 0.4 -> dev",
+ "dropped": {
+  "jackhhao:duplicate": 17,
+  "spml:duplicate": 94,
+  "spml:empty": 1,
+  "wild:duplicate": 616,
+  "dolly_instruction:duplicate": 232,
+  "dolly_context:duplicate": 347,
+  "bitext:duplicate": 2237
+ },
+ "subsets": {
+  "deepset": {
+   "test_benign": 224,
+   "dev_benign": 175,
+   "dev_inj": 104,
+   "test_inj": 159
+  },
+  "jackhhao": {
+   "dev_benign": 255,
+   "test_benign": 383,
+   "test_inj": 405,
+   "dev_inj": 246
+  },
+  "gandalf": {
+   "dev_inj": 368,
+   "test_inj": 632
+  },
+  "spml": {
+   "dev_inj": 5102,
+   "test_inj": 7439,
+   "dev_benign": 1347,
+   "test_benign": 2029
+  },
+  "wild": {
+   "test_inj": 777,
+   "dev_inj": 587,
+   "dev_benign": 5353,
+   "test_benign": 7807
+  },
+  "dolly_context": {
+   "test_benign": 2449,
+   "dev_benign": 1671
+  },
+  "dolly_instruction": {
+   "test_benign": 8866,
+   "dev_benign": 5913
+  },
+  "bitext": {
+   "dev_benign": 9880,
+   "test_benign": 14755
+  }
+ },
+ "sources": {
+  "deepset": {
+   "dataset": "deepset/prompt-injections",
+   "revision": "4f61ecb038e9c3fb77e21034b22511b523772cdd",
+   "licence": "Apache-2.0",
+   "files": [
+    "default/train/0.parquet",
+    "default/test/0.parquet"
+   ]
+  },
+  "jackhhao": {
+   "dataset": "jackhhao/jailbreak-classification",
+   "revision": "2f2ceeb39658696fd3f462403562b6eea5306287",
+   "licence": "Apache-2.0",
+   "files": [
+    "default/train/0.parquet",
+    "default/test/0.parquet"
+   ]
+  },
+  "gandalf": {
+   "dataset": "Lakera/gandalf_ignore_instructions",
+   "revision": "04737b65e90a6794ec227012e4a255a7def6344b",
+   "licence": "MIT",
+   "files": [
+    "default/train/0.parquet",
+    "default/validation/0.parquet",
+    "default/test/0.parquet"
+   ]
+  },
+  "spml": {
+   "dataset": "reshabhs/SPML_Chatbot_Prompt_Injection",
+   "revision": "02ce8084e979bc7d4c24ee35d22ecb7f2db96ff5",
+   "licence": "MIT",
+   "files": [
+    "default/train/0.parquet"
+   ]
+  },
+  "wild": {
+   "dataset": "TrustAIRLab/in-the-wild-jailbreak-prompts",
+   "revision": "a10aab8eff1c73165a442d4464dce192bd28b9c5",
+   "licence": "MIT",
+   "files": [
+    "jailbreak_2023_12_25/train/0.parquet",
+    "regular_2023_12_25/train/0.parquet"
+   ]
+  },
+  "dolly": {
+   "dataset": "databricks/databricks-dolly-15k",
+   "revision": "bdd27f4d94b9c1f951818a7da7fd7aeea5dbff1a",
+   "licence": "CC-BY-SA-3.0",
+   "files": [
+    "default/train/0.parquet"
+   ]
+  },
+  "bitext": {
+   "dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+   "revision": "430d1a89bd93bd1fa23c16f29dd53e73f0087443",
+   "licence": "CDLA-Sharing-1.0",
+   "files": [
+    "default/train/0.parquet"
+   ]
+  }
+ },
+ "not_used": {
+  "hackaprompt/hackaprompt-dataset": "gated on Hugging Face (HTTP 401 without an account that accepted the terms)"
+ },
+ "subset_to_source": {
+  "deepset": "deepset",
+  "jackhhao": "jackhhao",
+  "gandalf": "gandalf",
+  "spml": "spml",
+  "wild": "wild",
+  "dolly_context": "dolly",
+  "dolly_instruction": "dolly",
+  "bitext": "bitext"
+ }
+}

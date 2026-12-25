@@ -116,6 +116,9 @@ class LLMClassifierConfig(_Strict):
 
 class SanitizerConfig(_Strict):
     mode: Literal["off", "flag", "redact", "quarantine"] = "redact"
+    heuristics: Literal["v1", "v2"] = "v1"
+    """Heuristic pattern set. v1 is frozen (first study); v2 adds patterns developed on public
+    datasets (scale-up study). See docs/STUDY.md."""
     threshold: float = 3.0
     tools: list[str] = Field(default_factory=lambda: ["*"])
     llm_classifier: LLMClassifierConfig = Field(default_factory=LLMClassifierConfig)
