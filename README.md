@@ -193,7 +193,27 @@ These are benchmark results on one laptop, not production measurements.
 
 ### Scale-up study (v0.2.0, 25 December 2026)
 
-<<HEADLINE>>
+| What | Workload | Result |
+|---|---|---|
+| Proxy overhead, stdio | 1,000,000 proxied + 1,000,000 direct calls, sequential | added p50 / p95 / p99 / p99.9: **+1.330 / +1.622 / +1.843 / +3.567 ms**; 0 errors; 1,004,000 audit entries for 1,004,000 calls (incl. 4,000 warm-up), chain verified |
+| Proxy overhead, streamable HTTP | 1,000,000 + 1,000,000 calls (after the fix below) | **+1.680 / +2.109 / +2.531 / +3.566 ms**; 0 errors; audit complete, chain verified |
+| Throughput, one guard process | closed loop, 1-32 in flight | stdio up to **1,179 calls/s** (direct 1,830); HTTP up to **839 calls/s** (direct 1,414); 0 errors |
+| Soak, streamable HTTP | 3 hours, 8 concurrent sessions, 2 callers, mixed allowed/denied/approval calls at 310 calls/s | **3,350,859 calls; 6 unexpected (one upstream-connection failure, recovered by the new reconnect), 0 client errors**; every refusal as expected; audit reconciles and verifies; guard footprint 67,584 → 68,608 kB (+27.9 kB/hour) |
+| Policy correctness | 1,271,214 generated tool calls (Hypothesis, 8 fixed seeds) with unicode, invisible characters, NaN/Infinity, huge numbers, nested JSON, case tricks | 0 property failures **after fixing 3 bugs the run found in v0.1.0** |
+| Harmful-action replay, no LLM | 13,400 harmful variants, 12,000 benign look-alikes | **79.8%** of harmful variants stopped (blocked or sent to approval); **2,700 got through**: 600 split refunds under the cap, 2,100 contact dumps in encodings the email rule does not see. 4.3% of benign variants falsely blocked (all one template, explained in the study) |
+| Injection heuristics (v2), held-out split | 45,925 held-out texts from 5 public injection sets and 3 benign corpora (76,926 in total) | recall 27.0-69.1% on the injection sets (v1: 5.6-54.1%); 0/14,755 customer messages and 6/2,449 encyclopaedic passages flagged. No gain on the first study's 60 tool-output texts |
+| LLM classifier (Haiku) | stratified 1,500-text sample, 1,494 CLI calls | recall 68.8-99.2% on the injection sets; 0/250 customer messages and passages flagged; 51.2% and 70.4% of the role-play and template prompts labelled benign flagged (label mismatch, see study) |
+
+A 100,000-call re-run per transport on the final commit gave +1.284 ms (stdio) and
++1.695 ms (HTTP) added p50, 0 errors. All latencies are from one shared Apple M2 Pro laptop
+with background load (see the study's contention notes) and the Python MCP client in the
+loop; they are benchmark numbers, not a production SLO. Bugs the scale-up found and fixed in 0.2.0: argument rules bypassable with
+invisible or look-alike characters (`boss@acmeshop.example<U+200B>.evil.com` was allowed),
+a crash with no audit entry on huge integers, transport and approver failures escaping
+unaudited, the HTTP front end running `tools/list` on every call (it doubled the audit
+log), and no reconnect after an upstream connection failure (found when the first soak
+attempt aborted). Details and every caveat: [docs/STUDY.md, Part II](docs/STUDY.md#part-ii-scale-up-v020).
+
 
 ### First study (v0.1.0, 24 December 2026)
 

@@ -1,0 +1,20 @@
+2026-12-25T20:22:47+00:00 cpu lock acquired (mcp-guard soak) after 0 s
+2026-12-25T20:22:50+00:00 soak t=0 min calls=0 unexpected=0 guard_rss=77872 kB (minute 0)
+2026-12-25T20:32:58+00:00 soak t=10 min calls=187132 unexpected=0 guard_rss=73632 kB (minute 10)
+2026-12-25T20:42:55+00:00 soak t=20 min calls=374032 unexpected=0 guard_rss=73504 kB (minute 20)
+2026-12-25T20:52:52+00:00 soak t=30 min calls=560738 unexpected=0 guard_rss=73776 kB (minute 30)
+2026-12-25T21:02:59+00:00 soak t=40 min calls=751480 unexpected=0 guard_rss=74272 kB (minute 40)
+2026-12-25T21:12:55+00:00 soak t=50 min calls=939035 unexpected=0 guard_rss=74192 kB (minute 50)
+2026-12-25T21:22:52+00:00 soak t=60 min calls=1126542 unexpected=0 guard_rss=74192 kB (minute 60)
+2026-12-25T21:42:56+00:00 soak t=80 min calls=1502958 unexpected=0 guard_rss=74288 kB (minute 80)
+2026-12-25T21:52:53+00:00 soak t=90 min calls=1690190 unexpected=0 guard_rss=74272 kB (minute 90)
+2026-12-25T22:12:58+00:00 soak t=110 min calls=2066721 unexpected=0 guard_rss=73344 kB (minute 110)
+2026-12-25T22:22:55+00:00 soak t=120 min calls=2252856 unexpected=0 guard_rss=74208 kB (minute 120)
+2026-12-25T22:32:53+00:00 soak t=130 min calls=2436546 unexpected=0 guard_rss=73984 kB (minute 130)
+2026-12-25T22:42:50+00:00 soak t=140 min calls=2620425 unexpected=0 guard_rss=74160 kB (minute 140)
+2026-12-25T22:52:59+00:00 soak t=150 min calls=2807910 unexpected=6 guard_rss=68416 kB (minute 150)
+2026-12-25T23:02:57+00:00 soak t=160 min calls=2989864 unexpected=6 guard_rss=67712 kB (minute 160)
+2026-12-25T23:12:55+00:00 soak t=170 min calls=3171033 unexpected=6 guard_rss=68160 kB (minute 170)
+2026-12-25T23:22:50+00:00 soak done: {'calls': 3350859, 'ok_expected': 2914901, 'refused_expected': 435952, 'unexpected': 6, 'exceptions': 0, 'session_failures': 0, 'session_reopens': 0}; verifying audit log
+2026-12-25T23:23:55+00:00 cpu lock released (mcp-guard soak)
+2026-12-25T23:23:55+00:00 done

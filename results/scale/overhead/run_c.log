@@ -1,0 +1,7 @@
+2026-12-25T23:26:48+00:00 cpu lock acquired (mcp-guard overhead_scale) after 0 s
+2026-12-25T23:26:48+00:00 latency phase stdio: 100000 calls per condition
+2026-12-25T23:32:00+00:00 stdio: verifying audit log (75 MB)
+2026-12-25T23:32:02+00:00 latency phase http: 100000 calls per condition
+2026-12-25T23:39:22+00:00 http: verifying audit log (75 MB)
+2026-12-25T23:39:24+00:00 cpu lock released (mcp-guard overhead_scale)
+2026-12-25T23:39:24+00:00 done

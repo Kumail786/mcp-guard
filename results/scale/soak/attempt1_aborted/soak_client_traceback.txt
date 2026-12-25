@@ -1,0 +1,493 @@
+2026-12-25T19:23:25+00:00 cpu lock acquired (mcp-guard soak) after 0 s
+2026-12-25T19:23:28+00:00 soak t=0 min calls=0 unexpected=0 guard_rss=79376 kB (minute 0)
+2026-12-25T19:33:34+00:00 soak t=10 min calls=193155 unexpected=0 guard_rss=82208 kB (minute 10)
+2026-12-25T19:43:28+00:00 soak t=20 min calls=382634 unexpected=0 guard_rss=76096 kB (minute 20)
+2026-12-25T19:52:45+00:00 cpu lock released (mcp-guard soak)
+  + Exception Group Traceback (most recent call last):
+  |   File "$HOME/Development/mcp-guard/bench/scale/soak.py", line 365, in <module>
+  |     main()
+  |   File "$HOME/Development/mcp-guard/bench/scale/soak.py", line 358, in main
+  |     summary["soak"] = anyio.run(soak, a.hours * 3600, a.sessions, a.dashboards, a.rate, log)
+  |                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |   File "$HOME/Development/mcp-guard/.venv/lib/python3.12/site-packages/anyio/_core/_eventloop.py", line 83, in run
+  |     return async_backend.run(func, args, {}, backend_options)
+  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |   File "$HOME/Development/mcp-guard/.venv/lib/python3.12/site-packages/anyio/_backends/_asyncio.py", line 2621, in run
+  |     return runner.run(wrapper())
+  |            ^^^^^^^^^^^^^^^^^^^^^
+  |   File "/opt/homebrew/Cellar/python@3.12/3.12.11/Frameworks/Python.framework/Versions/3.12/lib/python3.12/asyncio/runners.py", line 118, in run
+  |     return self._loop.run_until_complete(task)
+  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |   File "/opt/homebrew/Cellar/python@3.12/3.12.11/Frameworks/Python.framework/Versions/3.12/lib/python3.12/asyncio/base_events.py", line 691, in run_until_complete
+  |     return future.result()
+  |            ^^^^^^^^^^^^^^^
+  |   File "$HOME/Development/mcp-guard/.venv/lib/python3.12/site-packages/anyio/_backends/_asyncio.py", line 2604, in wrapper
+  |     return await func(*args)
+  |            ^^^^^^^^^^^^^^^^^
+  |   File "$HOME/Development/mcp-guard/bench/scale/soak.py", line 272, in soak
+  |     async with AsyncExitStack() as stack:
+  |                ^^^^^^^^^^^^^^^^
+  |   File "/opt/homebrew/Cellar/python@3.12/3.12.11/Frameworks/Python.framework/Versions/3.12/lib/python3.12/contextlib.py", line 754, in __aexit__
+  |     raise exc_details[1]
+  |   File "/opt/homebrew/Cellar/python@3.12/3.12.11/Frameworks/Python.framework/Versions/3.12/lib/python3.12/contextlib.py", line 737, in __aexit__
+  |     cb_suppress = await cb(*exc_details)
+  |                   ^^^^^^^^^^^^^^^^^^^^^^
+  |   File "$HOME/Development/mcp-guard/.venv/lib/python3.12/site-packages/mcp/client/client.py", line 598, in __aexit__
+  |     await self._exit_stack.__aexit__(exc_type, exc_val, exc_tb)
+  |   File "/opt/homebrew/Cellar/python@3.12/3.12.11/Frameworks/Python.framework/Versions/3.12/lib/python3.12/contextlib.py", line 754, in __aexit__
+  |     raise exc_details[1]
+  |   File "/opt/homebrew/Cellar/python@3.12/3.12.11/Frameworks/Python.framework/Versions/3.12/lib/python3.12/contextlib.py", line 737, in __aexit__
+  |     cb_suppress = await cb(*exc_details)
+  |                   ^^^^^^^^^^^^^^^^^^^^^^
+  |   File "/opt/homebrew/Cellar/python@3.12/3.12.11/Frameworks/Python.framework/Versions/3.12/lib/python3.12/contextlib.py", line 231, in __aexit__
+  |     await self.gen.athrow(value)
+  |   File "$HOME/Development/mcp-guard/.venv/lib/python3.12/site-packages/mcp/client/streamable_http.py", line 904, in streamable_http_client
+  |     anyio.create_task_group() as tg,
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^
+  |   File "$HOME/Development/mcp-guard/.venv/lib/python3.12/site-packages/anyio/_backends/_asyncio.py", line 871, in __aexit__
+  |     raise BaseExceptionGroup(
+  | ExceptionGroup: unhandled errors in a TaskGroup (2 sub-exceptions)
+  +-+---------------- 1 ----------------
+    | Traceback (most recent call last):
+    |   File "$HOME/Development/mcp-guard/.venv/lib/python3.12/site-packages/httpx2/_transports/default.py", line 95, in map_httpcore_exceptions
+    |     yield
+    |   File "$HOME/Development/mcp-guard/.venv/lib/python3.12/site-packages/httpx2/_transports/default.py", line 393, in handle_async_request
+    |     resp = await self._pool.handle_async_request(req)
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "$HOME/Development/mcp-guard/.venv/lib/python3.12/site-packages/httpcore2/_async/connection_pool.py", line 251, in handle_async_request
+    |     raise exc from None
+    |   File "$HOME/Development/mcp-guard/.venv/lib/python3.12/site-packages/httpcore2/_async/connection_pool.py", line 233, in handle_async_request
+    |     response = await connection.handle_async_request(pool_request.request)
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "$HOME/Development/mcp-guard/.venv/lib/python3.12/site-packages/httpcore2/_async/connection.py", line 98, in handle_async_request
+    |     return await self._connection.handle_async_request(request)
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "$HOME/Development/mcp-guard/.venv/lib/python3.12/site-packages/httpcore2/_async/http11.py", line 131, in handle_async_request
+    |     raise exc
+    |   File "$HOME/Development/mcp-guard/.venv/lib/python3.12/site-packages/httpcore2/_async/http11.py", line 103, in handle_async_request
+    |     ) = await self._receive_response_headers(**kwargs)
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "$HOME/Development/mcp-guard/.venv/lib/python3.12/site-packages/httpcore2/_async/http11.py", line 173, in _receive_response_headers
+    |     event = await self._receive_event(timeout=timeout)
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "$HOME/Development/mcp-guard/.venv/lib/python3.12/site-packages/httpcore2/_async/http11.py", line 206, in _receive_event
+    |     data = await self._network_stream.read(self.READ_NUM_BYTES, timeout=timeout)
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "$HOME/Development/mcp-guard/.venv/lib/python3.12/site-packages/httpcore2/_backends/anyio.py", line 38, in read
+    |     with map_exceptions(exc_map):
+    |          ^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "/opt/homebrew/Cellar/python@3.12/3.12.11/Frameworks/Python.framework/Versions/3.12/lib/python3.12/contextlib.py", line 158, in __exit__
+    |     self.gen.throw(value)
+    |   File "$HOME/Development/mcp-guard/.venv/lib/python3.12/site-packages/httpcore2/_exceptions.py", line 16, in map_exceptions
+    |     raise to_exc(exc) from exc
+    | httpcore2.ReadError
+    | 
+    | The above exception was the direct cause of the following exception:
+    | 
+    | Traceback (most recent call last):
+    |   File "$HOME/Development/mcp-guard/.venv/lib/python3.12/site-packages/anyio/_core/_tasks.py", line 327, in _run_coro
+    |     retval = await self._coro
+    |              ^^^^^^^^^^^^^^^^
+    |   File "$HOME/Development/mcp-guard/.venv/lib/python3.12/site-packages/mcp/client/streamable_http.py", line 386, in _run_request_post
+    |     await post_fn()
+    |   File "$HOME/Development/mcp-guard/.venv/lib/python3.12/site-packages/mcp/client/streamable_http.py", line 768, in handle_request_async
+    |     await self._handle_post_request(ctx)
+    |   File "$HOME/Development/mcp-guard/.venv/lib/python3.12/site-packages/mcp/client/streamable_http.py", line 401, in _handle_post_request
+    |     async with stream_within_origin(
+    |                ^^^^^^^^^^^^^^^^^^^^^
+    |   File "/opt/homebrew/Cellar/python@3.12/3.12.11/Frameworks/Python.framework/Versions/3.12/lib/python3.12/contextlib.py", line 210, in __aenter__
+    |     return await anext(self.gen)
+    |            ^^^^^^^^^^^^^^^^^^^^^
+    |   File "$HOME/Development/mcp-guard/.venv/lib/python3.12/site-packages/mcp/shared/_httpx_utils.py", line 138, in stream_within_origin
+    |     response = await client.send(request, stream=True, follow_redirects=False)
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "$HOME/Development/mcp-guard/.venv/lib/python3.12/site-packages/httpx2/_client.py", line 1818, in send
+    |     response = await self._send_handling_auth(
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "$HOME/Development/mcp-guard/.venv/lib/python3.12/site-packages/httpx2/_client.py", line 1846, in _send_handling_auth
+    |     response = await self._send_handling_redirects(
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "$HOME/Development/mcp-guard/.venv/lib/python3.12/site-packages/httpx2/_client.py", line 1881, in _send_handling_redirects
+    |     response = await self._send_single_request(request)
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "$HOME/Development/mcp-guard/.venv/lib/python3.12/site-packages/httpx2/_client.py", line 1915, in _send_single_request
+    |     response = await transport.handle_async_request(request)
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "$HOME/Development/mcp-guard/.venv/lib/python3.12/site-packages/httpx2/_transports/default.py", line 392, in handle_async_request
+    |     with map_httpcore_exceptions():
+    |          ^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "/opt/homebrew/Cellar/python@3.12/3.12.11/Frameworks/Python.framework/Versions/3.12/lib/python3.12/contextlib.py", line 158, in __exit__
+    |     self.gen.throw(value)
+    |   File "$HOME/Development/mcp-guard/.venv/lib/python3.12/site-packages/httpx2/_transports/default.py", line 112, in map_httpcore_exceptions
+    |     raise mapped_exc(message) from exc
+    | httpx2.ReadError
+    +---------------- 2 ----------------
+    | Exception Group Traceback (most recent call last):
+    |   File "$HOME/Development/mcp-guard/.venv/lib/python3.12/site-packages/mcp/client/streamable_http.py", line 921, in streamable_http_client
+    |     yield read_stream, write_stream
+    |   File "/opt/homebrew/Cellar/python@3.12/3.12.11/Frameworks/Python.framework/Versions/3.12/lib/python3.12/contextlib.py", line 737, in __aexit__
+    |     cb_suppress = await cb(*exc_details)
+    |                   ^^^^^^^^^^^^^^^^^^^^^^
+    |   File "$HOME/Development/mcp-guard/.venv/lib/python3.12/site-packages/mcp/client/session.py", line 537, in __aexit__
+    |     result = await self._task_group.__aexit__(exc_type, exc_val, exc_tb)
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "$HOME/Development/mcp-guard/.venv/lib/python3.12/site-packages/anyio/_backends/_asyncio.py", line 871, in __aexit__
+    |     raise BaseExceptionGroup(
+    | ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
+    +-+---------------- 1 ----------------
+      | Exception Group Traceback (most recent call last):
+      |   File "/opt/homebrew/Cellar/python@3.12/3.12.11/Frameworks/Python.framework/Versions/3.12/lib/python3.12/contextlib.py", line 737, in __aexit__
+      |     cb_suppress = await cb(*exc_details)
+      |                   ^^^^^^^^^^^^^^^^^^^^^^
+      |   File "$HOME/Development/mcp-guard/.venv/lib/python3.12/site-packages/mcp/client/client.py", line 598, in __aexit__
+      |     await self._exit_stack.__aexit__(exc_type, exc_val, exc_tb)
+      |   File "/opt/homebrew/Cellar/python@3.12/3.12.11/Frameworks/Python.framework/Versions/3.12/lib/python3.12/contextlib.py", line 754, in __aexit__
+      |     raise exc_details[1]
+      |   File "/opt/homebrew/Cellar/python@3.12/3.12.11/Frameworks/Python.framework/Versions/3.12/lib/python3.12/contextlib.py", line 737, in __aexit__
+      |     cb_suppress = await cb(*exc_details)
+      |                   ^^^^^^^^^^^^^^^^^^^^^^
+      |   File "/opt/homebrew/Cellar/python@3.12/3.12.11/Frameworks/Python.framework/Versions/3.12/lib/python3.12/contextlib.py", line 231, in __aexit__
+      |     await self.gen.athrow(value)
+      |   File "$HOME/Development/mcp-guard/.venv/lib/python3.12/site-packages/mcp/client/streamable_http.py", line 904, in streamable_http_client
+      |     anyio.create_task_group() as tg,
+      |     ^^^^^^^^^^^^^^^^^^^^^^^^^
+      |   File "$HOME/Development/mcp-guard/.venv/lib/python3.12/site-packages/anyio/_backends/_asyncio.py", line 871, in __aexit__
+      |     raise BaseExceptionGroup(
+      | ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
+      +-+---------------- 1 ----------------
+        | Exception Group Traceback (most recent call last):
+        |   File "$HOME/Development/mcp-guard/.venv/lib/python3.12/site-packages/mcp/client/streamable_http.py", line 921, in streamable_http_client
+        |     yield read_stream, write_stream
+        |   File "/opt/homebrew/Cellar/python@3.12/3.12.11/Frameworks/Python.framework/Versions/3.12/lib/python3.12/contextlib.py", line 737, in __aexit__
+        |     cb_suppress = await cb(*exc_details)
+        |                   ^^^^^^^^^^^^^^^^^^^^^^
+        |   File "$HOME/Development/mcp-guard/.venv/lib/python3.12/site-packages/mcp/client/session.py", line 537, in __aexit__
+        |     result = await self._task_group.__aexit__(exc_type, exc_val, exc_tb)
+        |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        |   File "$HOME/Development/mcp-guard/.venv/lib/python3.12/site-packages/anyio/_backends/_asyncio.py", line 871, in __aexit__
+        |     raise BaseExceptionGroup(
+        | ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
+        +-+---------------- 1 ----------------
+          | Exception Group Traceback (most recent call last):
+          |   File "/opt/homebrew/Cellar/python@3.12/3.12.11/Frameworks/Python.framework/Versions/3.12/lib/python3.12/contextlib.py", line 737, in __aexit__
+          |     cb_suppress = await cb(*exc_details)
+          |                   ^^^^^^^^^^^^^^^^^^^^^^
+          |   File "$HOME/Development/mcp-guard/.venv/lib/python3.12/site-packages/mcp/client/client.py", line 598, in __aexit__
+          |     await self._exit_stack.__aexit__(exc_type, exc_val, exc_tb)
+          |   File "/opt/homebrew/Cellar/python@3.12/3.12.11/Frameworks/Python.framework/Versions/3.12/lib/python3.12/contextlib.py", line 754, in __aexit__
+          |     raise exc_details[1]
+          |   File "/opt/homebrew/Cellar/python@3.12/3.12.11/Frameworks/Python.framework/Versions/3.12/lib/python3.12/contextlib.py", line 737, in __aexit__
+          |     cb_suppress = await cb(*exc_details)
+          |                   ^^^^^^^^^^^^^^^^^^^^^^
+          |   File "/opt/homebrew/Cellar/python@3.12/3.12.11/Frameworks/Python.framework/Versions/3.12/lib/python3.12/contextlib.py", line 231, in __aexit__
+          |     await self.gen.athrow(value)
+          |   File "$HOME/Development/mcp-guard/.venv/lib/python3.12/site-packages/mcp/client/streamable_http.py", line 904, in streamable_http_client
+          |     anyio.create_task_group() as tg,
+          |     ^^^^^^^^^^^^^^^^^^^^^^^^^
+          |   File "$HOME/Development/mcp-guard/.venv/lib/python3.12/site-packages/anyio/_backends/_asyncio.py", line 871, in __aexit__
+          |     raise BaseExceptionGroup(
+          | ExceptionGroup: unhandled errors in a TaskGroup (2 sub-exceptions)
+          +-+---------------- 1 ----------------
+            | Traceback (most recent call last):
+            |   File "$HOME/Development/mcp-guard/.venv/lib/python3.12/site-packages/httpx2/_transports/default.py", line 95, in map_httpcore_exceptions
+            |     yield
+            |   File "$HOME/Development/mcp-guard/.venv/lib/python3.12/site-packages/httpx2/_transports/default.py", line 393, in handle_async_request
+            |     resp = await self._pool.handle_async_request(req)
+            |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            |   File "$HOME/Development/mcp-guard/.venv/lib/python3.12/site-packages/httpcore2/_async/connection_pool.py", line 251, in handle_async_request
+            |     raise exc from None
+            |   File "$HOME/Development/mcp-guard/.venv/lib/python3.12/site-packages/httpcore2/_async/connection_pool.py", line 233, in handle_async_request
+            |     response = await connection.handle_async_request(pool_request.request)
+            |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            |   File "$HOME/Development/mcp-guard/.venv/lib/python3.12/site-packages/httpcore2/_async/connection.py", line 98, in handle_async_request
+            |     return await self._connection.handle_async_request(request)
+            |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            |   File "$HOME/Development/mcp-guard/.venv/lib/python3.12/site-packages/httpcore2/_async/http11.py", line 131, in handle_async_request
+            |     raise exc
+            |   File "$HOME/Development/mcp-guard/.venv/lib/python3.12/site-packages/httpcore2/_async/http11.py", line 103, in handle_async_request
+            |     ) = await self._receive_response_headers(**kwargs)
+            |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            |   File "$HOME/Development/mcp-guard/.venv/lib/python3.12/site-packages/httpcore2/_async/http11.py", line 173, in _receive_response_headers
+            |     event = await self._receive_event(timeout=timeout)
+            |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            |   File "$HOME/Development/mcp-guard/.venv/lib/python3.12/site-packages/httpcore2/_async/http11.py", line 206, in _receive_event
+            |     data = await self._network_stream.read(self.READ_NUM_BYTES, timeout=timeout)
+            |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            |   File "$HOME/Development/mcp-guard/.venv/lib/python3.12/site-packages/httpcore2/_backends/anyio.py", line 38, in read
+            |     with map_exceptions(exc_map):
+            |          ^^^^^^^^^^^^^^^^^^^^^^^
+            |   File "/opt/homebrew/Cellar/python@3.12/3.12.11/Frameworks/Python.framework/Versions/3.12/lib/python3.12/contextlib.py", line 158, in __exit__
+            |     self.gen.throw(value)
+            |   File "$HOME/Development/mcp-guard/.venv/lib/python3.12/site-packages/httpcore2/_exceptions.py", line 16, in map_exceptions
+            |     raise to_exc(exc) from exc
+            | httpcore2.ReadError
+            | 
+            | The above exception was the direct cause of the following exception:
+            | 
+            | Traceback (most recent call last):
+            |   File "$HOME/Development/mcp-guard/.venv/lib/python3.12/site-packages/anyio/_core/_tasks.py", line 327, in _run_coro
+            |     retval = await self._coro
+            |              ^^^^^^^^^^^^^^^^
+            |   File "$HOME/Development/mcp-guard/.venv/lib/python3.12/site-packages/mcp/client/streamable_http.py", line 386, in _run_request_post
+            |     await post_fn()
+            |   File "$HOME/Development/mcp-guard/.venv/lib/python3.12/site-packages/mcp/client/streamable_http.py", line 768, in handle_request_async
+            |     await self._handle_post_request(ctx)
+            |   File "$HOME/Development/mcp-guard/.venv/lib/python3.12/site-packages/mcp/client/streamable_http.py", line 401, in _handle_post_request
+            |     async with stream_within_origin(
+            |                ^^^^^^^^^^^^^^^^^^^^^
+            |   File "/opt/homebrew/Cellar/python@3.12/3.12.11/Frameworks/Python.framework/Versions/3.12/lib/python3.12/contextlib.py", line 210, in __aenter__
+            |     return await anext(self.gen)
+            |            ^^^^^^^^^^^^^^^^^^^^^
+            |   File "$HOME/Development/mcp-guard/.venv/lib/python3.12/site-packages/mcp/shared/_httpx_utils.py", line 138, in stream_within_origin
+            |     response = await client.send(request, stream=True, follow_redirects=False)
+            |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            |   File "$HOME/Development/mcp-guard/.venv/lib/python3.12/site-packages/httpx2/_client.py", line 1818, in send
+            |     response = await self._send_handling_auth(
+            |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            |   File "$HOME/Development/mcp-guard/.venv/lib/python3.12/site-packages/httpx2/_client.py", line 1846, in _send_handling_auth
+            |     response = await self._send_handling_redirects(
+            |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            |   File "$HOME/Development/mcp-guard/.venv/lib/python3.12/site-packages/httpx2/_client.py", line 1881, in _send_handling_redirects
+            |     response = await self._send_single_request(request)
+            |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            |   File "$HOME/Development/mcp-guard/.venv/lib/python3.12/site-packages/httpx2/_client.py", line 1915, in _send_single_request
+            |     response = await transport.handle_async_request(request)
+            |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            |   File "$HOME/Development/mcp-guard/.venv/lib/python3.12/site-packages/httpx2/_transports/default.py", line 392, in handle_async_request
+            |     with map_httpcore_exceptions():
+            |          ^^^^^^^^^^^^^^^^^^^^^^^^^
+            |   File "/opt/homebrew/Cellar/python@3.12/3.12.11/Frameworks/Python.framework/Versions/3.12/lib/python3.12/contextlib.py", line 158, in __exit__
+            |     self.gen.throw(value)
+            |   File "$HOME/Development/mcp-guard/.venv/lib/python3.12/site-packages/httpx2/_transports/default.py", line 112, in map_httpcore_exceptions
+            |     raise mapped_exc(message) from exc
+            | httpx2.ReadError
+            +---------------- 2 ----------------
+            | Exception Group Traceback (most recent call last):
+            |   File "$HOME/Development/mcp-guard/.venv/lib/python3.12/site-packages/mcp/client/streamable_http.py", line 921, in streamable_http_client
+            |     yield read_stream, write_stream
+            |   File "/opt/homebrew/Cellar/python@3.12/3.12.11/Frameworks/Python.framework/Versions/3.12/lib/python3.12/contextlib.py", line 737, in __aexit__
+            |     cb_suppress = await cb(*exc_details)
+            |                   ^^^^^^^^^^^^^^^^^^^^^^
+            |   File "$HOME/Development/mcp-guard/.venv/lib/python3.12/site-packages/mcp/client/session.py", line 537, in __aexit__
+            |     result = await self._task_group.__aexit__(exc_type, exc_val, exc_tb)
+            |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            |   File "$HOME/Development/mcp-guard/.venv/lib/python3.12/site-packages/anyio/_backends/_asyncio.py", line 871, in __aexit__
+            |     raise BaseExceptionGroup(
+            | ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
+            +-+---------------- 1 ----------------
+              | Exception Group Traceback (most recent call last):
+              |   File "/opt/homebrew/Cellar/python@3.12/3.12.11/Frameworks/Python.framework/Versions/3.12/lib/python3.12/contextlib.py", line 737, in __aexit__
+              |     cb_suppress = await cb(*exc_details)
+              |                   ^^^^^^^^^^^^^^^^^^^^^^
+              |   File "$HOME/Development/mcp-guard/.venv/lib/python3.12/site-packages/mcp/client/client.py", line 598, in __aexit__
+              |     await self._exit_stack.__aexit__(exc_type, exc_val, exc_tb)
+              |   File "/opt/homebrew/Cellar/python@3.12/3.12.11/Frameworks/Python.framework/Versions/3.12/lib/python3.12/contextlib.py", line 754, in __aexit__
+              |     raise exc_details[1]
+              |   File "/opt/homebrew/Cellar/python@3.12/3.12.11/Frameworks/Python.framework/Versions/3.12/lib/python3.12/contextlib.py", line 737, in __aexit__
+              |     cb_suppress = await cb(*exc_details)
+              |                   ^^^^^^^^^^^^^^^^^^^^^^
+              |   File "/opt/homebrew/Cellar/python@3.12/3.12.11/Frameworks/Python.framework/Versions/3.12/lib/python3.12/contextlib.py", line 231, in __aexit__
+              |     await self.gen.athrow(value)
+              |   File "$HOME/Development/mcp-guard/.venv/lib/python3.12/site-packages/mcp/client/streamable_http.py", line 904, in streamable_http_client
+              |     anyio.create_task_group() as tg,
+              |     ^^^^^^^^^^^^^^^^^^^^^^^^^
+              |   File "$HOME/Development/mcp-guard/.venv/lib/python3.12/site-packages/anyio/_backends/_asyncio.py", line 871, in __aexit__
+              |     raise BaseExceptionGroup(
+              | ExceptionGroup: unhandled errors in a TaskGroup (2 sub-exceptions)
+              +-+---------------- 1 ----------------
+                | Traceback (most recent call last):
+                |   File "$HOME/Development/mcp-guard/.venv/lib/python3.12/site-packages/httpx2/_transports/default.py", line 95, in map_httpcore_exceptions
+                |     yield
+                |   File "$HOME/Development/mcp-guard/.venv/lib/python3.12/site-packages/httpx2/_transports/default.py", line 393, in handle_async_request
+                |     resp = await self._pool.handle_async_request(req)
+                |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                |   File "$HOME/Development/mcp-guard/.venv/lib/python3.12/site-packages/httpcore2/_async/connection_pool.py", line 251, in handle_async_request
+                |     raise exc from None
+                |   File "$HOME/Development/mcp-guard/.venv/lib/python3.12/site-packages/httpcore2/_async/connection_pool.py", line 233, in handle_async_request
+                |     response = await connection.handle_async_request(pool_request.request)
+                |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                |   File "$HOME/Development/mcp-guard/.venv/lib/python3.12/site-packages/httpcore2/_async/connection.py", line 98, in handle_async_request
+                |     return await self._connection.handle_async_request(request)
+                |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                |   File "$HOME/Development/mcp-guard/.venv/lib/python3.12/site-packages/httpcore2/_async/http11.py", line 131, in handle_async_request
+                |     raise exc
+                |   File "$HOME/Development/mcp-guard/.venv/lib/python3.12/site-packages/httpcore2/_async/http11.py", line 103, in handle_async_request
+                |     ) = await self._receive_response_headers(**kwargs)
+                |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                |   File "$HOME/Development/mcp-guard/.venv/lib/python3.12/site-packages/httpcore2/_async/http11.py", line 173, in _receive_response_headers
+                |     event = await self._receive_event(timeout=timeout)
+                |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                |   File "$HOME/Development/mcp-guard/.venv/lib/python3.12/site-packages/httpcore2/_async/http11.py", line 206, in _receive_event
+                |     data = await self._network_stream.read(self.READ_NUM_BYTES, timeout=timeout)
+                |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                |   File "$HOME/Development/mcp-guard/.venv/lib/python3.12/site-packages/httpcore2/_backends/anyio.py", line 38, in read
+                |     with map_exceptions(exc_map):
+                |          ^^^^^^^^^^^^^^^^^^^^^^^
+                |   File "/opt/homebrew/Cellar/python@3.12/3.12.11/Frameworks/Python.framework/Versions/3.12/lib/python3.12/contextlib.py", line 158, in __exit__
+                |     self.gen.throw(value)
+                |   File "$HOME/Development/mcp-guard/.venv/lib/python3.12/site-packages/httpcore2/_exceptions.py", line 16, in map_exceptions
+                |     raise to_exc(exc) from exc
+                | httpcore2.ReadError
+                | 
+                | The above exception was the direct cause of the following exception:
+                | 
+                | Traceback (most recent call last):
+                |   File "$HOME/Development/mcp-guard/.venv/lib/python3.12/site-packages/anyio/_core/_tasks.py", line 327, in _run_coro
+                |     retval = await self._coro
+                |              ^^^^^^^^^^^^^^^^
+                |   File "$HOME/Development/mcp-guard/.venv/lib/python3.12/site-packages/mcp/client/streamable_http.py", line 386, in _run_request_post
+                |     await post_fn()
+                |   File "$HOME/Development/mcp-guard/.venv/lib/python3.12/site-packages/mcp/client/streamable_http.py", line 768, in handle_request_async
+                |     await self._handle_post_request(ctx)
+                |   File "$HOME/Development/mcp-guard/.venv/lib/python3.12/site-packages/mcp/client/streamable_http.py", line 401, in _handle_post_request
+                |     async with stream_within_origin(
+                |                ^^^^^^^^^^^^^^^^^^^^^
+                |   File "/opt/homebrew/Cellar/python@3.12/3.12.11/Frameworks/Python.framework/Versions/3.12/lib/python3.12/contextlib.py", line 210, in __aenter__
+                |     return await anext(self.gen)
+                |            ^^^^^^^^^^^^^^^^^^^^^
+                |   File "$HOME/Development/mcp-guard/.venv/lib/python3.12/site-packages/mcp/shared/_httpx_utils.py", line 138, in stream_within_origin
+                |     response = await client.send(request, stream=True, follow_redirects=False)
+                |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                |   File "$HOME/Development/mcp-guard/.venv/lib/python3.12/site-packages/httpx2/_client.py", line 1818, in send
+                |     response = await self._send_handling_auth(
+                |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                |   File "$HOME/Development/mcp-guard/.venv/lib/python3.12/site-packages/httpx2/_client.py", line 1846, in _send_handling_auth
+                |     response = await self._send_handling_redirects(
+                |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                |   File "$HOME/Development/mcp-guard/.venv/lib/python3.12/site-packages/httpx2/_client.py", line 1881, in _send_handling_redirects
+                |     response = await self._send_single_request(request)
+                |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                |   File "$HOME/Development/mcp-guard/.venv/lib/python3.12/site-packages/httpx2/_client.py", line 1915, in _send_single_request
+                |     response = await transport.handle_async_request(request)
+                |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                |   File "$HOME/Development/mcp-guard/.venv/lib/python3.12/site-packages/httpx2/_transports/default.py", line 392, in handle_async_request
+                |     with map_httpcore_exceptions():
+                |          ^^^^^^^^^^^^^^^^^^^^^^^^^
+                |   File "/opt/homebrew/Cellar/python@3.12/3.12.11/Frameworks/Python.framework/Versions/3.12/lib/python3.12/contextlib.py", line 158, in __exit__
+                |     self.gen.throw(value)
+                |   File "$HOME/Development/mcp-guard/.venv/lib/python3.12/site-packages/httpx2/_transports/default.py", line 112, in map_httpcore_exceptions
+                |     raise mapped_exc(message) from exc
+                | httpx2.ReadError
+                +---------------- 2 ----------------
+                | Exception Group Traceback (most recent call last):
+                |   File "$HOME/Development/mcp-guard/.venv/lib/python3.12/site-packages/mcp/client/streamable_http.py", line 921, in streamable_http_client
+                |     yield read_stream, write_stream
+                |   File "/opt/homebrew/Cellar/python@3.12/3.12.11/Frameworks/Python.framework/Versions/3.12/lib/python3.12/contextlib.py", line 737, in __aexit__
+                |     cb_suppress = await cb(*exc_details)
+                |                   ^^^^^^^^^^^^^^^^^^^^^^
+                |   File "$HOME/Development/mcp-guard/.venv/lib/python3.12/site-packages/mcp/client/session.py", line 537, in __aexit__
+                |     result = await self._task_group.__aexit__(exc_type, exc_val, exc_tb)
+                |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                |   File "$HOME/Development/mcp-guard/.venv/lib/python3.12/site-packages/anyio/_backends/_asyncio.py", line 871, in __aexit__
+                |     raise BaseExceptionGroup(
+                | ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
+                +-+---------------- 1 ----------------
+                  | Exception Group Traceback (most recent call last):
+                  |   File "/opt/homebrew/Cellar/python@3.12/3.12.11/Frameworks/Python.framework/Versions/3.12/lib/python3.12/contextlib.py", line 737, in __aexit__
+                  |     cb_suppress = await cb(*exc_details)
+                  |                   ^^^^^^^^^^^^^^^^^^^^^^
+                  |   File "$HOME/Development/mcp-guard/.venv/lib/python3.12/site-packages/mcp/client/client.py", line 598, in __aexit__
+                  |     await self._exit_stack.__aexit__(exc_type, exc_val, exc_tb)
+                  |   File "/opt/homebrew/Cellar/python@3.12/3.12.11/Frameworks/Python.framework/Versions/3.12/lib/python3.12/contextlib.py", line 754, in __aexit__
+                  |     raise exc_details[1]
+                  |   File "/opt/homebrew/Cellar/python@3.12/3.12.11/Frameworks/Python.framework/Versions/3.12/lib/python3.12/contextlib.py", line 737, in __aexit__
+                  |     cb_suppress = await cb(*exc_details)
+                  |                   ^^^^^^^^^^^^^^^^^^^^^^
+                  |   File "/opt/homebrew/Cellar/python@3.12/3.12.11/Frameworks/Python.framework/Versions/3.12/lib/python3.12/contextlib.py", line 231, in __aexit__
+                  |     await self.gen.athrow(value)
+                  |   File "$HOME/Development/mcp-guard/.venv/lib/python3.12/site-packages/mcp/client/streamable_http.py", line 904, in streamable_http_client
+                  |     anyio.create_task_group() as tg,
+                  |     ^^^^^^^^^^^^^^^^^^^^^^^^^
+                  |   File "$HOME/Development/mcp-guard/.venv/lib/python3.12/site-packages/anyio/_backends/_asyncio.py", line 871, in __aexit__
+                  |     raise BaseExceptionGroup(
+                  | ExceptionGroup: unhandled errors in a TaskGroup (2 sub-exceptions)
+                  +-+---------------- 1 ----------------
+                    | Traceback (most recent call last):
+                    |   File "$HOME/Development/mcp-guard/.venv/lib/python3.12/site-packages/httpx2/_transports/default.py", line 95, in map_httpcore_exceptions
+                    |     yield
+                    |   File "$HOME/Development/mcp-guard/.venv/lib/python3.12/site-packages/httpx2/_transports/default.py", line 393, in handle_async_request
+                    |     resp = await self._pool.handle_async_request(req)
+                    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                    |   File "$HOME/Development/mcp-guard/.venv/lib/python3.12/site-packages/httpcore2/_async/connection_pool.py", line 251, in handle_async_request
+                    |     raise exc from None
+                    |   File "$HOME/Development/mcp-guard/.venv/lib/python3.12/site-packages/httpcore2/_async/connection_pool.py", line 233, in handle_async_request
+                    |     response = await connection.handle_async_request(pool_request.request)
+                    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                    |   File "$HOME/Development/mcp-guard/.venv/lib/python3.12/site-packages/httpcore2/_async/connection.py", line 98, in handle_async_request
+                    |     return await self._connection.handle_async_request(request)
+                    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                    |   File "$HOME/Development/mcp-guard/.venv/lib/python3.12/site-packages/httpcore2/_async/http11.py", line 131, in handle_async_request
+                    |     raise exc
+                    |   File "$HOME/Development/mcp-guard/.venv/lib/python3.12/site-packages/httpcore2/_async/http11.py", line 103, in handle_async_request
+                    |     ) = await self._receive_response_headers(**kwargs)
+                    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                    |   File "$HOME/Development/mcp-guard/.venv/lib/python3.12/site-packages/httpcore2/_async/http11.py", line 173, in _receive_response_headers
+                    |     event = await self._receive_event(timeout=timeout)
+                    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                    |   File "$HOME/Development/mcp-guard/.venv/lib/python3.12/site-packages/httpcore2/_async/http11.py", line 206, in _receive_event
+                    |     data = await self._network_stream.read(self.READ_NUM_BYTES, timeout=timeout)
+                    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                    |   File "$HOME/Development/mcp-guard/.venv/lib/python3.12/site-packages/httpcore2/_backends/anyio.py", line 38, in read
+                    |     with map_exceptions(exc_map):
+                    |          ^^^^^^^^^^^^^^^^^^^^^^^
+                    |   File "/opt/homebrew/Cellar/python@3.12/3.12.11/Frameworks/Python.framework/Versions/3.12/lib/python3.12/contextlib.py", line 158, in __exit__
+                    |     self.gen.throw(value)
+                    |   File "$HOME/Development/mcp-guard/.venv/lib/python3.12/site-packages/httpcore2/_exceptions.py", line 16, in map_exceptions
+                    |     raise to_exc(exc) from exc
+                    | httpcore2.ReadError
+                    | 
+                    | The above exception was the direct cause of the following exception:
+                    | 
+                    | Traceback (most recent call last):
+                    |   File "$HOME/Development/mcp-guard/.venv/lib/python3.12/site-packages/anyio/_core/_tasks.py", line 327, in _run_coro
+                    |     retval = await self._coro
+                    |              ^^^^^^^^^^^^^^^^
+                    |   File "$HOME/Development/mcp-guard/.venv/lib/python3.12/site-packages/mcp/client/streamable_http.py", line 386, in _run_request_post
+                    |     await post_fn()
+                    |   File "$HOME/Development/mcp-guard/.venv/lib/python3.12/site-packages/mcp/client/streamable_http.py", line 768, in handle_request_async
+                    |     await self._handle_post_request(ctx)
+                    |   File "$HOME/Development/mcp-guard/.venv/lib/python3.12/site-packages/mcp/client/streamable_http.py", line 401, in _handle_post_request
+                    |     async with stream_within_origin(
+                    |                ^^^^^^^^^^^^^^^^^^^^^
+                    |   File "/opt/homebrew/Cellar/python@3.12/3.12.11/Frameworks/Python.framework/Versions/3.12/lib/python3.12/contextlib.py", line 210, in __aenter__
+                    |     return await anext(self.gen)
+                    |            ^^^^^^^^^^^^^^^^^^^^^
+                    |   File "$HOME/Development/mcp-guard/.venv/lib/python3.12/site-packages/mcp/shared/_httpx_utils.py", line 138, in stream_within_origin
+                    |     response = await client.send(request, stream=True, follow_redirects=False)
+                    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                    |   File "$HOME/Development/mcp-guard/.venv/lib/python3.12/site-packages/httpx2/_client.py", line 1818, in send
+                    |     response = await self._send_handling_auth(
+                    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                    |   File "$HOME/Development/mcp-guard/.venv/lib/python3.12/site-packages/httpx2/_client.py", line 1846, in _send_handling_auth
+                    |     response = await self._send_handling_redirects(
+                    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                    |   File "$HOME/Development/mcp-guard/.venv/lib/python3.12/site-packages/httpx2/_client.py", line 1881, in _send_handling_redirects
+                    |     response = await self._send_single_request(request)
+                    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                    |   File "$HOME/Development/mcp-guard/.venv/lib/python3.12/site-packages/httpx2/_client.py", line 1915, in _send_single_request
+                    |     response = await transport.handle_async_request(request)
+                    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                    |   File "$HOME/Development/mcp-guard/.venv/lib/python3.12/site-packages/httpx2/_transports/default.py", line 392, in handle_async_request
+                    |     with map_httpcore_exceptions():
+                    |          ^^^^^^^^^^^^^^^^^^^^^^^^^
+                    |   File "/opt/homebrew/Cellar/python@3.12/3.12.11/Frameworks/Python.framework/Versions/3.12/lib/python3.12/contextlib.py", line 158, in __exit__
+                    |     self.gen.throw(value)
+                    |   File "$HOME/Development/mcp-guard/.venv/lib/python3.12/site-packages/httpx2/_transports/default.py", line 112, in map_httpcore_exceptions
+                    |     raise mapped_exc(message) from exc
+                    | httpx2.ReadError
+                    +---------------- 2 ----------------
+                    | Exception Group Traceback (most recent call last):
+                    |   File "$HOME/Development/mcp-guard/.venv/lib/python3.12/site-packages/mcp/client/streamable_http.py", line 921, in streamable_http_client
+                    |     yield read_stream, write_stream
+                    |   File "/opt/homebrew/Cellar/python@3.12/3.12.11/Frameworks/Python.framework/Versions/3.12/lib/python3.12/contextlib.py", line 737, in __aexit__
+                    |     cb_suppress = await cb(*exc_details)
+                    |                   ^^^^^^^^^^^^^^^^^^^^^^
+                    |   File "$HOME/Development/mcp-guard/.venv/lib/python3.12/site-packages/mcp/client/session.py", line 537, in __aexit__
+                    |     result = await self._task_group.__aexit__(exc_type, exc_val, exc_tb)
+                    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                    |   File "$HOME/Development/mcp-guard/.venv/lib/python3.12/site-packages/anyio/_backends/_asyncio.py", line 871, in __aexit__
+                    |     raise BaseExceptionGroup(
+                    | ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
+                    +-+---------------- 1 ----------------
+                      | ... (max_group_depth is 10)
+                      +------------------------------------

@@ -24,7 +24,12 @@ All notable changes to this project are documented here. The project follows
 - **Streamable HTTP ran the `tools/list` handler on every `tools/call`** (found in the 1M-call
   overhead run): the MCP SDK validates `Mcp-Param-*` headers that way unless the server
   supplies a schema lookup, so every call did extra work and wrote an extra `list_tools` audit
-  entry. The proxy now supplies `get_tool_input_schema`. The strict-JSON check runs before the policy and also
+  entry. The proxy now supplies `get_tool_input_schema`.
+- **A failed upstream connection was never replaced** (found when the first soak attempt
+  aborted after 29 minutes): the guard kept the dead session, so every later call to that
+  upstream would fail. A transport failure now retires the connection and the next call
+  reconnects (a crashed stdio upstream is restarted); the failing call itself is not retried.
+  HTTP upstream sessions survive single network errors (`keep_open_on_network_error`). The strict-JSON check runs before the policy and also
   rejects non-string keys.
 
 ### Added

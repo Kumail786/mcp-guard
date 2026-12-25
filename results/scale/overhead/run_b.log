@@ -1,0 +1,39 @@
+2026-12-25T14:24:34+00:00 cpu lock held by another job; waiting (0 min so far)
+2026-12-25T14:34:34+00:00 cpu lock held by another job; waiting (10 min so far)
+2026-12-25T14:44:34+00:00 cpu lock held by another job; waiting (20 min so far)
+2026-12-25T14:54:34+00:00 cpu lock held by another job; waiting (30 min so far)
+2026-12-25T15:04:34+00:00 cpu lock held by another job; waiting (40 min so far)
+2026-12-25T15:14:34+00:00 cpu lock held by another job; waiting (50 min so far)
+2026-12-25T15:24:34+00:00 cpu lock held by another job; waiting (60 min so far)
+2026-12-25T15:34:35+00:00 cpu lock held by another job; waiting (70 min so far)
+2026-12-25T15:44:35+00:00 cpu lock held by another job; waiting (80 min so far)
+2026-12-25T15:54:35+00:00 cpu lock held by another job; waiting (90 min so far)
+2026-12-25T16:04:35+00:00 cpu lock held by another job; waiting (100 min so far)
+2026-12-25T16:14:35+00:00 cpu lock held by another job; waiting (110 min so far)
+2026-12-25T16:24:35+00:00 cpu lock held by another job; waiting (120 min so far)
+2026-12-25T16:34:35+00:00 cpu lock held by another job; waiting (130 min so far)
+2026-12-25T16:44:35+00:00 cpu lock held by another job; waiting (140 min so far)
+2026-12-25T16:54:35+00:00 cpu lock held by another job; waiting (150 min so far)
+2026-12-25T17:04:35+00:00 cpu lock held by another job; waiting (160 min so far)
+2026-12-25T17:14:35+00:00 cpu lock held by another job; waiting (170 min so far)
+2026-12-25T17:24:35+00:00 cpu lock held by another job; waiting (180 min so far)
+2026-12-25T17:34:35+00:00 cpu lock held by another job; waiting (190 min so far)
+2026-12-25T17:44:35+00:00 cpu lock held by another job; waiting (200 min so far)
+2026-12-25T17:54:35+00:00 cpu lock held by another job; waiting (210 min so far)
+2026-12-25T17:57:35+00:00 cpu lock acquired (mcp-guard overhead_scale) after 12780 s
+2026-12-25T17:57:36+00:00 latency phase http: 1000000 calls per condition
+2026-12-25T19:09:44+00:00 http: verifying audit log (729 MB)
+2026-12-25T19:11:10+00:00 tp stdio direct C=1: 1069 calls/s, errors 0
+2026-12-25T19:12:17+00:00 tp stdio guard C=1: 512 calls/s, errors 0
+2026-12-25T19:13:24+00:00 tp stdio direct C=8: 1831 calls/s, errors 0
+2026-12-25T19:14:32+00:00 tp stdio guard C=8: 1180 calls/s, errors 0
+2026-12-25T19:15:39+00:00 tp stdio direct C=32: 1705 calls/s, errors 0
+2026-12-25T19:16:46+00:00 tp stdio guard C=32: 1165 calls/s, errors 0
+2026-12-25T19:17:53+00:00 tp http direct C=1: 794 calls/s, errors 0
+2026-12-25T19:18:58+00:00 tp http guard C=1: 378 calls/s, errors 0
+2026-12-25T19:20:05+00:00 tp http direct C=8: 1399 calls/s, errors 0
+2026-12-25T19:21:11+00:00 tp http guard C=8: 840 calls/s, errors 0
+2026-12-25T19:22:18+00:00 tp http direct C=32: 1414 calls/s, errors 0
+2026-12-25T19:23:25+00:00 tp http guard C=32: 782 calls/s, errors 0
+2026-12-25T19:23:25+00:00 cpu lock released (mcp-guard overhead_scale)
+2026-12-25T19:23:25+00:00 done

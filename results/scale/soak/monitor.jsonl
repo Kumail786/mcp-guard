@@ -1,0 +1,977 @@
+{"t": 0.0, "guard_rss_kb": 77872, "upstream_rss_kb": 71584, "calls": 0, "guard_alive": true, "guard_footprint_kb": 64512, "guard_compressed_kb": 0, "guard_fds": 57, "upstream_fds": 53, "tcp_time_wait": 20, "counts": {"calls": 0, "ok_expected": 0, "refused_expected": 0, "unexpected": 0, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 11.2, "guard_rss_kb": 80320, "upstream_rss_kb": 85680, "calls": 3192, "guard_alive": true, "guard_footprint_kb": 66560, "guard_compressed_kb": 0}
+{"t": 22.2, "guard_rss_kb": 80400, "upstream_rss_kb": 87632, "calls": 6720, "guard_alive": true, "guard_footprint_kb": 66560, "guard_compressed_kb": 0}
+{"t": 33.2, "guard_rss_kb": 80432, "upstream_rss_kb": 88400, "calls": 10248, "guard_alive": true, "guard_footprint_kb": 66560, "guard_compressed_kb": 0}
+{"t": 44.2, "guard_rss_kb": 75216, "upstream_rss_kb": 84176, "calls": 13769, "guard_alive": true, "guard_footprint_kb": 66560, "guard_compressed_kb": 5296}
+{"t": 55.3, "guard_rss_kb": 75312, "upstream_rss_kb": 84544, "calls": 17024, "guard_alive": true, "guard_footprint_kb": 67584, "guard_compressed_kb": 5296}
+{"t": 66.3, "guard_rss_kb": 75456, "upstream_rss_kb": 85088, "calls": 20396, "guard_alive": true, "guard_footprint_kb": 67584, "guard_compressed_kb": 5296, "guard_fds": 71, "upstream_fds": 80, "tcp_time_wait": 6, "counts": {"calls": 20396, "ok_expected": 17784, "refused_expected": 2612, "unexpected": 0, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 77.5, "guard_rss_kb": 75392, "upstream_rss_kb": 85808, "calls": 23611, "guard_alive": true, "guard_footprint_kb": 67584, "guard_compressed_kb": 5360}
+{"t": 88.6, "guard_rss_kb": 75424, "upstream_rss_kb": 85824, "calls": 27139, "guard_alive": true, "guard_footprint_kb": 67584, "guard_compressed_kb": 5360}
+{"t": 99.6, "guard_rss_kb": 75504, "upstream_rss_kb": 86144, "calls": 30667, "guard_alive": true, "guard_footprint_kb": 67584, "guard_compressed_kb": 5328}
+{"t": 110.6, "guard_rss_kb": 75328, "upstream_rss_kb": 85744, "calls": 34188, "guard_alive": true, "guard_footprint_kb": 67584, "guard_compressed_kb": 5504}
+{"t": 121.6, "guard_rss_kb": 75536, "upstream_rss_kb": 86432, "calls": 37562, "guard_alive": true, "guard_footprint_kb": 67584, "guard_compressed_kb": 5392}
+{"t": 132.7, "guard_rss_kb": 75680, "upstream_rss_kb": 86416, "calls": 41092, "guard_alive": true, "guard_footprint_kb": 67584, "guard_compressed_kb": 5360, "guard_fds": 71, "upstream_fds": 98, "tcp_time_wait": 12, "counts": {"calls": 41092, "ok_expected": 35840, "refused_expected": 5252, "unexpected": 0, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 143.9, "guard_rss_kb": 75680, "upstream_rss_kb": 86528, "calls": 44308, "guard_alive": true, "guard_footprint_kb": 67584, "guard_compressed_kb": 5360}
+{"t": 154.9, "guard_rss_kb": 75680, "upstream_rss_kb": 86528, "calls": 47828, "guard_alive": true, "guard_footprint_kb": 67584, "guard_compressed_kb": 5360}
+{"t": 165.9, "guard_rss_kb": 75536, "upstream_rss_kb": 86176, "calls": 51356, "guard_alive": true, "guard_footprint_kb": 67584, "guard_compressed_kb": 5552}
+{"t": 176.9, "guard_rss_kb": 75536, "upstream_rss_kb": 86400, "calls": 54886, "guard_alive": true, "guard_footprint_kb": 67584, "guard_compressed_kb": 5552}
+{"t": 188.0, "guard_rss_kb": 75616, "upstream_rss_kb": 86288, "calls": 58220, "guard_alive": true, "guard_footprint_kb": 67584, "guard_compressed_kb": 5504}
+{"t": 199.0, "guard_rss_kb": 75616, "upstream_rss_kb": 86736, "calls": 61748, "guard_alive": true, "guard_footprint_kb": 67584, "guard_compressed_kb": 5504, "guard_fds": 70, "upstream_fds": 70, "tcp_time_wait": 8, "counts": {"calls": 61748, "ok_expected": 53868, "refused_expected": 7880, "unexpected": 0, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 210.2, "guard_rss_kb": 75616, "upstream_rss_kb": 86688, "calls": 64964, "guard_alive": true, "guard_footprint_kb": 67584, "guard_compressed_kb": 5504}
+{"t": 221.2, "guard_rss_kb": 75616, "upstream_rss_kb": 86704, "calls": 68484, "guard_alive": true, "guard_footprint_kb": 67584, "guard_compressed_kb": 5568}
+{"t": 232.2, "guard_rss_kb": 73072, "upstream_rss_kb": 82768, "calls": 71700, "guard_alive": true, "guard_footprint_kb": 67584, "guard_compressed_kb": 8048}
+{"t": 243.3, "guard_rss_kb": 73136, "upstream_rss_kb": 79728, "calls": 75228, "guard_alive": true, "guard_footprint_kb": 67584, "guard_compressed_kb": 7984}
+{"t": 254.3, "guard_rss_kb": 73056, "upstream_rss_kb": 81136, "calls": 78562, "guard_alive": true, "guard_footprint_kb": 67584, "guard_compressed_kb": 8064}
+{"t": 265.3, "guard_rss_kb": 73136, "upstream_rss_kb": 81728, "calls": 82093, "guard_alive": true, "guard_footprint_kb": 67584, "guard_compressed_kb": 8000, "guard_fds": 72, "upstream_fds": 80, "tcp_time_wait": 12, "counts": {"calls": 82093, "ok_expected": 71455, "refused_expected": 10638, "unexpected": 0, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 276.5, "guard_rss_kb": 73136, "upstream_rss_kb": 82816, "calls": 85304, "guard_alive": true, "guard_footprint_kb": 67584, "guard_compressed_kb": 8000}
+{"t": 287.5, "guard_rss_kb": 73296, "upstream_rss_kb": 82400, "calls": 88815, "guard_alive": true, "guard_footprint_kb": 67584, "guard_compressed_kb": 7952}
+{"t": 298.6, "guard_rss_kb": 73104, "upstream_rss_kb": 83872, "calls": 92031, "guard_alive": true, "guard_footprint_kb": 67584, "guard_compressed_kb": 8144}
+{"t": 309.6, "guard_rss_kb": 73136, "upstream_rss_kb": 84288, "calls": 95244, "guard_alive": true, "guard_footprint_kb": 67584, "guard_compressed_kb": 8112}
+{"t": 320.7, "guard_rss_kb": 73104, "upstream_rss_kb": 84416, "calls": 98500, "guard_alive": true, "guard_footprint_kb": 67584, "guard_compressed_kb": 8144}
+{"t": 331.7, "guard_rss_kb": 73088, "upstream_rss_kb": 84624, "calls": 102023, "guard_alive": true, "guard_footprint_kb": 67584, "guard_compressed_kb": 8160, "guard_fds": 71, "upstream_fds": 89, "tcp_time_wait": 11, "counts": {"calls": 102023, "ok_expected": 88865, "refused_expected": 13158, "unexpected": 0, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 342.9, "guard_rss_kb": 73328, "upstream_rss_kb": 84464, "calls": 105233, "guard_alive": true, "guard_footprint_kb": 67584, "guard_compressed_kb": 8032}
+{"t": 353.9, "guard_rss_kb": 73248, "upstream_rss_kb": 84848, "calls": 108529, "guard_alive": true, "guard_footprint_kb": 67584, "guard_compressed_kb": 8112}
+{"t": 365.0, "guard_rss_kb": 73248, "upstream_rss_kb": 85088, "calls": 112022, "guard_alive": true, "guard_footprint_kb": 67584, "guard_compressed_kb": 8112}
+{"t": 376.0, "guard_rss_kb": 73200, "upstream_rss_kb": 85088, "calls": 115551, "guard_alive": true, "guard_footprint_kb": 67584, "guard_compressed_kb": 8160}
+{"t": 387.0, "guard_rss_kb": 73200, "upstream_rss_kb": 85200, "calls": 119081, "guard_alive": true, "guard_footprint_kb": 67584, "guard_compressed_kb": 8160}
+{"t": 398.1, "guard_rss_kb": 73232, "upstream_rss_kb": 85296, "calls": 122609, "guard_alive": true, "guard_footprint_kb": 67584, "guard_compressed_kb": 8128, "guard_fds": 72, "upstream_fds": 90, "tcp_time_wait": 5, "counts": {"calls": 122609, "ok_expected": 106840, "refused_expected": 15769, "unexpected": 0, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 409.3, "guard_rss_kb": 73264, "upstream_rss_kb": 85056, "calls": 125824, "guard_alive": true, "guard_footprint_kb": 67584, "guard_compressed_kb": 8096}
+{"t": 420.3, "guard_rss_kb": 73264, "upstream_rss_kb": 84944, "calls": 129349, "guard_alive": true, "guard_footprint_kb": 67584, "guard_compressed_kb": 8096}
+{"t": 431.3, "guard_rss_kb": 73264, "upstream_rss_kb": 84944, "calls": 132881, "guard_alive": true, "guard_footprint_kb": 67584, "guard_compressed_kb": 8096}
+{"t": 442.3, "guard_rss_kb": 73280, "upstream_rss_kb": 85232, "calls": 136402, "guard_alive": true, "guard_footprint_kb": 67584, "guard_compressed_kb": 8096}
+{"t": 453.4, "guard_rss_kb": 73280, "upstream_rss_kb": 85280, "calls": 139937, "guard_alive": true, "guard_footprint_kb": 67584, "guard_compressed_kb": 8096}
+{"t": 464.4, "guard_rss_kb": 73360, "upstream_rss_kb": 85328, "calls": 143465, "guard_alive": true, "guard_footprint_kb": 67584, "guard_compressed_kb": 8048, "guard_fds": 70, "upstream_fds": 97, "tcp_time_wait": 8, "counts": {"calls": 143465, "ok_expected": 124988, "refused_expected": 18477, "unexpected": 0, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 475.6, "guard_rss_kb": 73376, "upstream_rss_kb": 84272, "calls": 146677, "guard_alive": true, "guard_footprint_kb": 67584, "guard_compressed_kb": 8080}
+{"t": 486.6, "guard_rss_kb": 73440, "upstream_rss_kb": 84560, "calls": 150210, "guard_alive": true, "guard_footprint_kb": 67584, "guard_compressed_kb": 7984}
+{"t": 497.7, "guard_rss_kb": 73440, "upstream_rss_kb": 84800, "calls": 153425, "guard_alive": true, "guard_footprint_kb": 67584, "guard_compressed_kb": 7984}
+{"t": 508.7, "guard_rss_kb": 73440, "upstream_rss_kb": 84928, "calls": 156946, "guard_alive": true, "guard_footprint_kb": 67584, "guard_compressed_kb": 7984}
+{"t": 519.7, "guard_rss_kb": 73504, "upstream_rss_kb": 85168, "calls": 160469, "guard_alive": true, "guard_footprint_kb": 67584, "guard_compressed_kb": 7920}
+{"t": 530.7, "guard_rss_kb": 73472, "upstream_rss_kb": 83232, "calls": 164002, "guard_alive": true, "guard_footprint_kb": 67584, "guard_compressed_kb": 7952, "guard_fds": 68, "upstream_fds": 75, "tcp_time_wait": 9, "counts": {"calls": 164002, "ok_expected": 142812, "refused_expected": 21190, "unexpected": 0, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 541.9, "guard_rss_kb": 73440, "upstream_rss_kb": 82912, "calls": 167218, "guard_alive": true, "guard_footprint_kb": 67584, "guard_compressed_kb": 7984}
+{"t": 553.0, "guard_rss_kb": 73312, "upstream_rss_kb": 82576, "calls": 170434, "guard_alive": true, "guard_footprint_kb": 67584, "guard_compressed_kb": 8112}
+{"t": 564.0, "guard_rss_kb": 73712, "upstream_rss_kb": 82848, "calls": 173954, "guard_alive": true, "guard_footprint_kb": 67584, "guard_compressed_kb": 7776}
+{"t": 575.0, "guard_rss_kb": 73696, "upstream_rss_kb": 82944, "calls": 177483, "guard_alive": true, "guard_footprint_kb": 67584, "guard_compressed_kb": 7792}
+{"t": 586.1, "guard_rss_kb": 73664, "upstream_rss_kb": 83280, "calls": 180696, "guard_alive": true, "guard_footprint_kb": 67584, "guard_compressed_kb": 7840}
+{"t": 597.1, "guard_rss_kb": 73664, "upstream_rss_kb": 83712, "calls": 183906, "guard_alive": true, "guard_footprint_kb": 67584, "guard_compressed_kb": 7856, "guard_fds": 70, "upstream_fds": 98, "tcp_time_wait": 4, "counts": {"calls": 183906, "ok_expected": 160104, "refused_expected": 23802, "unexpected": 0, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 608.3, "guard_rss_kb": 73632, "upstream_rss_kb": 83968, "calls": 187121, "guard_alive": true, "guard_footprint_kb": 67584, "guard_compressed_kb": 7872}
+{"t": 619.4, "guard_rss_kb": 73616, "upstream_rss_kb": 84256, "calls": 190649, "guard_alive": true, "guard_footprint_kb": 67584, "guard_compressed_kb": 7904}
+{"t": 630.4, "guard_rss_kb": 73616, "upstream_rss_kb": 84192, "calls": 194175, "guard_alive": true, "guard_footprint_kb": 67584, "guard_compressed_kb": 7904}
+{"t": 641.4, "guard_rss_kb": 73616, "upstream_rss_kb": 84224, "calls": 197706, "guard_alive": true, "guard_footprint_kb": 67584, "guard_compressed_kb": 8064}
+{"t": 652.5, "guard_rss_kb": 73504, "upstream_rss_kb": 83856, "calls": 200960, "guard_alive": true, "guard_footprint_kb": 67584, "guard_compressed_kb": 8032}
+{"t": 663.5, "guard_rss_kb": 73600, "upstream_rss_kb": 84080, "calls": 204490, "guard_alive": true, "guard_footprint_kb": 67584, "guard_compressed_kb": 7936, "guard_fds": 71, "upstream_fds": 99, "tcp_time_wait": 7, "counts": {"calls": 204490, "ok_expected": 178050, "refused_expected": 26440, "unexpected": 0, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 674.7, "guard_rss_kb": 73600, "upstream_rss_kb": 84208, "calls": 207706, "guard_alive": true, "guard_footprint_kb": 67584, "guard_compressed_kb": 7936}
+{"t": 685.7, "guard_rss_kb": 73600, "upstream_rss_kb": 84144, "calls": 211233, "guard_alive": true, "guard_footprint_kb": 67584, "guard_compressed_kb": 7936}
+{"t": 696.7, "guard_rss_kb": 73616, "upstream_rss_kb": 84176, "calls": 214755, "guard_alive": true, "guard_footprint_kb": 67584, "guard_compressed_kb": 7920}
+{"t": 707.7, "guard_rss_kb": 73600, "upstream_rss_kb": 83488, "calls": 218275, "guard_alive": true, "guard_footprint_kb": 67584, "guard_compressed_kb": 7936}
+{"t": 718.8, "guard_rss_kb": 73600, "upstream_rss_kb": 83760, "calls": 221810, "guard_alive": true, "guard_footprint_kb": 67584, "guard_compressed_kb": 7936}
+{"t": 729.8, "guard_rss_kb": 73600, "upstream_rss_kb": 83888, "calls": 225335, "guard_alive": true, "guard_footprint_kb": 67584, "guard_compressed_kb": 7936, "guard_fds": 69, "upstream_fds": 95, "tcp_time_wait": 8, "counts": {"calls": 225335, "ok_expected": 196113, "refused_expected": 29222, "unexpected": 0, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 740.9, "guard_rss_kb": 73440, "upstream_rss_kb": 82736, "calls": 228551, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8256}
+{"t": 751.9, "guard_rss_kb": 73232, "upstream_rss_kb": 83904, "calls": 232076, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8416}
+{"t": 763.0, "guard_rss_kb": 73488, "upstream_rss_kb": 82800, "calls": 235607, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8160}
+{"t": 774.0, "guard_rss_kb": 73488, "upstream_rss_kb": 82192, "calls": 239021, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8160}
+{"t": 785.0, "guard_rss_kb": 73552, "upstream_rss_kb": 82448, "calls": 242551, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8096}
+{"t": 796.1, "guard_rss_kb": 73552, "upstream_rss_kb": 83232, "calls": 246004, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8096, "guard_fds": 69, "upstream_fds": 67, "tcp_time_wait": 13, "counts": {"calls": 246004, "ok_expected": 214156, "refused_expected": 31848, "unexpected": 0, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 807.3, "guard_rss_kb": 73520, "upstream_rss_kb": 83216, "calls": 249220, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8128}
+{"t": 818.3, "guard_rss_kb": 73536, "upstream_rss_kb": 83968, "calls": 252744, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8176}
+{"t": 829.3, "guard_rss_kb": 73616, "upstream_rss_kb": 83840, "calls": 256268, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8032}
+{"t": 840.3, "guard_rss_kb": 73648, "upstream_rss_kb": 83600, "calls": 259796, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8016}
+{"t": 851.4, "guard_rss_kb": 73632, "upstream_rss_kb": 84224, "calls": 263292, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8064}
+{"t": 862.4, "guard_rss_kb": 73600, "upstream_rss_kb": 84528, "calls": 266627, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8064, "guard_fds": 70, "upstream_fds": 103, "tcp_time_wait": 12, "counts": {"calls": 266627, "ok_expected": 232114, "refused_expected": 34513, "unexpected": 0, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 873.6, "guard_rss_kb": 73616, "upstream_rss_kb": 84704, "calls": 269843, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8048}
+{"t": 884.6, "guard_rss_kb": 73632, "upstream_rss_kb": 84000, "calls": 273364, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8080}
+{"t": 895.6, "guard_rss_kb": 73600, "upstream_rss_kb": 83776, "calls": 276818, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8080}
+{"t": 906.7, "guard_rss_kb": 73584, "upstream_rss_kb": 82848, "calls": 280346, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8096}
+{"t": 917.7, "guard_rss_kb": 73552, "upstream_rss_kb": 83264, "calls": 283876, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8144}
+{"t": 928.7, "guard_rss_kb": 73600, "upstream_rss_kb": 83312, "calls": 287404, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8080, "guard_fds": 71, "upstream_fds": 77, "tcp_time_wait": 9, "counts": {"calls": 287404, "ok_expected": 250173, "refused_expected": 37231, "unexpected": 0, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 939.9, "guard_rss_kb": 73648, "upstream_rss_kb": 83616, "calls": 290612, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8048}
+{"t": 951.0, "guard_rss_kb": 73568, "upstream_rss_kb": 82896, "calls": 294145, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8112}
+{"t": 962.0, "guard_rss_kb": 73584, "upstream_rss_kb": 84112, "calls": 297672, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8096}
+{"t": 973.0, "guard_rss_kb": 73664, "upstream_rss_kb": 83312, "calls": 301196, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8016}
+{"t": 984.0, "guard_rss_kb": 73664, "upstream_rss_kb": 83504, "calls": 304724, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8016}
+{"t": 995.1, "guard_rss_kb": 73664, "upstream_rss_kb": 84384, "calls": 308253, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8016, "guard_fds": 71, "upstream_fds": 76, "tcp_time_wait": 5, "counts": {"calls": 308253, "ok_expected": 268226, "refused_expected": 40027, "unexpected": 0, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 1006.2, "guard_rss_kb": 73696, "upstream_rss_kb": 84816, "calls": 311469, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8000}
+{"t": 1017.3, "guard_rss_kb": 73712, "upstream_rss_kb": 85072, "calls": 314997, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8000}
+{"t": 1028.3, "guard_rss_kb": 73712, "upstream_rss_kb": 85296, "calls": 318517, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8000}
+{"t": 1039.3, "guard_rss_kb": 73712, "upstream_rss_kb": 84240, "calls": 322037, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8000}
+{"t": 1050.3, "guard_rss_kb": 73744, "upstream_rss_kb": 85760, "calls": 325567, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7968}
+{"t": 1061.3, "guard_rss_kb": 73728, "upstream_rss_kb": 86048, "calls": 329096, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7984, "guard_fds": 72, "upstream_fds": 82, "tcp_time_wait": 1, "counts": {"calls": 329096, "ok_expected": 286401, "refused_expected": 42695, "unexpected": 0, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 1072.5, "guard_rss_kb": 73408, "upstream_rss_kb": 84416, "calls": 332312, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8304}
+{"t": 1083.6, "guard_rss_kb": 73584, "upstream_rss_kb": 84704, "calls": 335845, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8128}
+{"t": 1094.6, "guard_rss_kb": 73584, "upstream_rss_kb": 85088, "calls": 339368, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8128}
+{"t": 1105.6, "guard_rss_kb": 73584, "upstream_rss_kb": 85504, "calls": 342896, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8128}
+{"t": 1116.6, "guard_rss_kb": 73584, "upstream_rss_kb": 84688, "calls": 346421, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8128}
+{"t": 1127.7, "guard_rss_kb": 73472, "upstream_rss_kb": 83264, "calls": 349950, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8240, "guard_fds": 72, "upstream_fds": 74, "tcp_time_wait": 5, "counts": {"calls": 349950, "ok_expected": 304517, "refused_expected": 45433, "unexpected": 0, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 1138.9, "guard_rss_kb": 73280, "upstream_rss_kb": 82544, "calls": 353166, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8432}
+{"t": 1149.9, "guard_rss_kb": 73440, "upstream_rss_kb": 83120, "calls": 356689, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8272}
+{"t": 1160.9, "guard_rss_kb": 73376, "upstream_rss_kb": 83664, "calls": 360217, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8336}
+{"t": 1171.9, "guard_rss_kb": 73408, "upstream_rss_kb": 83968, "calls": 363744, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8304}
+{"t": 1183.0, "guard_rss_kb": 73472, "upstream_rss_kb": 82736, "calls": 367276, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8240}
+{"t": 1194.0, "guard_rss_kb": 73392, "upstream_rss_kb": 82976, "calls": 370803, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8320, "guard_fds": 72, "upstream_fds": 77, "tcp_time_wait": 10, "counts": {"calls": 370803, "ok_expected": 322617, "refused_expected": 48186, "unexpected": 0, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 1205.2, "guard_rss_kb": 73504, "upstream_rss_kb": 83440, "calls": 374019, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8208}
+{"t": 1216.2, "guard_rss_kb": 73504, "upstream_rss_kb": 84768, "calls": 377547, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8208}
+{"t": 1227.2, "guard_rss_kb": 73504, "upstream_rss_kb": 84880, "calls": 381070, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8208}
+{"t": 1238.2, "guard_rss_kb": 73520, "upstream_rss_kb": 85056, "calls": 384590, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8192}
+{"t": 1249.3, "guard_rss_kb": 73376, "upstream_rss_kb": 83648, "calls": 388121, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8336}
+{"t": 1260.3, "guard_rss_kb": 73456, "upstream_rss_kb": 84128, "calls": 391651, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8288, "guard_fds": 70, "upstream_fds": 71, "tcp_time_wait": 10, "counts": {"calls": 391651, "ok_expected": 340769, "refused_expected": 50882, "unexpected": 0, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 1271.5, "guard_rss_kb": 73408, "upstream_rss_kb": 83280, "calls": 394862, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8304}
+{"t": 1282.5, "guard_rss_kb": 73408, "upstream_rss_kb": 83728, "calls": 398395, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8304}
+{"t": 1293.5, "guard_rss_kb": 73408, "upstream_rss_kb": 84064, "calls": 401917, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8304}
+{"t": 1304.5, "guard_rss_kb": 73664, "upstream_rss_kb": 83216, "calls": 405442, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8048}
+{"t": 1315.6, "guard_rss_kb": 73664, "upstream_rss_kb": 83744, "calls": 408972, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8048}
+{"t": 1326.6, "guard_rss_kb": 73616, "upstream_rss_kb": 83264, "calls": 412499, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8112, "guard_fds": 69, "upstream_fds": 63, "tcp_time_wait": 7, "counts": {"calls": 412499, "ok_expected": 359010, "refused_expected": 53489, "unexpected": 0, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 1337.8, "guard_rss_kb": 73632, "upstream_rss_kb": 83536, "calls": 415708, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8096}
+{"t": 1348.8, "guard_rss_kb": 73664, "upstream_rss_kb": 84656, "calls": 419241, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8080}
+{"t": 1359.8, "guard_rss_kb": 73664, "upstream_rss_kb": 85392, "calls": 422763, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8080}
+{"t": 1370.8, "guard_rss_kb": 73536, "upstream_rss_kb": 84192, "calls": 426283, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8208}
+{"t": 1381.9, "guard_rss_kb": 73600, "upstream_rss_kb": 83296, "calls": 429815, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8144}
+{"t": 1392.9, "guard_rss_kb": 73600, "upstream_rss_kb": 82752, "calls": 433344, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8144, "guard_fds": 71, "upstream_fds": 70, "tcp_time_wait": 3, "counts": {"calls": 433344, "ok_expected": 377212, "refused_expected": 56132, "unexpected": 0, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 1404.1, "guard_rss_kb": 73600, "upstream_rss_kb": 83936, "calls": 436560, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8224}
+{"t": 1415.1, "guard_rss_kb": 73584, "upstream_rss_kb": 84592, "calls": 440088, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8160}
+{"t": 1426.1, "guard_rss_kb": 73488, "upstream_rss_kb": 83680, "calls": 443615, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8256}
+{"t": 1437.2, "guard_rss_kb": 73568, "upstream_rss_kb": 84624, "calls": 447147, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8176}
+{"t": 1448.2, "guard_rss_kb": 73568, "upstream_rss_kb": 84976, "calls": 450680, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8176}
+{"t": 1459.2, "guard_rss_kb": 73568, "upstream_rss_kb": 84832, "calls": 454211, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8176, "guard_fds": 68, "upstream_fds": 95, "tcp_time_wait": 11, "counts": {"calls": 454211, "ok_expected": 395512, "refused_expected": 58699, "unexpected": 0, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 1470.4, "guard_rss_kb": 73568, "upstream_rss_kb": 84992, "calls": 457427, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8176}
+{"t": 1481.4, "guard_rss_kb": 73728, "upstream_rss_kb": 84624, "calls": 460952, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8048}
+{"t": 1492.5, "guard_rss_kb": 73696, "upstream_rss_kb": 84048, "calls": 464483, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8080}
+{"t": 1503.5, "guard_rss_kb": 73776, "upstream_rss_kb": 84752, "calls": 468012, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8000}
+{"t": 1514.6, "guard_rss_kb": 73712, "upstream_rss_kb": 84432, "calls": 471228, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8064}
+{"t": 1525.6, "guard_rss_kb": 73728, "upstream_rss_kb": 83632, "calls": 474756, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8048, "guard_fds": 70, "upstream_fds": 72, "tcp_time_wait": 15, "counts": {"calls": 474756, "ok_expected": 413379, "refused_expected": 61377, "unexpected": 0, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 1536.8, "guard_rss_kb": 73744, "upstream_rss_kb": 83296, "calls": 477972, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8208}
+{"t": 1547.8, "guard_rss_kb": 73600, "upstream_rss_kb": 82864, "calls": 481494, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8176}
+{"t": 1558.8, "guard_rss_kb": 73936, "upstream_rss_kb": 84064, "calls": 484987, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7872}
+{"t": 1569.9, "guard_rss_kb": 73872, "upstream_rss_kb": 83792, "calls": 488477, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7936}
+{"t": 1580.9, "guard_rss_kb": 73888, "upstream_rss_kb": 56720, "calls": 492011, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7920}
+{"t": 1591.9, "guard_rss_kb": 73904, "upstream_rss_kb": 83712, "calls": 495535, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7904, "guard_fds": 71, "upstream_fds": 61, "tcp_time_wait": 7, "counts": {"calls": 495535, "ok_expected": 431453, "refused_expected": 64082, "unexpected": 0, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 1603.1, "guard_rss_kb": 73904, "upstream_rss_kb": 84704, "calls": 498751, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7904}
+{"t": 1614.2, "guard_rss_kb": 73472, "upstream_rss_kb": 83520, "calls": 502166, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8336}
+{"t": 1625.2, "guard_rss_kb": 73488, "upstream_rss_kb": 83680, "calls": 505693, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8400}
+{"t": 1636.2, "guard_rss_kb": 73408, "upstream_rss_kb": 83488, "calls": 509223, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8400}
+{"t": 1647.3, "guard_rss_kb": 73456, "upstream_rss_kb": 84064, "calls": 512757, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8352}
+{"t": 1658.2, "guard_rss_kb": 73536, "upstream_rss_kb": 83744, "calls": 516285, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8272, "guard_fds": 69, "upstream_fds": 72, "tcp_time_wait": 10, "counts": {"calls": 516285, "ok_expected": 449500, "refused_expected": 66785, "unexpected": 0, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 1669.4, "guard_rss_kb": 73264, "upstream_rss_kb": 81808, "calls": 519501, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8544}
+{"t": 1680.5, "guard_rss_kb": 73504, "upstream_rss_kb": 81568, "calls": 522993, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8336}
+{"t": 1691.5, "guard_rss_kb": 73504, "upstream_rss_kb": 81616, "calls": 526487, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8368}
+{"t": 1702.5, "guard_rss_kb": 73616, "upstream_rss_kb": 83056, "calls": 529861, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8240}
+{"t": 1713.6, "guard_rss_kb": 73664, "upstream_rss_kb": 83296, "calls": 533389, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8192}
+{"t": 1724.6, "guard_rss_kb": 73792, "upstream_rss_kb": 82336, "calls": 536919, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8064, "guard_fds": 71, "upstream_fds": 66, "tcp_time_wait": 10, "counts": {"calls": 536919, "ok_expected": 467478, "refused_expected": 69441, "unexpected": 0, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 1735.8, "guard_rss_kb": 73792, "upstream_rss_kb": 82608, "calls": 540135, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8064}
+{"t": 1746.9, "guard_rss_kb": 73824, "upstream_rss_kb": 82800, "calls": 543671, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8032}
+{"t": 1757.9, "guard_rss_kb": 73840, "upstream_rss_kb": 83312, "calls": 546921, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8016}
+{"t": 1768.9, "guard_rss_kb": 73840, "upstream_rss_kb": 83328, "calls": 550447, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8016}
+{"t": 1780.0, "guard_rss_kb": 73776, "upstream_rss_kb": 83392, "calls": 553977, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8080}
+{"t": 1791.0, "guard_rss_kb": 73776, "upstream_rss_kb": 83120, "calls": 557509, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8096, "guard_fds": 72, "upstream_fds": 68, "tcp_time_wait": 4, "counts": {"calls": 557509, "ok_expected": 485444, "refused_expected": 72065, "unexpected": 0, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 1802.2, "guard_rss_kb": 73776, "upstream_rss_kb": 83088, "calls": 560725, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8096}
+{"t": 1813.3, "guard_rss_kb": 73808, "upstream_rss_kb": 83728, "calls": 563937, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8064}
+{"t": 1824.3, "guard_rss_kb": 73808, "upstream_rss_kb": 83888, "calls": 567465, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8064}
+{"t": 1835.3, "guard_rss_kb": 73872, "upstream_rss_kb": 83968, "calls": 570990, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8000}
+{"t": 1846.3, "guard_rss_kb": 73888, "upstream_rss_kb": 84224, "calls": 574517, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7984}
+{"t": 1857.4, "guard_rss_kb": 73904, "upstream_rss_kb": 84352, "calls": 578045, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7968, "guard_fds": 69, "upstream_fds": 94, "tcp_time_wait": 7, "counts": {"calls": 578045, "ok_expected": 503324, "refused_expected": 74721, "unexpected": 0, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 1868.5, "guard_rss_kb": 73952, "upstream_rss_kb": 84400, "calls": 581259, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7920}
+{"t": 1879.6, "guard_rss_kb": 73952, "upstream_rss_kb": 84400, "calls": 584781, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7920}
+{"t": 1890.6, "guard_rss_kb": 73952, "upstream_rss_kb": 84576, "calls": 588301, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7920}
+{"t": 1901.5, "guard_rss_kb": 73984, "upstream_rss_kb": 84672, "calls": 591821, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7920}
+{"t": 1912.6, "guard_rss_kb": 73984, "upstream_rss_kb": 84736, "calls": 595347, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7920}
+{"t": 1923.6, "guard_rss_kb": 73984, "upstream_rss_kb": 84640, "calls": 598869, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7920, "guard_fds": 69, "upstream_fds": 87, "tcp_time_wait": 12, "counts": {"calls": 598869, "ok_expected": 521459, "refused_expected": 77410, "unexpected": 0, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 1934.8, "guard_rss_kb": 73984, "upstream_rss_kb": 84992, "calls": 602085, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7920}
+{"t": 1945.8, "guard_rss_kb": 73984, "upstream_rss_kb": 85248, "calls": 605606, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7920}
+{"t": 1956.8, "guard_rss_kb": 73984, "upstream_rss_kb": 85376, "calls": 609131, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7920}
+{"t": 1967.8, "guard_rss_kb": 73984, "upstream_rss_kb": 85984, "calls": 612648, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7920}
+{"t": 1978.8, "guard_rss_kb": 73984, "upstream_rss_kb": 86016, "calls": 616176, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7920}
+{"t": 1989.8, "guard_rss_kb": 73984, "upstream_rss_kb": 86640, "calls": 619701, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7920, "guard_fds": 71, "upstream_fds": 109, "tcp_time_wait": 3, "counts": {"calls": 619701, "ok_expected": 539554, "refused_expected": 80147, "unexpected": 0, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 2001.0, "guard_rss_kb": 73984, "upstream_rss_kb": 86640, "calls": 622915, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7920}
+{"t": 2012.0, "guard_rss_kb": 73984, "upstream_rss_kb": 86944, "calls": 626432, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7920}
+{"t": 2023.0, "guard_rss_kb": 73984, "upstream_rss_kb": 86784, "calls": 629954, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7920}
+{"t": 2034.0, "guard_rss_kb": 73984, "upstream_rss_kb": 86848, "calls": 633478, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7920}
+{"t": 2045.1, "guard_rss_kb": 73984, "upstream_rss_kb": 86848, "calls": 637006, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7920}
+{"t": 2056.1, "guard_rss_kb": 73984, "upstream_rss_kb": 86816, "calls": 640533, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7920, "guard_fds": 69, "upstream_fds": 76, "tcp_time_wait": 9, "counts": {"calls": 640533, "ok_expected": 557716, "refused_expected": 82817, "unexpected": 0, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 2067.3, "guard_rss_kb": 73984, "upstream_rss_kb": 86848, "calls": 643746, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7920}
+{"t": 2078.3, "guard_rss_kb": 73984, "upstream_rss_kb": 86880, "calls": 647269, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7920}
+{"t": 2089.3, "guard_rss_kb": 74032, "upstream_rss_kb": 87200, "calls": 650791, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7872}
+{"t": 2100.3, "guard_rss_kb": 74032, "upstream_rss_kb": 87008, "calls": 654318, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7872}
+{"t": 2111.3, "guard_rss_kb": 74032, "upstream_rss_kb": 87008, "calls": 657841, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7872}
+{"t": 2122.3, "guard_rss_kb": 74032, "upstream_rss_kb": 87072, "calls": 661367, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7872, "guard_fds": 69, "upstream_fds": 60, "tcp_time_wait": 12, "counts": {"calls": 661367, "ok_expected": 575780, "refused_expected": 85587, "unexpected": 0, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 2133.5, "guard_rss_kb": 74032, "upstream_rss_kb": 87168, "calls": 664582, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7872}
+{"t": 2144.5, "guard_rss_kb": 74112, "upstream_rss_kb": 87168, "calls": 668103, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7808}
+{"t": 2155.5, "guard_rss_kb": 74112, "upstream_rss_kb": 87104, "calls": 671631, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7808}
+{"t": 2166.5, "guard_rss_kb": 74112, "upstream_rss_kb": 87104, "calls": 675159, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7808}
+{"t": 2177.6, "guard_rss_kb": 74144, "upstream_rss_kb": 87328, "calls": 678679, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7792}
+{"t": 2188.6, "guard_rss_kb": 74160, "upstream_rss_kb": 87328, "calls": 682207, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7792, "guard_fds": 72, "upstream_fds": 87, "tcp_time_wait": 6, "counts": {"calls": 682207, "ok_expected": 593959, "refused_expected": 88248, "unexpected": 0, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 2199.8, "guard_rss_kb": 74160, "upstream_rss_kb": 87312, "calls": 685423, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7792}
+{"t": 2210.8, "guard_rss_kb": 74160, "upstream_rss_kb": 87408, "calls": 688943, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7792}
+{"t": 2221.8, "guard_rss_kb": 74272, "upstream_rss_kb": 87408, "calls": 692471, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7712}
+{"t": 2232.8, "guard_rss_kb": 74272, "upstream_rss_kb": 87504, "calls": 695992, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7712}
+{"t": 2243.8, "guard_rss_kb": 74272, "upstream_rss_kb": 87616, "calls": 699518, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7712}
+{"t": 2254.8, "guard_rss_kb": 74272, "upstream_rss_kb": 87648, "calls": 703037, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7712, "guard_fds": 71, "upstream_fds": 86, "tcp_time_wait": 4, "counts": {"calls": 703037, "ok_expected": 612144, "refused_expected": 90893, "unexpected": 0, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 2266.0, "guard_rss_kb": 74272, "upstream_rss_kb": 87616, "calls": 706253, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7712}
+{"t": 2277.0, "guard_rss_kb": 74272, "upstream_rss_kb": 87584, "calls": 709781, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7712}
+{"t": 2288.0, "guard_rss_kb": 74272, "upstream_rss_kb": 87584, "calls": 713308, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7712}
+{"t": 2299.0, "guard_rss_kb": 74272, "upstream_rss_kb": 87680, "calls": 716829, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7712}
+{"t": 2310.0, "guard_rss_kb": 74272, "upstream_rss_kb": 87584, "calls": 720349, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7712}
+{"t": 2321.1, "guard_rss_kb": 74272, "upstream_rss_kb": 87632, "calls": 723877, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7712, "guard_fds": 69, "upstream_fds": 75, "tcp_time_wait": 8, "counts": {"calls": 723877, "ok_expected": 630281, "refused_expected": 93596, "unexpected": 0, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 2332.3, "guard_rss_kb": 74272, "upstream_rss_kb": 87680, "calls": 727090, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7712}
+{"t": 2343.3, "guard_rss_kb": 74272, "upstream_rss_kb": 87616, "calls": 730621, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7712}
+{"t": 2354.3, "guard_rss_kb": 74272, "upstream_rss_kb": 87648, "calls": 734142, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7712}
+{"t": 2365.3, "guard_rss_kb": 74272, "upstream_rss_kb": 87616, "calls": 737669, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7712}
+{"t": 2376.3, "guard_rss_kb": 74272, "upstream_rss_kb": 87664, "calls": 741197, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7712}
+{"t": 2387.4, "guard_rss_kb": 74272, "upstream_rss_kb": 87680, "calls": 744725, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7712, "guard_fds": 68, "upstream_fds": 96, "tcp_time_wait": 8, "counts": {"calls": 744725, "ok_expected": 648362, "refused_expected": 96363, "unexpected": 0, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 2398.5, "guard_rss_kb": 74272, "upstream_rss_kb": 87744, "calls": 747941, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7712}
+{"t": 2409.6, "guard_rss_kb": 74272, "upstream_rss_kb": 87712, "calls": 751469, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7712}
+{"t": 2420.6, "guard_rss_kb": 74272, "upstream_rss_kb": 87680, "calls": 754997, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7712}
+{"t": 2431.6, "guard_rss_kb": 74272, "upstream_rss_kb": 87744, "calls": 758518, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7712}
+{"t": 2442.6, "guard_rss_kb": 74272, "upstream_rss_kb": 87680, "calls": 762049, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7712}
+{"t": 2453.6, "guard_rss_kb": 74272, "upstream_rss_kb": 87680, "calls": 765573, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7712, "guard_fds": 69, "upstream_fds": 92, "tcp_time_wait": 6, "counts": {"calls": 765573, "ok_expected": 666442, "refused_expected": 99131, "unexpected": 0, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 2464.8, "guard_rss_kb": 74272, "upstream_rss_kb": 87648, "calls": 768788, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7712}
+{"t": 2475.8, "guard_rss_kb": 74272, "upstream_rss_kb": 87712, "calls": 772317, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7712}
+{"t": 2486.8, "guard_rss_kb": 74272, "upstream_rss_kb": 87712, "calls": 775837, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7712}
+{"t": 2497.9, "guard_rss_kb": 74272, "upstream_rss_kb": 87648, "calls": 779363, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7712}
+{"t": 2508.9, "guard_rss_kb": 74272, "upstream_rss_kb": 87776, "calls": 782888, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7712}
+{"t": 2519.9, "guard_rss_kb": 74288, "upstream_rss_kb": 87648, "calls": 786410, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7712, "guard_fds": 70, "upstream_fds": 83, "tcp_time_wait": 9, "counts": {"calls": 786410, "ok_expected": 684574, "refused_expected": 101836, "unexpected": 0, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 2531.1, "guard_rss_kb": 74288, "upstream_rss_kb": 87808, "calls": 789626, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7712}
+{"t": 2542.1, "guard_rss_kb": 74288, "upstream_rss_kb": 87648, "calls": 793154, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7712}
+{"t": 2553.1, "guard_rss_kb": 74288, "upstream_rss_kb": 87760, "calls": 796682, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7712}
+{"t": 2564.1, "guard_rss_kb": 74288, "upstream_rss_kb": 87696, "calls": 800197, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7712}
+{"t": 2575.1, "guard_rss_kb": 74288, "upstream_rss_kb": 87728, "calls": 803722, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7712}
+{"t": 2586.1, "guard_rss_kb": 74288, "upstream_rss_kb": 87840, "calls": 807250, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7712, "guard_fds": 72, "upstream_fds": 70, "tcp_time_wait": 8, "counts": {"calls": 807250, "ok_expected": 702784, "refused_expected": 104466, "unexpected": 0, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 2597.3, "guard_rss_kb": 74288, "upstream_rss_kb": 87776, "calls": 810466, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7712}
+{"t": 2608.3, "guard_rss_kb": 74288, "upstream_rss_kb": 87824, "calls": 813983, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7712}
+{"t": 2619.3, "guard_rss_kb": 74288, "upstream_rss_kb": 88112, "calls": 817506, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7712}
+{"t": 2630.3, "guard_rss_kb": 74288, "upstream_rss_kb": 88128, "calls": 821026, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7712}
+{"t": 2641.3, "guard_rss_kb": 74288, "upstream_rss_kb": 88128, "calls": 824554, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7712}
+{"t": 2652.3, "guard_rss_kb": 74288, "upstream_rss_kb": 88096, "calls": 828077, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7712, "guard_fds": 72, "upstream_fds": 72, "tcp_time_wait": 10, "counts": {"calls": 828077, "ok_expected": 720916, "refused_expected": 107161, "unexpected": 0, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 2663.5, "guard_rss_kb": 74288, "upstream_rss_kb": 88032, "calls": 831291, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7712}
+{"t": 2674.6, "guard_rss_kb": 74288, "upstream_rss_kb": 88032, "calls": 834814, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7712}
+{"t": 2685.6, "guard_rss_kb": 74288, "upstream_rss_kb": 88096, "calls": 838334, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7712}
+{"t": 2696.6, "guard_rss_kb": 74288, "upstream_rss_kb": 87744, "calls": 841861, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7712}
+{"t": 2707.6, "guard_rss_kb": 74288, "upstream_rss_kb": 87904, "calls": 845389, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7712}
+{"t": 2718.6, "guard_rss_kb": 74288, "upstream_rss_kb": 87904, "calls": 848917, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7712, "guard_fds": 69, "upstream_fds": 91, "tcp_time_wait": 10, "counts": {"calls": 848917, "ok_expected": 739073, "refused_expected": 109844, "unexpected": 0, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 2729.8, "guard_rss_kb": 74304, "upstream_rss_kb": 88160, "calls": 852133, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7712}
+{"t": 2740.8, "guard_rss_kb": 74304, "upstream_rss_kb": 88192, "calls": 855647, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7712}
+{"t": 2751.8, "guard_rss_kb": 74304, "upstream_rss_kb": 88208, "calls": 859173, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7712}
+{"t": 2762.8, "guard_rss_kb": 74304, "upstream_rss_kb": 88240, "calls": 862701, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7712}
+{"t": 2773.8, "guard_rss_kb": 74304, "upstream_rss_kb": 88144, "calls": 866229, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7712}
+{"t": 2784.9, "guard_rss_kb": 74304, "upstream_rss_kb": 88240, "calls": 869751, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7712, "guard_fds": 72, "upstream_fds": 79, "tcp_time_wait": 5, "counts": {"calls": 869751, "ok_expected": 757158, "refused_expected": 112593, "unexpected": 0, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 2796.0, "guard_rss_kb": 74304, "upstream_rss_kb": 88176, "calls": 872967, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7712}
+{"t": 2807.0, "guard_rss_kb": 74304, "upstream_rss_kb": 88208, "calls": 876489, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7712}
+{"t": 2818.1, "guard_rss_kb": 74304, "upstream_rss_kb": 88240, "calls": 880015, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7712}
+{"t": 2829.1, "guard_rss_kb": 74304, "upstream_rss_kb": 87536, "calls": 883543, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7728}
+{"t": 2840.1, "guard_rss_kb": 74288, "upstream_rss_kb": 88064, "calls": 887071, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7728}
+{"t": 2851.1, "guard_rss_kb": 74288, "upstream_rss_kb": 88288, "calls": 890593, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7728, "guard_fds": 69, "upstream_fds": 101, "tcp_time_wait": 8, "counts": {"calls": 890593, "ok_expected": 775377, "refused_expected": 115216, "unexpected": 0, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 2862.3, "guard_rss_kb": 74288, "upstream_rss_kb": 87664, "calls": 893809, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7728}
+{"t": 2873.3, "guard_rss_kb": 74256, "upstream_rss_kb": 87808, "calls": 897334, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7808}
+{"t": 2884.3, "guard_rss_kb": 74224, "upstream_rss_kb": 88080, "calls": 900865, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7808}
+{"t": 2895.4, "guard_rss_kb": 74224, "upstream_rss_kb": 88112, "calls": 904385, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7808}
+{"t": 2906.4, "guard_rss_kb": 74240, "upstream_rss_kb": 88480, "calls": 907913, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7792}
+{"t": 2917.4, "guard_rss_kb": 74240, "upstream_rss_kb": 88448, "calls": 911433, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7792, "guard_fds": 68, "upstream_fds": 106, "tcp_time_wait": 9, "counts": {"calls": 911433, "ok_expected": 793486, "refused_expected": 117947, "unexpected": 0, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 2928.5, "guard_rss_kb": 74208, "upstream_rss_kb": 88384, "calls": 914649, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7824}
+{"t": 2939.6, "guard_rss_kb": 74208, "upstream_rss_kb": 87968, "calls": 918175, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7824}
+{"t": 2950.6, "guard_rss_kb": 74208, "upstream_rss_kb": 88064, "calls": 921705, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7824}
+{"t": 2961.6, "guard_rss_kb": 74208, "upstream_rss_kb": 88064, "calls": 925226, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7824}
+{"t": 2972.6, "guard_rss_kb": 74208, "upstream_rss_kb": 88064, "calls": 928756, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7824}
+{"t": 2983.6, "guard_rss_kb": 74192, "upstream_rss_kb": 88032, "calls": 932273, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7840, "guard_fds": 72, "upstream_fds": 72, "tcp_time_wait": 5, "counts": {"calls": 932273, "ok_expected": 811555, "refused_expected": 120718, "unexpected": 0, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 2994.8, "guard_rss_kb": 74192, "upstream_rss_kb": 87280, "calls": 935483, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7840}
+{"t": 3005.9, "guard_rss_kb": 74192, "upstream_rss_kb": 87424, "calls": 939017, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7840}
+{"t": 3016.9, "guard_rss_kb": 74192, "upstream_rss_kb": 87472, "calls": 942546, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7840}
+{"t": 3027.9, "guard_rss_kb": 74192, "upstream_rss_kb": 87952, "calls": 946065, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7840}
+{"t": 3038.9, "guard_rss_kb": 74192, "upstream_rss_kb": 87984, "calls": 949586, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7840}
+{"t": 3049.9, "guard_rss_kb": 74192, "upstream_rss_kb": 86608, "calls": 953113, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7840, "guard_fds": 72, "upstream_fds": 82, "tcp_time_wait": 4, "counts": {"calls": 953113, "ok_expected": 829762, "refused_expected": 123351, "unexpected": 0, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 3061.1, "guard_rss_kb": 74192, "upstream_rss_kb": 86528, "calls": 956329, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7840}
+{"t": 3072.1, "guard_rss_kb": 74128, "upstream_rss_kb": 86880, "calls": 959853, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7904}
+{"t": 3083.1, "guard_rss_kb": 74128, "upstream_rss_kb": 87040, "calls": 963379, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7904}
+{"t": 3094.1, "guard_rss_kb": 74128, "upstream_rss_kb": 86928, "calls": 966904, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7904}
+{"t": 3105.2, "guard_rss_kb": 74128, "upstream_rss_kb": 86992, "calls": 970433, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7904}
+{"t": 3116.2, "guard_rss_kb": 74128, "upstream_rss_kb": 86896, "calls": 973960, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7904, "guard_fds": 67, "upstream_fds": 87, "tcp_time_wait": 14, "counts": {"calls": 973960, "ok_expected": 847839, "refused_expected": 126121, "unexpected": 0, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 3127.4, "guard_rss_kb": 74160, "upstream_rss_kb": 86928, "calls": 977176, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7872}
+{"t": 3138.4, "guard_rss_kb": 74160, "upstream_rss_kb": 86976, "calls": 980698, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7872}
+{"t": 3149.4, "guard_rss_kb": 74160, "upstream_rss_kb": 87040, "calls": 984224, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7872}
+{"t": 3160.4, "guard_rss_kb": 74160, "upstream_rss_kb": 86944, "calls": 987744, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7872}
+{"t": 3171.4, "guard_rss_kb": 74160, "upstream_rss_kb": 87024, "calls": 991272, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7872}
+{"t": 3182.4, "guard_rss_kb": 74160, "upstream_rss_kb": 86960, "calls": 994793, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7872, "guard_fds": 68, "upstream_fds": 81, "tcp_time_wait": 8, "counts": {"calls": 994793, "ok_expected": 865985, "refused_expected": 128808, "unexpected": 0, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 3193.6, "guard_rss_kb": 74160, "upstream_rss_kb": 87632, "calls": 998009, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7872}
+{"t": 3204.6, "guard_rss_kb": 74144, "upstream_rss_kb": 87488, "calls": 1001533, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7888}
+{"t": 3215.6, "guard_rss_kb": 74144, "upstream_rss_kb": 87648, "calls": 1005058, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7888}
+{"t": 3226.7, "guard_rss_kb": 74096, "upstream_rss_kb": 87088, "calls": 1008585, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7936}
+{"t": 3237.7, "guard_rss_kb": 74096, "upstream_rss_kb": 86960, "calls": 1012113, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7936}
+{"t": 3248.7, "guard_rss_kb": 74096, "upstream_rss_kb": 87360, "calls": 1015630, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7936, "guard_fds": 72, "upstream_fds": 81, "tcp_time_wait": 3, "counts": {"calls": 1015630, "ok_expected": 884037, "refused_expected": 131593, "unexpected": 0, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 3259.9, "guard_rss_kb": 74096, "upstream_rss_kb": 87296, "calls": 1018846, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7936}
+{"t": 3270.9, "guard_rss_kb": 74096, "upstream_rss_kb": 87360, "calls": 1022366, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7936}
+{"t": 3281.9, "guard_rss_kb": 74096, "upstream_rss_kb": 87664, "calls": 1025892, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7936}
+{"t": 3292.9, "guard_rss_kb": 74096, "upstream_rss_kb": 87600, "calls": 1029422, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7936}
+{"t": 3303.9, "guard_rss_kb": 74096, "upstream_rss_kb": 87648, "calls": 1032948, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7936}
+{"t": 3315.0, "guard_rss_kb": 74096, "upstream_rss_kb": 87888, "calls": 1036436, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7936, "guard_fds": 69, "upstream_fds": 96, "tcp_time_wait": 11, "counts": {"calls": 1036436, "ok_expected": 902138, "refused_expected": 134298, "unexpected": 0, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 3326.1, "guard_rss_kb": 74096, "upstream_rss_kb": 87824, "calls": 1039652, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7936}
+{"t": 3337.1, "guard_rss_kb": 74096, "upstream_rss_kb": 87792, "calls": 1043165, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7936}
+{"t": 3348.1, "guard_rss_kb": 74112, "upstream_rss_kb": 87840, "calls": 1046688, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7920}
+{"t": 3359.2, "guard_rss_kb": 74112, "upstream_rss_kb": 87808, "calls": 1050216, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7920}
+{"t": 3370.2, "guard_rss_kb": 74112, "upstream_rss_kb": 87936, "calls": 1053748, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7920}
+{"t": 3381.2, "guard_rss_kb": 74112, "upstream_rss_kb": 87808, "calls": 1057276, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7920, "guard_fds": 67, "upstream_fds": 71, "tcp_time_wait": 13, "counts": {"calls": 1057276, "ok_expected": 920254, "refused_expected": 137022, "unexpected": 0, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 3392.4, "guard_rss_kb": 74160, "upstream_rss_kb": 87808, "calls": 1060490, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7872}
+{"t": 3403.4, "guard_rss_kb": 74160, "upstream_rss_kb": 87920, "calls": 1064013, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7872}
+{"t": 3414.4, "guard_rss_kb": 74160, "upstream_rss_kb": 87856, "calls": 1067540, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7872}
+{"t": 3425.4, "guard_rss_kb": 74160, "upstream_rss_kb": 87840, "calls": 1071061, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7872}
+{"t": 3436.4, "guard_rss_kb": 74160, "upstream_rss_kb": 87872, "calls": 1074589, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7872}
+{"t": 3447.4, "guard_rss_kb": 74160, "upstream_rss_kb": 87904, "calls": 1078110, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7872, "guard_fds": 71, "upstream_fds": 76, "tcp_time_wait": 3, "counts": {"calls": 1078110, "ok_expected": 938260, "refused_expected": 139850, "unexpected": 0, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 3458.6, "guard_rss_kb": 74160, "upstream_rss_kb": 87888, "calls": 1081326, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7872}
+{"t": 3469.6, "guard_rss_kb": 74160, "upstream_rss_kb": 87856, "calls": 1084850, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7872}
+{"t": 3480.7, "guard_rss_kb": 74160, "upstream_rss_kb": 87936, "calls": 1088374, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7872}
+{"t": 3491.7, "guard_rss_kb": 74176, "upstream_rss_kb": 87984, "calls": 1091903, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7872}
+{"t": 3502.8, "guard_rss_kb": 74176, "upstream_rss_kb": 87952, "calls": 1095434, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7872}
+{"t": 3513.8, "guard_rss_kb": 74176, "upstream_rss_kb": 88000, "calls": 1098958, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7872, "guard_fds": 72, "upstream_fds": 115, "tcp_time_wait": 7, "counts": {"calls": 1098958, "ok_expected": 956395, "refused_expected": 142563, "unexpected": 0, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 3524.9, "guard_rss_kb": 74176, "upstream_rss_kb": 88048, "calls": 1102172, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7872}
+{"t": 3536.0, "guard_rss_kb": 74176, "upstream_rss_kb": 88048, "calls": 1105700, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7872}
+{"t": 3547.0, "guard_rss_kb": 74176, "upstream_rss_kb": 88096, "calls": 1109227, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7872}
+{"t": 3558.0, "guard_rss_kb": 74176, "upstream_rss_kb": 88128, "calls": 1112758, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7872}
+{"t": 3569.0, "guard_rss_kb": 74176, "upstream_rss_kb": 88032, "calls": 1116278, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7872}
+{"t": 3580.0, "guard_rss_kb": 74176, "upstream_rss_kb": 88000, "calls": 1119791, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7872, "guard_fds": 68, "upstream_fds": 101, "tcp_time_wait": 10, "counts": {"calls": 1119791, "ok_expected": 974459, "refused_expected": 145332, "unexpected": 0, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 3591.2, "guard_rss_kb": 74192, "upstream_rss_kb": 88000, "calls": 1123005, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7856}
+{"t": 3602.2, "guard_rss_kb": 74192, "upstream_rss_kb": 88000, "calls": 1126530, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7856}
+{"t": 3613.2, "guard_rss_kb": 74192, "upstream_rss_kb": 88016, "calls": 1130058, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7856}
+{"t": 3624.2, "guard_rss_kb": 74192, "upstream_rss_kb": 88000, "calls": 1133578, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7856}
+{"t": 3635.2, "guard_rss_kb": 74192, "upstream_rss_kb": 88032, "calls": 1137103, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7856}
+{"t": 3646.2, "guard_rss_kb": 74192, "upstream_rss_kb": 88000, "calls": 1140623, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7856, "guard_fds": 68, "upstream_fds": 69, "tcp_time_wait": 10, "counts": {"calls": 1140623, "ok_expected": 992567, "refused_expected": 148056, "unexpected": 0, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 3657.4, "guard_rss_kb": 74192, "upstream_rss_kb": 88128, "calls": 1143834, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7856}
+{"t": 3668.4, "guard_rss_kb": 74192, "upstream_rss_kb": 88144, "calls": 1147364, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7856}
+{"t": 3679.5, "guard_rss_kb": 74192, "upstream_rss_kb": 88112, "calls": 1150896, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7856}
+{"t": 3690.5, "guard_rss_kb": 74192, "upstream_rss_kb": 88112, "calls": 1154416, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7856}
+{"t": 3701.5, "guard_rss_kb": 74192, "upstream_rss_kb": 88080, "calls": 1157937, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7920}
+{"t": 3712.5, "guard_rss_kb": 74128, "upstream_rss_kb": 88112, "calls": 1161193, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7920, "guard_fds": 72, "upstream_fds": 106, "tcp_time_wait": 10, "counts": {"calls": 1161193, "ok_expected": 1010400, "refused_expected": 150793, "unexpected": 0, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 3723.7, "guard_rss_kb": 74128, "upstream_rss_kb": 88080, "calls": 1164408, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7920}
+{"t": 3734.8, "guard_rss_kb": 74128, "upstream_rss_kb": 88048, "calls": 1167934, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7920}
+{"t": 3745.8, "guard_rss_kb": 74128, "upstream_rss_kb": 88064, "calls": 1171459, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7920}
+{"t": 3756.8, "guard_rss_kb": 74128, "upstream_rss_kb": 88128, "calls": 1174982, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7920}
+{"t": 3767.8, "guard_rss_kb": 74128, "upstream_rss_kb": 88032, "calls": 1178510, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7920}
+{"t": 3778.8, "guard_rss_kb": 74128, "upstream_rss_kb": 88064, "calls": 1182033, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7920, "guard_fds": 70, "upstream_fds": 88, "tcp_time_wait": 9, "counts": {"calls": 1182033, "ok_expected": 1028605, "refused_expected": 153428, "unexpected": 0, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 3790.0, "guard_rss_kb": 74128, "upstream_rss_kb": 88160, "calls": 1185249, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7920}
+{"t": 3801.0, "guard_rss_kb": 74128, "upstream_rss_kb": 88176, "calls": 1188772, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7920}
+{"t": 3812.1, "guard_rss_kb": 74144, "upstream_rss_kb": 88144, "calls": 1192301, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7904}
+{"t": 3823.1, "guard_rss_kb": 74192, "upstream_rss_kb": 88192, "calls": 1195827, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7888}
+{"t": 3834.1, "guard_rss_kb": 74176, "upstream_rss_kb": 88224, "calls": 1199355, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7904}
+{"t": 3845.1, "guard_rss_kb": 74176, "upstream_rss_kb": 88208, "calls": 1202883, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7904, "guard_fds": 71, "upstream_fds": 93, "tcp_time_wait": 5, "counts": {"calls": 1202883, "ok_expected": 1046714, "refused_expected": 156169, "unexpected": 0, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 3856.3, "guard_rss_kb": 74176, "upstream_rss_kb": 88112, "calls": 1206096, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7904}
+{"t": 3867.3, "guard_rss_kb": 74176, "upstream_rss_kb": 88144, "calls": 1209619, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7904}
+{"t": 3878.4, "guard_rss_kb": 74176, "upstream_rss_kb": 88176, "calls": 1213147, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7904}
+{"t": 3889.4, "guard_rss_kb": 74176, "upstream_rss_kb": 88112, "calls": 1216667, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7904}
+{"t": 3900.4, "guard_rss_kb": 74176, "upstream_rss_kb": 87856, "calls": 1220187, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7904}
+{"t": 3911.4, "guard_rss_kb": 74176, "upstream_rss_kb": 87856, "calls": 1223723, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7904, "guard_fds": 70, "upstream_fds": 83, "tcp_time_wait": 5, "counts": {"calls": 1223723, "ok_expected": 1064889, "refused_expected": 158834, "unexpected": 0, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 3922.6, "guard_rss_kb": 74176, "upstream_rss_kb": 87920, "calls": 1226939, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7904}
+{"t": 3933.6, "guard_rss_kb": 74176, "upstream_rss_kb": 87824, "calls": 1230459, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7904}
+{"t": 3944.6, "guard_rss_kb": 74176, "upstream_rss_kb": 87856, "calls": 1233979, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7904}
+{"t": 3955.6, "guard_rss_kb": 74176, "upstream_rss_kb": 88032, "calls": 1237235, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7904}
+{"t": 3966.7, "guard_rss_kb": 74176, "upstream_rss_kb": 88256, "calls": 1240755, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7904}
+{"t": 3977.7, "guard_rss_kb": 74176, "upstream_rss_kb": 88448, "calls": 1244283, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7904, "guard_fds": 72, "upstream_fds": 110, "tcp_time_wait": 3, "counts": {"calls": 1244283, "ok_expected": 1082718, "refused_expected": 161565, "unexpected": 0, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 3988.9, "guard_rss_kb": 74176, "upstream_rss_kb": 88352, "calls": 1247499, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7904}
+{"t": 3999.9, "guard_rss_kb": 74176, "upstream_rss_kb": 88320, "calls": 1251019, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7904}
+{"t": 4010.9, "guard_rss_kb": 74176, "upstream_rss_kb": 88112, "calls": 1254547, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7904}
+{"t": 4021.9, "guard_rss_kb": 74176, "upstream_rss_kb": 88112, "calls": 1258075, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7904}
+{"t": 4032.9, "guard_rss_kb": 74176, "upstream_rss_kb": 88112, "calls": 1261603, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7904}
+{"t": 4044.0, "guard_rss_kb": 74176, "upstream_rss_kb": 88256, "calls": 1265131, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7904, "guard_fds": 69, "upstream_fds": 79, "tcp_time_wait": 12, "counts": {"calls": 1265131, "ok_expected": 1100824, "refused_expected": 164307, "unexpected": 0, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 4055.1, "guard_rss_kb": 74176, "upstream_rss_kb": 87776, "calls": 1268347, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7904}
+{"t": 4066.4, "guard_rss_kb": 74256, "upstream_rss_kb": 87360, "calls": 1271603, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7840}
+{"t": 4077.5, "guard_rss_kb": 74256, "upstream_rss_kb": 87376, "calls": 1275132, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7840}
+{"t": 4088.5, "guard_rss_kb": 74256, "upstream_rss_kb": 87808, "calls": 1278507, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7840}
+{"t": 4099.6, "guard_rss_kb": 74272, "upstream_rss_kb": 87888, "calls": 1281761, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7824}
+{"t": 4110.6, "guard_rss_kb": 74272, "upstream_rss_kb": 87952, "calls": 1285283, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7824, "guard_fds": 70, "upstream_fds": 81, "tcp_time_wait": 8, "counts": {"calls": 1285283, "ok_expected": 1118290, "refused_expected": 166993, "unexpected": 0, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 4122.0, "guard_rss_kb": 74272, "upstream_rss_kb": 88016, "calls": 1288494, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7824}
+{"t": 4133.0, "guard_rss_kb": 74272, "upstream_rss_kb": 87984, "calls": 1291707, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7824}
+{"t": 4144.0, "guard_rss_kb": 74304, "upstream_rss_kb": 88464, "calls": 1295157, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7808}
+{"t": 4155.1, "guard_rss_kb": 74304, "upstream_rss_kb": 88400, "calls": 1298686, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7808}
+{"t": 4166.1, "guard_rss_kb": 74304, "upstream_rss_kb": 88672, "calls": 1302210, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7808}
+{"t": 4177.1, "guard_rss_kb": 74304, "upstream_rss_kb": 88640, "calls": 1305735, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7808, "guard_fds": 69, "upstream_fds": 88, "tcp_time_wait": 2, "counts": {"calls": 1305735, "ok_expected": 1136075, "refused_expected": 169660, "unexpected": 0, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 4188.3, "guard_rss_kb": 74304, "upstream_rss_kb": 88752, "calls": 1308950, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7808}
+{"t": 4199.3, "guard_rss_kb": 74304, "upstream_rss_kb": 88832, "calls": 1312479, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7808}
+{"t": 4210.3, "guard_rss_kb": 74304, "upstream_rss_kb": 88832, "calls": 1316007, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7808}
+{"t": 4221.4, "guard_rss_kb": 74304, "upstream_rss_kb": 88736, "calls": 1319222, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7808}
+{"t": 4232.4, "guard_rss_kb": 74304, "upstream_rss_kb": 88704, "calls": 1322744, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7808}
+{"t": 4243.4, "guard_rss_kb": 74304, "upstream_rss_kb": 88736, "calls": 1326271, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7808, "guard_fds": 70, "upstream_fds": 73, "tcp_time_wait": 12, "counts": {"calls": 1326271, "ok_expected": 1153918, "refused_expected": 172353, "unexpected": 0, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 4254.6, "guard_rss_kb": 74304, "upstream_rss_kb": 88704, "calls": 1329485, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7808}
+{"t": 4265.6, "guard_rss_kb": 74304, "upstream_rss_kb": 88768, "calls": 1333012, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7808}
+{"t": 4276.6, "guard_rss_kb": 74304, "upstream_rss_kb": 88800, "calls": 1336537, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7808}
+{"t": 4287.6, "guard_rss_kb": 74304, "upstream_rss_kb": 88736, "calls": 1340064, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7808}
+{"t": 4298.6, "guard_rss_kb": 74304, "upstream_rss_kb": 88736, "calls": 1343585, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7808}
+{"t": 4309.6, "guard_rss_kb": 74304, "upstream_rss_kb": 88832, "calls": 1347105, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7808, "guard_fds": 69, "upstream_fds": 84, "tcp_time_wait": 6, "counts": {"calls": 1347105, "ok_expected": 1172015, "refused_expected": 175090, "unexpected": 0, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 4320.8, "guard_rss_kb": 74304, "upstream_rss_kb": 88800, "calls": 1350317, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7808}
+{"t": 4331.9, "guard_rss_kb": 74304, "upstream_rss_kb": 88896, "calls": 1353849, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7808}
+{"t": 4342.9, "guard_rss_kb": 74320, "upstream_rss_kb": 88832, "calls": 1357369, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7808}
+{"t": 4353.9, "guard_rss_kb": 74320, "upstream_rss_kb": 88896, "calls": 1360890, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7808}
+{"t": 4364.9, "guard_rss_kb": 74320, "upstream_rss_kb": 88800, "calls": 1364415, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7808}
+{"t": 4375.9, "guard_rss_kb": 74320, "upstream_rss_kb": 88800, "calls": 1367945, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7808, "guard_fds": 70, "upstream_fds": 70, "tcp_time_wait": 8, "counts": {"calls": 1367945, "ok_expected": 1190194, "refused_expected": 177751, "unexpected": 0, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 4387.1, "guard_rss_kb": 74320, "upstream_rss_kb": 88800, "calls": 1371160, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7808}
+{"t": 4398.1, "guard_rss_kb": 74320, "upstream_rss_kb": 88832, "calls": 1374689, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7808}
+{"t": 4409.1, "guard_rss_kb": 74320, "upstream_rss_kb": 88768, "calls": 1378212, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7808}
+{"t": 4420.1, "guard_rss_kb": 74320, "upstream_rss_kb": 88768, "calls": 1381733, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7808}
+{"t": 4431.1, "guard_rss_kb": 74320, "upstream_rss_kb": 88832, "calls": 1385253, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7808}
+{"t": 4442.2, "guard_rss_kb": 74320, "upstream_rss_kb": 88768, "calls": 1388785, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7808, "guard_fds": 68, "upstream_fds": 82, "tcp_time_wait": 9, "counts": {"calls": 1388785, "ok_expected": 1208280, "refused_expected": 180505, "unexpected": 0, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 4453.3, "guard_rss_kb": 74320, "upstream_rss_kb": 88800, "calls": 1391998, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7808}
+{"t": 4464.3, "guard_rss_kb": 74320, "upstream_rss_kb": 88928, "calls": 1395521, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7808}
+{"t": 4475.4, "guard_rss_kb": 74320, "upstream_rss_kb": 88800, "calls": 1399044, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7808}
+{"t": 4486.4, "guard_rss_kb": 74320, "upstream_rss_kb": 88784, "calls": 1402569, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7808}
+{"t": 4497.4, "guard_rss_kb": 74320, "upstream_rss_kb": 88784, "calls": 1406090, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7808}
+{"t": 4508.4, "guard_rss_kb": 74320, "upstream_rss_kb": 88784, "calls": 1409620, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7808, "guard_fds": 70, "upstream_fds": 79, "tcp_time_wait": 7, "counts": {"calls": 1409620, "ok_expected": 1226356, "refused_expected": 183264, "unexpected": 0, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 4519.6, "guard_rss_kb": 74320, "upstream_rss_kb": 88880, "calls": 1412836, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7808}
+{"t": 4530.6, "guard_rss_kb": 74304, "upstream_rss_kb": 89456, "calls": 1416364, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7824}
+{"t": 4541.6, "guard_rss_kb": 74304, "upstream_rss_kb": 89488, "calls": 1419886, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7824}
+{"t": 4552.6, "guard_rss_kb": 74304, "upstream_rss_kb": 89152, "calls": 1423412, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7824}
+{"t": 4563.7, "guard_rss_kb": 74304, "upstream_rss_kb": 88256, "calls": 1426940, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7824}
+{"t": 4574.7, "guard_rss_kb": 74288, "upstream_rss_kb": 88240, "calls": 1430468, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7840, "guard_fds": 68, "upstream_fds": 96, "tcp_time_wait": 10, "counts": {"calls": 1430468, "ok_expected": 1244572, "refused_expected": 185896, "unexpected": 0, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 4585.8, "guard_rss_kb": 74288, "upstream_rss_kb": 88144, "calls": 1433684, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7840}
+{"t": 4596.9, "guard_rss_kb": 74288, "upstream_rss_kb": 88288, "calls": 1437205, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7840}
+{"t": 4607.9, "guard_rss_kb": 74288, "upstream_rss_kb": 87584, "calls": 1440734, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7840}
+{"t": 4618.9, "guard_rss_kb": 74288, "upstream_rss_kb": 87632, "calls": 1444263, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7840}
+{"t": 4630.0, "guard_rss_kb": 74288, "upstream_rss_kb": 87392, "calls": 1447796, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7840}
+{"t": 4641.0, "guard_rss_kb": 74288, "upstream_rss_kb": 87120, "calls": 1451324, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7840, "guard_fds": 69, "upstream_fds": 74, "tcp_time_wait": 7, "counts": {"calls": 1451324, "ok_expected": 1262700, "refused_expected": 188624, "unexpected": 0, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 4652.2, "guard_rss_kb": 74288, "upstream_rss_kb": 87376, "calls": 1454540, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7840}
+{"t": 4663.2, "guard_rss_kb": 74288, "upstream_rss_kb": 87440, "calls": 1458063, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7840}
+{"t": 4674.2, "guard_rss_kb": 74288, "upstream_rss_kb": 88272, "calls": 1461588, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7840}
+{"t": 4685.2, "guard_rss_kb": 74288, "upstream_rss_kb": 88304, "calls": 1465121, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7840}
+{"t": 4696.2, "guard_rss_kb": 74288, "upstream_rss_kb": 88416, "calls": 1468644, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7840}
+{"t": 4707.3, "guard_rss_kb": 74288, "upstream_rss_kb": 88400, "calls": 1472164, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7840, "guard_fds": 70, "upstream_fds": 92, "tcp_time_wait": 9, "counts": {"calls": 1472164, "ok_expected": 1280720, "refused_expected": 191444, "unexpected": 0, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 4718.4, "guard_rss_kb": 74288, "upstream_rss_kb": 88400, "calls": 1475379, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7840}
+{"t": 4729.4, "guard_rss_kb": 74288, "upstream_rss_kb": 88496, "calls": 1478900, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7840}
+{"t": 4740.5, "guard_rss_kb": 74288, "upstream_rss_kb": 89120, "calls": 1482116, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7840}
+{"t": 4751.5, "guard_rss_kb": 74288, "upstream_rss_kb": 89184, "calls": 1485639, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7840}
+{"t": 4762.5, "guard_rss_kb": 74288, "upstream_rss_kb": 89184, "calls": 1489164, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7840}
+{"t": 4773.5, "guard_rss_kb": 74288, "upstream_rss_kb": 89152, "calls": 1492685, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7840, "guard_fds": 71, "upstream_fds": 75, "tcp_time_wait": 9, "counts": {"calls": 1492685, "ok_expected": 1298575, "refused_expected": 194110, "unexpected": 0, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 4784.7, "guard_rss_kb": 74288, "upstream_rss_kb": 89120, "calls": 1495896, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7840}
+{"t": 4795.7, "guard_rss_kb": 74288, "upstream_rss_kb": 89232, "calls": 1499426, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7840}
+{"t": 4806.7, "guard_rss_kb": 74288, "upstream_rss_kb": 89424, "calls": 1502949, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7840}
+{"t": 4817.8, "guard_rss_kb": 74288, "upstream_rss_kb": 89424, "calls": 1506479, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7840}
+{"t": 4828.8, "guard_rss_kb": 74288, "upstream_rss_kb": 89488, "calls": 1510006, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7840}
+{"t": 4839.8, "guard_rss_kb": 74288, "upstream_rss_kb": 89584, "calls": 1513530, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7840, "guard_fds": 72, "upstream_fds": 71, "tcp_time_wait": 11, "counts": {"calls": 1513530, "ok_expected": 1316682, "refused_expected": 196848, "unexpected": 0, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 4851.0, "guard_rss_kb": 74288, "upstream_rss_kb": 89552, "calls": 1516746, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7840}
+{"t": 4862.0, "guard_rss_kb": 74288, "upstream_rss_kb": 89584, "calls": 1520274, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7840}
+{"t": 4873.0, "guard_rss_kb": 74288, "upstream_rss_kb": 89536, "calls": 1523802, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7840}
+{"t": 4884.0, "guard_rss_kb": 74288, "upstream_rss_kb": 89568, "calls": 1527323, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7840}
+{"t": 4895.0, "guard_rss_kb": 74288, "upstream_rss_kb": 89632, "calls": 1530844, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7840}
+{"t": 4906.0, "guard_rss_kb": 74288, "upstream_rss_kb": 89616, "calls": 1534370, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7840, "guard_fds": 70, "upstream_fds": 71, "tcp_time_wait": 7, "counts": {"calls": 1534370, "ok_expected": 1334810, "refused_expected": 199560, "unexpected": 0, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 4917.2, "guard_rss_kb": 74288, "upstream_rss_kb": 89680, "calls": 1537578, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7840}
+{"t": 4928.2, "guard_rss_kb": 74288, "upstream_rss_kb": 89664, "calls": 1541106, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7840}
+{"t": 4939.3, "guard_rss_kb": 74288, "upstream_rss_kb": 89488, "calls": 1544634, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7840}
+{"t": 4950.3, "guard_rss_kb": 74288, "upstream_rss_kb": 89680, "calls": 1548162, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7840}
+{"t": 4961.3, "guard_rss_kb": 74288, "upstream_rss_kb": 89552, "calls": 1551682, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7840}
+{"t": 4972.3, "guard_rss_kb": 74288, "upstream_rss_kb": 88208, "calls": 1554898, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7840, "guard_fds": 69, "upstream_fds": 72, "tcp_time_wait": 6, "counts": {"calls": 1554898, "ok_expected": 1352605, "refused_expected": 202293, "unexpected": 0, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 4983.5, "guard_rss_kb": 74288, "upstream_rss_kb": 88368, "calls": 1558112, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7840}
+{"t": 4994.6, "guard_rss_kb": 74304, "upstream_rss_kb": 88784, "calls": 1561634, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7824}
+{"t": 5005.6, "guard_rss_kb": 74304, "upstream_rss_kb": 88816, "calls": 1565154, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7824}
+{"t": 5016.6, "guard_rss_kb": 74304, "upstream_rss_kb": 88864, "calls": 1568675, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7824}
+{"t": 5027.6, "guard_rss_kb": 74304, "upstream_rss_kb": 88928, "calls": 1572202, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7824}
+{"t": 5038.6, "guard_rss_kb": 74304, "upstream_rss_kb": 89024, "calls": 1575730, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7824, "guard_fds": 72, "upstream_fds": 101, "tcp_time_wait": 5, "counts": {"calls": 1575730, "ok_expected": 1370708, "refused_expected": 205022, "unexpected": 0, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 5049.8, "guard_rss_kb": 74304, "upstream_rss_kb": 89136, "calls": 1578943, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7824}
+{"t": 5060.8, "guard_rss_kb": 74304, "upstream_rss_kb": 89152, "calls": 1582463, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7824}
+{"t": 5071.8, "guard_rss_kb": 74304, "upstream_rss_kb": 89504, "calls": 1585990, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7824}
+{"t": 5082.8, "guard_rss_kb": 74304, "upstream_rss_kb": 89568, "calls": 1589511, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7824}
+{"t": 5093.9, "guard_rss_kb": 74304, "upstream_rss_kb": 89472, "calls": 1593040, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7824}
+{"t": 5104.9, "guard_rss_kb": 74304, "upstream_rss_kb": 89584, "calls": 1596575, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7824, "guard_fds": 72, "upstream_fds": 105, "tcp_time_wait": 5, "counts": {"calls": 1596575, "ok_expected": 1388891, "refused_expected": 207684, "unexpected": 0, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 5116.1, "guard_rss_kb": 74304, "upstream_rss_kb": 89552, "calls": 1599791, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7824}
+{"t": 5127.1, "guard_rss_kb": 74304, "upstream_rss_kb": 89488, "calls": 1603310, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7824}
+{"t": 5138.1, "guard_rss_kb": 74304, "upstream_rss_kb": 89488, "calls": 1606824, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7824}
+{"t": 5149.1, "guard_rss_kb": 74304, "upstream_rss_kb": 89552, "calls": 1610350, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7824}
+{"t": 5160.1, "guard_rss_kb": 74304, "upstream_rss_kb": 89520, "calls": 1613875, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7824}
+{"t": 5171.1, "guard_rss_kb": 74304, "upstream_rss_kb": 89520, "calls": 1617407, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7824, "guard_fds": 68, "upstream_fds": 104, "tcp_time_wait": 5, "counts": {"calls": 1617407, "ok_expected": 1406978, "refused_expected": 210429, "unexpected": 0, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 5182.3, "guard_rss_kb": 74304, "upstream_rss_kb": 89584, "calls": 1620622, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7824}
+{"t": 5193.3, "guard_rss_kb": 74304, "upstream_rss_kb": 89552, "calls": 1624143, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7824}
+{"t": 5204.3, "guard_rss_kb": 74304, "upstream_rss_kb": 89184, "calls": 1627663, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7824}
+{"t": 5215.4, "guard_rss_kb": 74304, "upstream_rss_kb": 89536, "calls": 1631191, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7824}
+{"t": 5226.4, "guard_rss_kb": 74304, "upstream_rss_kb": 89568, "calls": 1634722, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7824}
+{"t": 5237.4, "guard_rss_kb": 74304, "upstream_rss_kb": 89536, "calls": 1638249, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7824, "guard_fds": 68, "upstream_fds": 90, "tcp_time_wait": 8, "counts": {"calls": 1638249, "ok_expected": 1425108, "refused_expected": 213141, "unexpected": 0, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 5248.6, "guard_rss_kb": 74304, "upstream_rss_kb": 89504, "calls": 1641465, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7824}
+{"t": 5259.6, "guard_rss_kb": 74304, "upstream_rss_kb": 88672, "calls": 1644986, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7824}
+{"t": 5270.6, "guard_rss_kb": 74272, "upstream_rss_kb": 88208, "calls": 1648512, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7872}
+{"t": 5281.6, "guard_rss_kb": 74256, "upstream_rss_kb": 88160, "calls": 1652041, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7872}
+{"t": 5292.7, "guard_rss_kb": 74256, "upstream_rss_kb": 88560, "calls": 1655569, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7872}
+{"t": 5303.7, "guard_rss_kb": 74256, "upstream_rss_kb": 88512, "calls": 1659090, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7872, "guard_fds": 67, "upstream_fds": 83, "tcp_time_wait": 10, "counts": {"calls": 1659090, "ok_expected": 1443263, "refused_expected": 215827, "unexpected": 0, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 5314.8, "guard_rss_kb": 74256, "upstream_rss_kb": 88592, "calls": 1662302, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7872}
+{"t": 5325.9, "guard_rss_kb": 74272, "upstream_rss_kb": 88368, "calls": 1665832, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7856}
+{"t": 5336.9, "guard_rss_kb": 74272, "upstream_rss_kb": 88640, "calls": 1669355, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7856}
+{"t": 5347.9, "guard_rss_kb": 74272, "upstream_rss_kb": 88848, "calls": 1672887, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7856}
+{"t": 5359.0, "guard_rss_kb": 74272, "upstream_rss_kb": 88880, "calls": 1676412, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7856}
+{"t": 5370.0, "guard_rss_kb": 74272, "upstream_rss_kb": 88992, "calls": 1679938, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7856, "guard_fds": 68, "upstream_fds": 94, "tcp_time_wait": 7, "counts": {"calls": 1679938, "ok_expected": 1461379, "refused_expected": 218559, "unexpected": 0, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 5381.2, "guard_rss_kb": 74272, "upstream_rss_kb": 88960, "calls": 1683151, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7856}
+{"t": 5392.2, "guard_rss_kb": 74272, "upstream_rss_kb": 88880, "calls": 1686646, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7856}
+{"t": 5403.2, "guard_rss_kb": 74272, "upstream_rss_kb": 88880, "calls": 1690178, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7856}
+{"t": 5414.3, "guard_rss_kb": 74272, "upstream_rss_kb": 89040, "calls": 1693702, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7856}
+{"t": 5425.3, "guard_rss_kb": 74272, "upstream_rss_kb": 88912, "calls": 1697227, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7856}
+{"t": 5436.3, "guard_rss_kb": 74272, "upstream_rss_kb": 88928, "calls": 1700747, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7856, "guard_fds": 69, "upstream_fds": 80, "tcp_time_wait": 11, "counts": {"calls": 1700747, "ok_expected": 1479511, "refused_expected": 221236, "unexpected": 0, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 5447.5, "guard_rss_kb": 74272, "upstream_rss_kb": 88992, "calls": 1703956, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7856}
+{"t": 5458.5, "guard_rss_kb": 74272, "upstream_rss_kb": 89104, "calls": 1707411, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7856}
+{"t": 5469.5, "guard_rss_kb": 74272, "upstream_rss_kb": 89072, "calls": 1710939, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7856}
+{"t": 5480.5, "guard_rss_kb": 74272, "upstream_rss_kb": 89088, "calls": 1714467, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7856}
+{"t": 5491.6, "guard_rss_kb": 74320, "upstream_rss_kb": 89152, "calls": 1717991, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7808}
+{"t": 5502.6, "guard_rss_kb": 74320, "upstream_rss_kb": 88912, "calls": 1721510, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7808, "guard_fds": 71, "upstream_fds": 84, "tcp_time_wait": 6, "counts": {"calls": 1721510, "ok_expected": 1497613, "refused_expected": 223897, "unexpected": 0, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 5513.8, "guard_rss_kb": 74320, "upstream_rss_kb": 89168, "calls": 1724726, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7808}
+{"t": 5524.8, "guard_rss_kb": 74320, "upstream_rss_kb": 89232, "calls": 1728214, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7808}
+{"t": 5535.8, "guard_rss_kb": 74320, "upstream_rss_kb": 89312, "calls": 1731742, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7808}
+{"t": 5546.8, "guard_rss_kb": 74320, "upstream_rss_kb": 89360, "calls": 1735264, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7808}
+{"t": 5557.9, "guard_rss_kb": 74320, "upstream_rss_kb": 89376, "calls": 1738678, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7808}
+{"t": 5568.9, "guard_rss_kb": 74320, "upstream_rss_kb": 88384, "calls": 1742198, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7808, "guard_fds": 72, "upstream_fds": 99, "tcp_time_wait": 7, "counts": {"calls": 1742198, "ok_expected": 1515640, "refused_expected": 226558, "unexpected": 0, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 5580.0, "guard_rss_kb": 74320, "upstream_rss_kb": 88480, "calls": 1745414, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7808}
+{"t": 5591.1, "guard_rss_kb": 74320, "upstream_rss_kb": 88448, "calls": 1748942, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7808}
+{"t": 5602.1, "guard_rss_kb": 74320, "upstream_rss_kb": 88576, "calls": 1752470, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7808}
+{"t": 5613.1, "guard_rss_kb": 74320, "upstream_rss_kb": 88880, "calls": 1755995, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7808}
+{"t": 5624.1, "guard_rss_kb": 74320, "upstream_rss_kb": 88464, "calls": 1759522, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7808}
+{"t": 5635.2, "guard_rss_kb": 74304, "upstream_rss_kb": 88752, "calls": 1762974, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7824, "guard_fds": 72, "upstream_fds": 89, "tcp_time_wait": 6, "counts": {"calls": 1762974, "ok_expected": 1533675, "refused_expected": 229299, "unexpected": 0, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 5646.4, "guard_rss_kb": 74304, "upstream_rss_kb": 88784, "calls": 1766186, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7824}
+{"t": 5657.4, "guard_rss_kb": 74304, "upstream_rss_kb": 88896, "calls": 1769711, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7824}
+{"t": 5668.4, "guard_rss_kb": 74320, "upstream_rss_kb": 88928, "calls": 1773238, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7808}
+{"t": 5679.4, "guard_rss_kb": 74336, "upstream_rss_kb": 88832, "calls": 1776766, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7792}
+{"t": 5690.5, "guard_rss_kb": 74336, "upstream_rss_kb": 88864, "calls": 1780294, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7792}
+{"t": 5701.5, "guard_rss_kb": 74336, "upstream_rss_kb": 89168, "calls": 1783821, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7792, "guard_fds": 72, "upstream_fds": 78, "tcp_time_wait": 6, "counts": {"calls": 1783821, "ok_expected": 1551747, "refused_expected": 232074, "unexpected": 0, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 5712.7, "guard_rss_kb": 74336, "upstream_rss_kb": 89040, "calls": 1787037, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7792}
+{"t": 5723.7, "guard_rss_kb": 74336, "upstream_rss_kb": 89072, "calls": 1790565, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7792}
+{"t": 5734.7, "guard_rss_kb": 74336, "upstream_rss_kb": 88976, "calls": 1794094, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7792}
+{"t": 5745.8, "guard_rss_kb": 74336, "upstream_rss_kb": 89040, "calls": 1797622, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7792}
+{"t": 5756.8, "guard_rss_kb": 74336, "upstream_rss_kb": 89008, "calls": 1801143, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7792}
+{"t": 5767.8, "guard_rss_kb": 74336, "upstream_rss_kb": 88976, "calls": 1804676, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7792, "guard_fds": 68, "upstream_fds": 80, "tcp_time_wait": 11, "counts": {"calls": 1804676, "ok_expected": 1569931, "refused_expected": 234745, "unexpected": 0, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 5779.0, "guard_rss_kb": 74336, "upstream_rss_kb": 89136, "calls": 1807891, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7792}
+{"t": 5790.0, "guard_rss_kb": 74336, "upstream_rss_kb": 89040, "calls": 1811411, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7792}
+{"t": 5801.0, "guard_rss_kb": 74336, "upstream_rss_kb": 89104, "calls": 1814929, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7792}
+{"t": 5812.0, "guard_rss_kb": 74336, "upstream_rss_kb": 88496, "calls": 1818461, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7792}
+{"t": 5823.0, "guard_rss_kb": 74336, "upstream_rss_kb": 88400, "calls": 1821989, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7792}
+{"t": 5834.0, "guard_rss_kb": 74336, "upstream_rss_kb": 88576, "calls": 1825513, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7792, "guard_fds": 70, "upstream_fds": 66, "tcp_time_wait": 10, "counts": {"calls": 1825513, "ok_expected": 1588140, "refused_expected": 237373, "unexpected": 0, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 5845.2, "guard_rss_kb": 74336, "upstream_rss_kb": 88560, "calls": 1828728, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7792}
+{"t": 5856.2, "guard_rss_kb": 74336, "upstream_rss_kb": 88592, "calls": 1832253, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7792}
+{"t": 5867.2, "guard_rss_kb": 74272, "upstream_rss_kb": 88800, "calls": 1835773, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7856}
+{"t": 5878.3, "guard_rss_kb": 74272, "upstream_rss_kb": 89184, "calls": 1839300, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7856}
+{"t": 5889.3, "guard_rss_kb": 74272, "upstream_rss_kb": 89280, "calls": 1842828, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7856}
+{"t": 5900.3, "guard_rss_kb": 74272, "upstream_rss_kb": 89072, "calls": 1846356, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7856, "guard_fds": 71, "upstream_fds": 72, "tcp_time_wait": 11, "counts": {"calls": 1846356, "ok_expected": 1606233, "refused_expected": 240123, "unexpected": 0, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 5911.5, "guard_rss_kb": 74272, "upstream_rss_kb": 89120, "calls": 1849568, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7856}
+{"t": 5922.5, "guard_rss_kb": 74272, "upstream_rss_kb": 89040, "calls": 1853092, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7856}
+{"t": 5933.5, "guard_rss_kb": 74272, "upstream_rss_kb": 89184, "calls": 1856620, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7856}
+{"t": 5944.6, "guard_rss_kb": 74272, "upstream_rss_kb": 89056, "calls": 1859911, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7856}
+{"t": 5955.6, "guard_rss_kb": 74272, "upstream_rss_kb": 89088, "calls": 1863441, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7856}
+{"t": 5966.6, "guard_rss_kb": 74272, "upstream_rss_kb": 89440, "calls": 1866968, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7856, "guard_fds": 69, "upstream_fds": 74, "tcp_time_wait": 8, "counts": {"calls": 1866968, "ok_expected": 1624142, "refused_expected": 242826, "unexpected": 0, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 5977.8, "guard_rss_kb": 74272, "upstream_rss_kb": 89472, "calls": 1870183, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7856}
+{"t": 5988.8, "guard_rss_kb": 74288, "upstream_rss_kb": 89872, "calls": 1873709, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7840}
+{"t": 5999.8, "guard_rss_kb": 74288, "upstream_rss_kb": 89904, "calls": 1877237, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7840}
+{"t": 6010.9, "guard_rss_kb": 74288, "upstream_rss_kb": 89856, "calls": 1880765, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7840}
+{"t": 6021.9, "guard_rss_kb": 74288, "upstream_rss_kb": 90032, "calls": 1884293, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7840}
+{"t": 6032.9, "guard_rss_kb": 74288, "upstream_rss_kb": 90000, "calls": 1887810, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7840, "guard_fds": 71, "upstream_fds": 76, "tcp_time_wait": 6, "counts": {"calls": 1887810, "ok_expected": 1642273, "refused_expected": 245537, "unexpected": 0, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 6044.1, "guard_rss_kb": 74272, "upstream_rss_kb": 89760, "calls": 1891026, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7856}
+{"t": 6055.1, "guard_rss_kb": 74272, "upstream_rss_kb": 89792, "calls": 1894553, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7856}
+{"t": 6066.1, "guard_rss_kb": 74320, "upstream_rss_kb": 89904, "calls": 1898074, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7824}
+{"t": 6077.1, "guard_rss_kb": 74320, "upstream_rss_kb": 89808, "calls": 1901602, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7824}
+{"t": 6088.1, "guard_rss_kb": 74320, "upstream_rss_kb": 89904, "calls": 1905126, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7824}
+{"t": 6099.1, "guard_rss_kb": 74320, "upstream_rss_kb": 90208, "calls": 1908650, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7824, "guard_fds": 68, "upstream_fds": 77, "tcp_time_wait": 11, "counts": {"calls": 1908650, "ok_expected": 1660402, "refused_expected": 248248, "unexpected": 0, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 6110.3, "guard_rss_kb": 74320, "upstream_rss_kb": 90224, "calls": 1911865, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7824}
+{"t": 6121.3, "guard_rss_kb": 74320, "upstream_rss_kb": 90176, "calls": 1915391, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7824}
+{"t": 6132.3, "guard_rss_kb": 74320, "upstream_rss_kb": 90304, "calls": 1918914, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7824}
+{"t": 6143.4, "guard_rss_kb": 74320, "upstream_rss_kb": 90240, "calls": 1922442, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7824}
+{"t": 6154.4, "guard_rss_kb": 74320, "upstream_rss_kb": 90064, "calls": 1925965, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7824}
+{"t": 6165.4, "guard_rss_kb": 74320, "upstream_rss_kb": 89808, "calls": 1929498, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7824, "guard_fds": 68, "upstream_fds": 80, "tcp_time_wait": 11, "counts": {"calls": 1929498, "ok_expected": 1678576, "refused_expected": 250922, "unexpected": 0, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 6176.6, "guard_rss_kb": 74320, "upstream_rss_kb": 89872, "calls": 1932710, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7824}
+{"t": 6187.6, "guard_rss_kb": 74384, "upstream_rss_kb": 90224, "calls": 1936234, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7760}
+{"t": 6198.6, "guard_rss_kb": 74384, "upstream_rss_kb": 90208, "calls": 1939762, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7760}
+{"t": 6209.6, "guard_rss_kb": 74384, "upstream_rss_kb": 90240, "calls": 1943282, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7760}
+{"t": 6220.7, "guard_rss_kb": 74384, "upstream_rss_kb": 90208, "calls": 1946810, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7760}
+{"t": 6231.7, "guard_rss_kb": 74368, "upstream_rss_kb": 89552, "calls": 1950338, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7776, "guard_fds": 70, "upstream_fds": 74, "tcp_time_wait": 7, "counts": {"calls": 1950338, "ok_expected": 1696654, "refused_expected": 253684, "unexpected": 0, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 6242.9, "guard_rss_kb": 74368, "upstream_rss_kb": 89488, "calls": 1953553, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7776}
+{"t": 6253.9, "guard_rss_kb": 74368, "upstream_rss_kb": 89520, "calls": 1957076, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7776}
+{"t": 6264.9, "guard_rss_kb": 74368, "upstream_rss_kb": 89632, "calls": 1960602, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7776}
+{"t": 6275.9, "guard_rss_kb": 74368, "upstream_rss_kb": 89984, "calls": 1964122, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7776}
+{"t": 6287.0, "guard_rss_kb": 74288, "upstream_rss_kb": 87520, "calls": 1967642, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7856}
+{"t": 6298.0, "guard_rss_kb": 74000, "upstream_rss_kb": 87376, "calls": 1970858, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8160, "guard_fds": 71, "upstream_fds": 73, "tcp_time_wait": 8, "counts": {"calls": 1970858, "ok_expected": 1714587, "refused_expected": 256271, "unexpected": 0, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 6309.9, "guard_rss_kb": 73856, "upstream_rss_kb": 85184, "calls": 1974114, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8400}
+{"t": 6320.9, "guard_rss_kb": 73776, "upstream_rss_kb": 84752, "calls": 1977330, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8368}
+{"t": 6332.0, "guard_rss_kb": 73840, "upstream_rss_kb": 84928, "calls": 1980859, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8304}
+{"t": 6343.0, "guard_rss_kb": 73840, "upstream_rss_kb": 85472, "calls": 1984386, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8304}
+{"t": 6354.0, "guard_rss_kb": 73856, "upstream_rss_kb": 85504, "calls": 1987879, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8288}
+{"t": 6365.1, "guard_rss_kb": 73856, "upstream_rss_kb": 85712, "calls": 1991410, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8288, "guard_fds": 68, "upstream_fds": 93, "tcp_time_wait": 8, "counts": {"calls": 1991410, "ok_expected": 1732380, "refused_expected": 259030, "unexpected": 0, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 6376.3, "guard_rss_kb": 73168, "upstream_rss_kb": 80432, "calls": 1994625, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 9088}
+{"t": 6387.3, "guard_rss_kb": 73072, "upstream_rss_kb": 80832, "calls": 1998158, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 9040}
+{"t": 6398.4, "guard_rss_kb": 73072, "upstream_rss_kb": 84352, "calls": 2001534, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 9040}
+{"t": 6409.4, "guard_rss_kb": 73152, "upstream_rss_kb": 83040, "calls": 2005065, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8960}
+{"t": 6420.4, "guard_rss_kb": 73312, "upstream_rss_kb": 84048, "calls": 2008598, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8800}
+{"t": 6431.5, "guard_rss_kb": 73264, "upstream_rss_kb": 85600, "calls": 2012129, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8912, "guard_fds": 71, "upstream_fds": 73, "tcp_time_wait": 14, "counts": {"calls": 2012129, "ok_expected": 1750380, "refused_expected": 261749, "unexpected": 0, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 6442.7, "guard_rss_kb": 73072, "upstream_rss_kb": 84160, "calls": 2015344, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 9040}
+{"t": 6453.7, "guard_rss_kb": 73168, "upstream_rss_kb": 83024, "calls": 2018873, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8944}
+{"t": 6464.8, "guard_rss_kb": 73360, "upstream_rss_kb": 81072, "calls": 2022130, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8816}
+{"t": 6475.8, "guard_rss_kb": 73584, "upstream_rss_kb": 72400, "calls": 2025660, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8528}
+{"t": 6486.9, "guard_rss_kb": 73712, "upstream_rss_kb": 83264, "calls": 2029194, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8416}
+{"t": 6497.9, "guard_rss_kb": 73584, "upstream_rss_kb": 83296, "calls": 2032403, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8528, "guard_fds": 68, "upstream_fds": 91, "tcp_time_wait": 8, "counts": {"calls": 2032403, "ok_expected": 1768012, "refused_expected": 264391, "unexpected": 0, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 6509.1, "guard_rss_kb": 73584, "upstream_rss_kb": 83936, "calls": 2035618, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8528}
+{"t": 6520.1, "guard_rss_kb": 73152, "upstream_rss_kb": 82624, "calls": 2039147, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8976}
+{"t": 6531.2, "guard_rss_kb": 73536, "upstream_rss_kb": 82336, "calls": 2042676, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8592}
+{"t": 6542.3, "guard_rss_kb": 73296, "upstream_rss_kb": 52256, "calls": 2045892, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8816}
+{"t": 6553.4, "guard_rss_kb": 73376, "upstream_rss_kb": 82240, "calls": 2049425, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8736}
+{"t": 6564.4, "guard_rss_kb": 73472, "upstream_rss_kb": 83136, "calls": 2052950, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8640, "guard_fds": 67, "upstream_fds": 77, "tcp_time_wait": 15, "counts": {"calls": 2052950, "ok_expected": 1785913, "refused_expected": 267037, "unexpected": 0, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 6575.6, "guard_rss_kb": 73472, "upstream_rss_kb": 82352, "calls": 2056166, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8704}
+{"t": 6586.6, "guard_rss_kb": 73136, "upstream_rss_kb": 83136, "calls": 2059658, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8976}
+{"t": 6597.6, "guard_rss_kb": 73168, "upstream_rss_kb": 83504, "calls": 2063190, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8944}
+{"t": 6608.6, "guard_rss_kb": 73344, "upstream_rss_kb": 83728, "calls": 2066718, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8768}
+{"t": 6619.7, "guard_rss_kb": 73504, "upstream_rss_kb": 83056, "calls": 2070166, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8608}
+{"t": 6630.7, "guard_rss_kb": 73520, "upstream_rss_kb": 83968, "calls": 2073694, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8592, "guard_fds": 68, "upstream_fds": 73, "tcp_time_wait": 8, "counts": {"calls": 2073694, "ok_expected": 1803955, "refused_expected": 269739, "unexpected": 0, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 6641.9, "guard_rss_kb": 73568, "upstream_rss_kb": 84288, "calls": 2076910, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8592}
+{"t": 6653.0, "guard_rss_kb": 73472, "upstream_rss_kb": 83520, "calls": 2080126, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8640}
+{"t": 6664.0, "guard_rss_kb": 73664, "upstream_rss_kb": 84240, "calls": 2083644, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8512}
+{"t": 6675.1, "guard_rss_kb": 73648, "upstream_rss_kb": 85728, "calls": 2086860, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8480}
+{"t": 6686.1, "guard_rss_kb": 73664, "upstream_rss_kb": 86896, "calls": 2090388, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8464}
+{"t": 6697.1, "guard_rss_kb": 73744, "upstream_rss_kb": 87840, "calls": 2093908, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8384, "guard_fds": 72, "upstream_fds": 105, "tcp_time_wait": 1, "counts": {"calls": 2093908, "ok_expected": 1821519, "refused_expected": 272389, "unexpected": 0, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 6708.3, "guard_rss_kb": 73840, "upstream_rss_kb": 83680, "calls": 2097124, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8288}
+{"t": 6719.4, "guard_rss_kb": 73840, "upstream_rss_kb": 84832, "calls": 2100573, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8288}
+{"t": 6730.4, "guard_rss_kb": 73808, "upstream_rss_kb": 84976, "calls": 2104108, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8320}
+{"t": 6741.4, "guard_rss_kb": 73824, "upstream_rss_kb": 85504, "calls": 2107636, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8304}
+{"t": 6752.4, "guard_rss_kb": 73904, "upstream_rss_kb": 85616, "calls": 2111160, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8224}
+{"t": 6763.5, "guard_rss_kb": 73808, "upstream_rss_kb": 85040, "calls": 2114689, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8320, "guard_fds": 71, "upstream_fds": 77, "tcp_time_wait": 4, "counts": {"calls": 2114689, "ok_expected": 1839659, "refused_expected": 275030, "unexpected": 0, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 6774.7, "guard_rss_kb": 73744, "upstream_rss_kb": 84896, "calls": 2117904, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8384}
+{"t": 6785.7, "guard_rss_kb": 73856, "upstream_rss_kb": 85968, "calls": 2121430, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8272}
+{"t": 6796.8, "guard_rss_kb": 73888, "upstream_rss_kb": 85936, "calls": 2124961, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8240}
+{"t": 6807.8, "guard_rss_kb": 73888, "upstream_rss_kb": 86384, "calls": 2128485, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8240}
+{"t": 6818.8, "guard_rss_kb": 73888, "upstream_rss_kb": 86464, "calls": 2132009, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8240}
+{"t": 6829.8, "guard_rss_kb": 73920, "upstream_rss_kb": 86496, "calls": 2135535, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8208, "guard_fds": 68, "upstream_fds": 98, "tcp_time_wait": 7, "counts": {"calls": 2135535, "ok_expected": 1857882, "refused_expected": 277653, "unexpected": 0, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 6841.0, "guard_rss_kb": 73840, "upstream_rss_kb": 84752, "calls": 2138751, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8288}
+{"t": 6852.0, "guard_rss_kb": 73696, "upstream_rss_kb": 84544, "calls": 2142280, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8448}
+{"t": 6863.1, "guard_rss_kb": 73696, "upstream_rss_kb": 84784, "calls": 2145803, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8432}
+{"t": 6874.1, "guard_rss_kb": 73696, "upstream_rss_kb": 85648, "calls": 2149330, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8432}
+{"t": 6885.1, "guard_rss_kb": 73744, "upstream_rss_kb": 83456, "calls": 2152863, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8480}
+{"t": 6896.2, "guard_rss_kb": 73584, "upstream_rss_kb": 84656, "calls": 2156159, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8544, "guard_fds": 70, "upstream_fds": 81, "tcp_time_wait": 5, "counts": {"calls": 2156159, "ok_expected": 1875783, "refused_expected": 280376, "unexpected": 0, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 6907.4, "guard_rss_kb": 73776, "upstream_rss_kb": 82896, "calls": 2159375, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8352}
+{"t": 6918.4, "guard_rss_kb": 73808, "upstream_rss_kb": 84080, "calls": 2162903, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8320}
+{"t": 6929.5, "guard_rss_kb": 73824, "upstream_rss_kb": 84080, "calls": 2166433, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8304}
+{"t": 6940.5, "guard_rss_kb": 73840, "upstream_rss_kb": 84336, "calls": 2169959, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8288}
+{"t": 6951.5, "guard_rss_kb": 73904, "upstream_rss_kb": 84432, "calls": 2173481, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8224}
+{"t": 6962.5, "guard_rss_kb": 73936, "upstream_rss_kb": 84512, "calls": 2177015, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8192, "guard_fds": 68, "upstream_fds": 87, "tcp_time_wait": 4, "counts": {"calls": 2177015, "ok_expected": 1893961, "refused_expected": 283054, "unexpected": 0, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 6973.7, "guard_rss_kb": 73936, "upstream_rss_kb": 85040, "calls": 2180228, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8192}
+{"t": 6984.7, "guard_rss_kb": 73936, "upstream_rss_kb": 85040, "calls": 2183743, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8192}
+{"t": 6995.7, "guard_rss_kb": 73936, "upstream_rss_kb": 85248, "calls": 2187261, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8192}
+{"t": 7006.7, "guard_rss_kb": 74192, "upstream_rss_kb": 85440, "calls": 2190775, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7952}
+{"t": 7017.7, "guard_rss_kb": 74192, "upstream_rss_kb": 86272, "calls": 2194030, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7952}
+{"t": 7028.7, "guard_rss_kb": 74192, "upstream_rss_kb": 86224, "calls": 2197551, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7952, "guard_fds": 69, "upstream_fds": 83, "tcp_time_wait": 9, "counts": {"calls": 2197551, "ok_expected": 1911857, "refused_expected": 285694, "unexpected": 0, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 7039.9, "guard_rss_kb": 74192, "upstream_rss_kb": 86384, "calls": 2200765, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7952}
+{"t": 7050.9, "guard_rss_kb": 74192, "upstream_rss_kb": 86352, "calls": 2204285, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7952}
+{"t": 7061.9, "guard_rss_kb": 74192, "upstream_rss_kb": 86352, "calls": 2207803, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7952}
+{"t": 7072.9, "guard_rss_kb": 74192, "upstream_rss_kb": 86672, "calls": 2211215, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7952}
+{"t": 7083.9, "guard_rss_kb": 74192, "upstream_rss_kb": 86576, "calls": 2214743, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7952}
+{"t": 7095.0, "guard_rss_kb": 74192, "upstream_rss_kb": 86608, "calls": 2218271, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7952, "guard_fds": 68, "upstream_fds": 84, "tcp_time_wait": 7, "counts": {"calls": 2218271, "ok_expected": 1929849, "refused_expected": 288422, "unexpected": 0, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 7106.1, "guard_rss_kb": 74192, "upstream_rss_kb": 86848, "calls": 2221486, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7952}
+{"t": 7117.1, "guard_rss_kb": 74192, "upstream_rss_kb": 86944, "calls": 2225009, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7952}
+{"t": 7128.2, "guard_rss_kb": 74208, "upstream_rss_kb": 86960, "calls": 2228532, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7936}
+{"t": 7139.2, "guard_rss_kb": 74208, "upstream_rss_kb": 87184, "calls": 2232063, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7936}
+{"t": 7150.2, "guard_rss_kb": 74208, "upstream_rss_kb": 87088, "calls": 2235516, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7936}
+{"t": 7161.3, "guard_rss_kb": 74208, "upstream_rss_kb": 87184, "calls": 2239044, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7936, "guard_fds": 72, "upstream_fds": 72, "tcp_time_wait": 11, "counts": {"calls": 2239044, "ok_expected": 1947874, "refused_expected": 291170, "unexpected": 0, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 7172.4, "guard_rss_kb": 74208, "upstream_rss_kb": 87616, "calls": 2242260, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7936}
+{"t": 7183.4, "guard_rss_kb": 74208, "upstream_rss_kb": 87584, "calls": 2245780, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7936}
+{"t": 7194.5, "guard_rss_kb": 74208, "upstream_rss_kb": 87984, "calls": 2249315, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7936}
+{"t": 7205.5, "guard_rss_kb": 74208, "upstream_rss_kb": 88080, "calls": 2252844, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7936}
+{"t": 7216.6, "guard_rss_kb": 74208, "upstream_rss_kb": 88176, "calls": 2256058, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7936}
+{"t": 7227.6, "guard_rss_kb": 74208, "upstream_rss_kb": 88208, "calls": 2259588, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7936, "guard_fds": 69, "upstream_fds": 85, "tcp_time_wait": 11, "counts": {"calls": 2259588, "ok_expected": 1965758, "refused_expected": 293830, "unexpected": 0, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 7238.8, "guard_rss_kb": 74208, "upstream_rss_kb": 88208, "calls": 2262803, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7936}
+{"t": 7249.8, "guard_rss_kb": 74208, "upstream_rss_kb": 88352, "calls": 2266326, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7936}
+{"t": 7260.8, "guard_rss_kb": 74208, "upstream_rss_kb": 88288, "calls": 2269820, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7936}
+{"t": 7271.9, "guard_rss_kb": 74208, "upstream_rss_kb": 88320, "calls": 2273348, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7936}
+{"t": 7282.9, "guard_rss_kb": 74208, "upstream_rss_kb": 88592, "calls": 2276877, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7936}
+{"t": 7293.9, "guard_rss_kb": 74208, "upstream_rss_kb": 88528, "calls": 2280404, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7936, "guard_fds": 68, "upstream_fds": 86, "tcp_time_wait": 8, "counts": {"calls": 2280404, "ok_expected": 1983920, "refused_expected": 296484, "unexpected": 0, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 7305.1, "guard_rss_kb": 74208, "upstream_rss_kb": 88528, "calls": 2283615, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7936}
+{"t": 7316.1, "guard_rss_kb": 74208, "upstream_rss_kb": 88784, "calls": 2287140, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7936}
+{"t": 7327.1, "guard_rss_kb": 74208, "upstream_rss_kb": 88784, "calls": 2290668, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7936}
+{"t": 7338.2, "guard_rss_kb": 74208, "upstream_rss_kb": 88752, "calls": 2294039, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7936}
+{"t": 7349.2, "guard_rss_kb": 74208, "upstream_rss_kb": 88752, "calls": 2297564, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7936}
+{"t": 7360.2, "guard_rss_kb": 74208, "upstream_rss_kb": 88800, "calls": 2301092, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7936, "guard_fds": 69, "upstream_fds": 97, "tcp_time_wait": 8, "counts": {"calls": 2301092, "ok_expected": 2001925, "refused_expected": 299167, "unexpected": 0, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 7371.4, "guard_rss_kb": 74224, "upstream_rss_kb": 88768, "calls": 2304306, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7936}
+{"t": 7382.4, "guard_rss_kb": 74224, "upstream_rss_kb": 88768, "calls": 2307837, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7936}
+{"t": 7393.4, "guard_rss_kb": 74224, "upstream_rss_kb": 88800, "calls": 2311364, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7936}
+{"t": 7404.4, "guard_rss_kb": 74224, "upstream_rss_kb": 88848, "calls": 2314892, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7936}
+{"t": 7415.5, "guard_rss_kb": 74224, "upstream_rss_kb": 88752, "calls": 2318412, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7936}
+{"t": 7426.5, "guard_rss_kb": 74224, "upstream_rss_kb": 88816, "calls": 2321941, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7936, "guard_fds": 68, "upstream_fds": 98, "tcp_time_wait": 11, "counts": {"calls": 2321941, "ok_expected": 2020047, "refused_expected": 301894, "unexpected": 0, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 7437.7, "guard_rss_kb": 74224, "upstream_rss_kb": 89232, "calls": 2325157, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7936}
+{"t": 7448.7, "guard_rss_kb": 74224, "upstream_rss_kb": 89280, "calls": 2328683, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7936}
+{"t": 7459.7, "guard_rss_kb": 74224, "upstream_rss_kb": 89184, "calls": 2332213, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7936}
+{"t": 7470.8, "guard_rss_kb": 74224, "upstream_rss_kb": 89216, "calls": 2335429, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7936}
+{"t": 7481.8, "guard_rss_kb": 74224, "upstream_rss_kb": 89280, "calls": 2338957, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7936}
+{"t": 7492.9, "guard_rss_kb": 74224, "upstream_rss_kb": 89216, "calls": 2342173, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7936, "guard_fds": 69, "upstream_fds": 101, "tcp_time_wait": 11, "counts": {"calls": 2342173, "ok_expected": 2037615, "refused_expected": 304558, "unexpected": 0, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 7504.0, "guard_rss_kb": 73680, "upstream_rss_kb": 53392, "calls": 2345388, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8896}
+{"t": 7515.1, "guard_rss_kb": 73088, "upstream_rss_kb": 54176, "calls": 2348681, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 9072}
+{"t": 7526.1, "guard_rss_kb": 73168, "upstream_rss_kb": 83760, "calls": 2352213, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8992}
+{"t": 7537.1, "guard_rss_kb": 73376, "upstream_rss_kb": 82736, "calls": 2355733, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8784}
+{"t": 7548.2, "guard_rss_kb": 73376, "upstream_rss_kb": 83056, "calls": 2358986, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8784}
+{"t": 7559.2, "guard_rss_kb": 73472, "upstream_rss_kb": 85968, "calls": 2362242, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8720, "guard_fds": 72, "upstream_fds": 96, "tcp_time_wait": 10, "counts": {"calls": 2362242, "ok_expected": 2055018, "refused_expected": 307224, "unexpected": 0, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 7570.5, "guard_rss_kb": 73440, "upstream_rss_kb": 82176, "calls": 2365456, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8896}
+{"t": 7581.5, "guard_rss_kb": 73456, "upstream_rss_kb": 84864, "calls": 2368986, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8704}
+{"t": 7592.6, "guard_rss_kb": 73472, "upstream_rss_kb": 82576, "calls": 2372282, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8688}
+{"t": 7603.6, "guard_rss_kb": 73600, "upstream_rss_kb": 84384, "calls": 2375813, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8560}
+{"t": 7614.6, "guard_rss_kb": 73600, "upstream_rss_kb": 84704, "calls": 2379187, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8560}
+{"t": 7625.7, "guard_rss_kb": 73600, "upstream_rss_kb": 58128, "calls": 2382719, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8560, "guard_fds": 68, "upstream_fds": 94, "tcp_time_wait": 7, "counts": {"calls": 2382719, "ok_expected": 2072856, "refused_expected": 309863, "unexpected": 0, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 7636.9, "guard_rss_kb": 73616, "upstream_rss_kb": 85744, "calls": 2385934, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8656}
+{"t": 7647.9, "guard_rss_kb": 73632, "upstream_rss_kb": 84736, "calls": 2389465, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8528}
+{"t": 7659.0, "guard_rss_kb": 73664, "upstream_rss_kb": 86864, "calls": 2392993, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8496}
+{"t": 7670.0, "guard_rss_kb": 73568, "upstream_rss_kb": 85568, "calls": 2396522, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8816}
+{"t": 7681.1, "guard_rss_kb": 73488, "upstream_rss_kb": 86176, "calls": 2399738, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8672}
+{"t": 7692.1, "guard_rss_kb": 73392, "upstream_rss_kb": 85120, "calls": 2402994, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8768, "guard_fds": 70, "upstream_fds": 75, "tcp_time_wait": 5, "counts": {"calls": 2402994, "ok_expected": 2090531, "refused_expected": 312463, "unexpected": 0, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 7703.3, "guard_rss_kb": 73424, "upstream_rss_kb": 85824, "calls": 2406210, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8736}
+{"t": 7714.4, "guard_rss_kb": 73520, "upstream_rss_kb": 86624, "calls": 2409623, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8640}
+{"t": 7725.4, "guard_rss_kb": 73616, "upstream_rss_kb": 86224, "calls": 2413154, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8544}
+{"t": 7736.4, "guard_rss_kb": 73632, "upstream_rss_kb": 84816, "calls": 2416364, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8528}
+{"t": 7747.5, "guard_rss_kb": 73632, "upstream_rss_kb": 86144, "calls": 2419659, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8528}
+{"t": 7758.5, "guard_rss_kb": 73952, "upstream_rss_kb": 86224, "calls": 2423034, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8208, "guard_fds": 72, "upstream_fds": 94, "tcp_time_wait": 6, "counts": {"calls": 2423034, "ok_expected": 2108024, "refused_expected": 315010, "unexpected": 0, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 7769.7, "guard_rss_kb": 73920, "upstream_rss_kb": 86144, "calls": 2426248, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8256}
+{"t": 7780.8, "guard_rss_kb": 73952, "upstream_rss_kb": 86464, "calls": 2429619, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8208}
+{"t": 7791.8, "guard_rss_kb": 73792, "upstream_rss_kb": 84368, "calls": 2432994, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8368}
+{"t": 7802.9, "guard_rss_kb": 73984, "upstream_rss_kb": 85856, "calls": 2436530, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8176}
+{"t": 7813.9, "guard_rss_kb": 73968, "upstream_rss_kb": 84192, "calls": 2439786, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8192}
+{"t": 7825.0, "guard_rss_kb": 74016, "upstream_rss_kb": 84720, "calls": 2443316, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8144, "guard_fds": 69, "upstream_fds": 91, "tcp_time_wait": 5, "counts": {"calls": 2443316, "ok_expected": 2125706, "refused_expected": 317610, "unexpected": 0, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 7836.1, "guard_rss_kb": 74032, "upstream_rss_kb": 85360, "calls": 2446532, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8128}
+{"t": 7847.2, "guard_rss_kb": 74144, "upstream_rss_kb": 85456, "calls": 2450060, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8016}
+{"t": 7858.2, "guard_rss_kb": 73984, "upstream_rss_kb": 84352, "calls": 2453273, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8176}
+{"t": 7869.3, "guard_rss_kb": 74112, "upstream_rss_kb": 86336, "calls": 2456685, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8048}
+{"t": 7880.3, "guard_rss_kb": 74112, "upstream_rss_kb": 86928, "calls": 2460216, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8048}
+{"t": 7891.3, "guard_rss_kb": 74112, "upstream_rss_kb": 87888, "calls": 2463741, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8048, "guard_fds": 71, "upstream_fds": 85, "tcp_time_wait": 6, "counts": {"calls": 2463741, "ok_expected": 2143486, "refused_expected": 320255, "unexpected": 0, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 7902.5, "guard_rss_kb": 74112, "upstream_rss_kb": 87888, "calls": 2466957, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8048}
+{"t": 7913.6, "guard_rss_kb": 74128, "upstream_rss_kb": 87856, "calls": 2470484, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8032}
+{"t": 7924.6, "guard_rss_kb": 74128, "upstream_rss_kb": 87904, "calls": 2473699, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8032}
+{"t": 7935.7, "guard_rss_kb": 74128, "upstream_rss_kb": 87968, "calls": 2476915, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8032}
+{"t": 7946.8, "guard_rss_kb": 74128, "upstream_rss_kb": 88944, "calls": 2480443, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8032}
+{"t": 7957.8, "guard_rss_kb": 74128, "upstream_rss_kb": 88832, "calls": 2483966, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8032, "guard_fds": 68, "upstream_fds": 94, "tcp_time_wait": 12, "counts": {"calls": 2483966, "ok_expected": 2161120, "refused_expected": 322846, "unexpected": 0, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 7968.9, "guard_rss_kb": 74128, "upstream_rss_kb": 88976, "calls": 2487175, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8032}
+{"t": 7980.0, "guard_rss_kb": 74128, "upstream_rss_kb": 89328, "calls": 2490391, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8032}
+{"t": 7991.1, "guard_rss_kb": 74128, "upstream_rss_kb": 89392, "calls": 2493602, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8032}
+{"t": 8002.1, "guard_rss_kb": 74128, "upstream_rss_kb": 89360, "calls": 2497135, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8032}
+{"t": 8013.2, "guard_rss_kb": 74128, "upstream_rss_kb": 89360, "calls": 2500351, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8032}
+{"t": 8024.3, "guard_rss_kb": 74128, "upstream_rss_kb": 89520, "calls": 2503560, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8032, "guard_fds": 72, "upstream_fds": 89, "tcp_time_wait": 4, "counts": {"calls": 2503560, "ok_expected": 2178154, "refused_expected": 325406, "unexpected": 0, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 8035.5, "guard_rss_kb": 74128, "upstream_rss_kb": 89392, "calls": 2506776, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8032}
+{"t": 8046.6, "guard_rss_kb": 74128, "upstream_rss_kb": 89536, "calls": 2510230, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8032}
+{"t": 8057.6, "guard_rss_kb": 74144, "upstream_rss_kb": 89664, "calls": 2513760, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8016}
+{"t": 8068.6, "guard_rss_kb": 74144, "upstream_rss_kb": 89888, "calls": 2517288, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8016}
+{"t": 8079.7, "guard_rss_kb": 74144, "upstream_rss_kb": 89920, "calls": 2520504, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8016}
+{"t": 8090.7, "guard_rss_kb": 74128, "upstream_rss_kb": 86496, "calls": 2524034, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8048, "guard_fds": 70, "upstream_fds": 65, "tcp_time_wait": 9, "counts": {"calls": 2524034, "ok_expected": 2195901, "refused_expected": 328133, "unexpected": 0, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 8101.9, "guard_rss_kb": 74128, "upstream_rss_kb": 86896, "calls": 2527250, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8048}
+{"t": 8112.9, "guard_rss_kb": 74128, "upstream_rss_kb": 87552, "calls": 2530778, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8048}
+{"t": 8123.9, "guard_rss_kb": 74128, "upstream_rss_kb": 88192, "calls": 2534187, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8048}
+{"t": 8134.9, "guard_rss_kb": 74176, "upstream_rss_kb": 88384, "calls": 2537710, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8000}
+{"t": 8146.0, "guard_rss_kb": 74176, "upstream_rss_kb": 88672, "calls": 2541242, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8000}
+{"t": 8157.0, "guard_rss_kb": 74176, "upstream_rss_kb": 88848, "calls": 2544773, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8000, "guard_fds": 71, "upstream_fds": 118, "tcp_time_wait": 9, "counts": {"calls": 2544773, "ok_expected": 2213888, "refused_expected": 330885, "unexpected": 0, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 8168.2, "guard_rss_kb": 74176, "upstream_rss_kb": 89168, "calls": 2547989, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8000}
+{"t": 8179.3, "guard_rss_kb": 74176, "upstream_rss_kb": 89072, "calls": 2551438, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8000}
+{"t": 8190.3, "guard_rss_kb": 74176, "upstream_rss_kb": 89296, "calls": 2554965, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8000}
+{"t": 8201.3, "guard_rss_kb": 74176, "upstream_rss_kb": 89424, "calls": 2558485, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8000}
+{"t": 8212.3, "guard_rss_kb": 74112, "upstream_rss_kb": 89200, "calls": 2561701, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8064}
+{"t": 8223.4, "guard_rss_kb": 74208, "upstream_rss_kb": 89168, "calls": 2565232, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7968, "guard_fds": 68, "upstream_fds": 92, "tcp_time_wait": 10, "counts": {"calls": 2565232, "ok_expected": 2231670, "refused_expected": 333562, "unexpected": 0, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 8234.5, "guard_rss_kb": 74208, "upstream_rss_kb": 89328, "calls": 2568448, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7968}
+{"t": 8245.6, "guard_rss_kb": 74208, "upstream_rss_kb": 89264, "calls": 2571975, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7968}
+{"t": 8256.6, "guard_rss_kb": 74208, "upstream_rss_kb": 89296, "calls": 2575498, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7968}
+{"t": 8267.6, "guard_rss_kb": 74144, "upstream_rss_kb": 88848, "calls": 2579024, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8032}
+{"t": 8278.6, "guard_rss_kb": 74144, "upstream_rss_kb": 88960, "calls": 2582552, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8032}
+{"t": 8289.7, "guard_rss_kb": 74144, "upstream_rss_kb": 88768, "calls": 2585882, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8032, "guard_fds": 69, "upstream_fds": 80, "tcp_time_wait": 9, "counts": {"calls": 2585882, "ok_expected": 2249583, "refused_expected": 336299, "unexpected": 0, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 8300.8, "guard_rss_kb": 74160, "upstream_rss_kb": 88656, "calls": 2589098, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8016}
+{"t": 8311.8, "guard_rss_kb": 74160, "upstream_rss_kb": 88624, "calls": 2592618, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8016}
+{"t": 8322.9, "guard_rss_kb": 74160, "upstream_rss_kb": 87376, "calls": 2596138, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8016}
+{"t": 8333.9, "guard_rss_kb": 74160, "upstream_rss_kb": 87424, "calls": 2599670, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8016}
+{"t": 8344.9, "guard_rss_kb": 74160, "upstream_rss_kb": 87552, "calls": 2603202, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8016}
+{"t": 8356.0, "guard_rss_kb": 74160, "upstream_rss_kb": 88608, "calls": 2606612, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8016, "guard_fds": 70, "upstream_fds": 87, "tcp_time_wait": 5, "counts": {"calls": 2606612, "ok_expected": 2267604, "refused_expected": 339008, "unexpected": 0, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 8367.2, "guard_rss_kb": 74160, "upstream_rss_kb": 89072, "calls": 2609828, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8016}
+{"t": 8378.2, "guard_rss_kb": 74160, "upstream_rss_kb": 89120, "calls": 2613356, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8016}
+{"t": 8389.2, "guard_rss_kb": 74160, "upstream_rss_kb": 89120, "calls": 2616884, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8016}
+{"t": 8400.2, "guard_rss_kb": 74160, "upstream_rss_kb": 89312, "calls": 2620412, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8016}
+{"t": 8411.3, "guard_rss_kb": 74160, "upstream_rss_kb": 89280, "calls": 2623668, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8016}
+{"t": 8422.3, "guard_rss_kb": 74160, "upstream_rss_kb": 89184, "calls": 2627195, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8016, "guard_fds": 69, "upstream_fds": 91, "tcp_time_wait": 10, "counts": {"calls": 2627195, "ok_expected": 2285578, "refused_expected": 341617, "unexpected": 0, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 8433.5, "guard_rss_kb": 74160, "upstream_rss_kb": 89248, "calls": 2630406, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8016}
+{"t": 8444.5, "guard_rss_kb": 74192, "upstream_rss_kb": 87584, "calls": 2633932, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7984}
+{"t": 8455.5, "guard_rss_kb": 74192, "upstream_rss_kb": 87408, "calls": 2637467, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7984}
+{"t": 8466.6, "guard_rss_kb": 74192, "upstream_rss_kb": 87472, "calls": 2640995, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7984}
+{"t": 8477.6, "guard_rss_kb": 74096, "upstream_rss_kb": 87296, "calls": 2644518, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8080}
+{"t": 8488.6, "guard_rss_kb": 74064, "upstream_rss_kb": 86432, "calls": 2647734, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8112, "guard_fds": 71, "upstream_fds": 85, "tcp_time_wait": 7, "counts": {"calls": 2647734, "ok_expected": 2303464, "refused_expected": 344270, "unexpected": 0, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 8500.2, "guard_rss_kb": 73104, "upstream_rss_kb": 50896, "calls": 2650947, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 9152}
+{"t": 8511.3, "guard_rss_kb": 67152, "upstream_rss_kb": 75696, "calls": 2654478, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8688}
+{"t": 8522.3, "guard_rss_kb": 67248, "upstream_rss_kb": 76576, "calls": 2657694, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8592}
+{"t": 8533.3, "guard_rss_kb": 66496, "upstream_rss_kb": 76176, "calls": 2661222, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8592}
+{"t": 8544.4, "guard_rss_kb": 66112, "upstream_rss_kb": 75840, "calls": 2664756, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 9088}
+{"t": 8555.4, "guard_rss_kb": 66064, "upstream_rss_kb": 68000, "calls": 2668286, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 9056, "guard_fds": 71, "upstream_fds": 112, "tcp_time_wait": 8, "counts": {"calls": 2668286, "ok_expected": 2321342, "refused_expected": 346944, "unexpected": 0, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 8566.6, "guard_rss_kb": 66704, "upstream_rss_kb": 76304, "calls": 2671502, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8384}
+{"t": 8577.7, "guard_rss_kb": 66768, "upstream_rss_kb": 76464, "calls": 2675030, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8320}
+{"t": 8588.7, "guard_rss_kb": 66688, "upstream_rss_kb": 77696, "calls": 2678321, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8400}
+{"t": 8599.7, "guard_rss_kb": 66688, "upstream_rss_kb": 77920, "calls": 2681854, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8400}
+{"t": 8610.8, "guard_rss_kb": 66688, "upstream_rss_kb": 76240, "calls": 2685380, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8400}
+{"t": 8621.8, "guard_rss_kb": 66672, "upstream_rss_kb": 77248, "calls": 2688715, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8432, "guard_fds": 71, "upstream_fds": 84, "tcp_time_wait": 10, "counts": {"calls": 2688715, "ok_expected": 2339062, "refused_expected": 349653, "unexpected": 0, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 8633.0, "guard_rss_kb": 66656, "upstream_rss_kb": 76928, "calls": 2691931, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8432}
+{"t": 8644.1, "guard_rss_kb": 66688, "upstream_rss_kb": 77360, "calls": 2695460, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8400}
+{"t": 8655.1, "guard_rss_kb": 66624, "upstream_rss_kb": 75568, "calls": 2698955, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8464}
+{"t": 8666.2, "guard_rss_kb": 66688, "upstream_rss_kb": 76624, "calls": 2702169, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8400}
+{"t": 8677.2, "guard_rss_kb": 66384, "upstream_rss_kb": 76704, "calls": 2705692, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 9104}
+{"t": 8688.2, "guard_rss_kb": 66464, "upstream_rss_kb": 74704, "calls": 2709225, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8624, "guard_fds": 68, "upstream_fds": 68, "tcp_time_wait": 7, "counts": {"calls": 2709225, "ok_expected": 2356887, "refused_expected": 352338, "unexpected": 0, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 8699.4, "guard_rss_kb": 66448, "upstream_rss_kb": 75648, "calls": 2712436, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8640}
+{"t": 8710.5, "guard_rss_kb": 66496, "upstream_rss_kb": 77024, "calls": 2715652, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8592}
+{"t": 8721.5, "guard_rss_kb": 66480, "upstream_rss_kb": 77616, "calls": 2718908, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8608}
+{"t": 8732.6, "guard_rss_kb": 66480, "upstream_rss_kb": 76768, "calls": 2722435, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8608}
+{"t": 8743.6, "guard_rss_kb": 66544, "upstream_rss_kb": 76672, "calls": 2725957, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8544}
+{"t": 8754.6, "guard_rss_kb": 66544, "upstream_rss_kb": 78848, "calls": 2729173, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8544, "guard_fds": 72, "upstream_fds": 107, "tcp_time_wait": 3, "counts": {"calls": 2729173, "ok_expected": 2374218, "refused_expected": 354955, "unexpected": 0, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 8765.9, "guard_rss_kb": 66576, "upstream_rss_kb": 78928, "calls": 2732385, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8512}
+{"t": 8776.9, "guard_rss_kb": 66608, "upstream_rss_kb": 78976, "calls": 2735760, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8496}
+{"t": 8787.9, "guard_rss_kb": 66640, "upstream_rss_kb": 78400, "calls": 2739289, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8448}
+{"t": 8799.0, "guard_rss_kb": 66640, "upstream_rss_kb": 79040, "calls": 2742814, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8448}
+{"t": 8810.0, "guard_rss_kb": 66544, "upstream_rss_kb": 51200, "calls": 2746185, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8544}
+{"t": 8821.1, "guard_rss_kb": 66464, "upstream_rss_kb": 51312, "calls": 2749396, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8688, "guard_fds": 70, "upstream_fds": 94, "tcp_time_wait": 4, "counts": {"calls": 2749396, "ok_expected": 2391815, "refused_expected": 357581, "unexpected": 0, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 8832.3, "guard_rss_kb": 66160, "upstream_rss_kb": 78784, "calls": 2752612, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8928}
+{"t": 8843.3, "guard_rss_kb": 66160, "upstream_rss_kb": 78512, "calls": 2756140, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8928}
+{"t": 8854.3, "guard_rss_kb": 66320, "upstream_rss_kb": 79136, "calls": 2759676, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8768}
+{"t": 8865.4, "guard_rss_kb": 66416, "upstream_rss_kb": 78144, "calls": 2763195, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8672}
+{"t": 8876.4, "guard_rss_kb": 66352, "upstream_rss_kb": 78512, "calls": 2766687, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8736}
+{"t": 8887.4, "guard_rss_kb": 66432, "upstream_rss_kb": 77744, "calls": 2770219, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8656, "guard_fds": 69, "upstream_fds": 79, "tcp_time_wait": 7, "counts": {"calls": 2770219, "ok_expected": 2409951, "refused_expected": 360268, "unexpected": 0, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 8898.6, "guard_rss_kb": 66160, "upstream_rss_kb": 76144, "calls": 2773435, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8976}
+{"t": 8909.7, "guard_rss_kb": 66320, "upstream_rss_kb": 77296, "calls": 2776963, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8768}
+{"t": 8920.7, "guard_rss_kb": 66336, "upstream_rss_kb": 78160, "calls": 2780491, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8752}
+{"t": 8931.7, "guard_rss_kb": 66432, "upstream_rss_kb": 77536, "calls": 2783825, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8656}
+{"t": 8942.8, "guard_rss_kb": 66448, "upstream_rss_kb": 77856, "calls": 2787355, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8640}
+{"t": 8953.8, "guard_rss_kb": 68432, "upstream_rss_kb": 79648, "calls": 2790883, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7824, "guard_fds": 69, "upstream_fds": 94, "tcp_time_wait": 11, "counts": {"calls": 2790883, "ok_expected": 2427864, "refused_expected": 363013, "unexpected": 6, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 8965.0, "guard_rss_kb": 68432, "upstream_rss_kb": 79616, "calls": 2794099, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7824}
+{"t": 8976.0, "guard_rss_kb": 68432, "upstream_rss_kb": 79616, "calls": 2797626, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7824}
+{"t": 8987.0, "guard_rss_kb": 68448, "upstream_rss_kb": 49568, "calls": 2801148, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7808}
+{"t": 8998.0, "guard_rss_kb": 68256, "upstream_rss_kb": 77120, "calls": 2804363, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8000}
+{"t": 9009.0, "guard_rss_kb": 68416, "upstream_rss_kb": 77680, "calls": 2807894, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7840}
+{"t": 9020.1, "guard_rss_kb": 68304, "upstream_rss_kb": 78160, "calls": 2811110, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7952, "guard_fds": 71, "upstream_fds": 87, "tcp_time_wait": 2, "counts": {"calls": 2811110, "ok_expected": 2445398, "refused_expected": 365706, "unexpected": 6, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 9031.3, "guard_rss_kb": 68320, "upstream_rss_kb": 78880, "calls": 2814326, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7936}
+{"t": 9042.4, "guard_rss_kb": 67568, "upstream_rss_kb": 78416, "calls": 2817854, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8688}
+{"t": 9053.4, "guard_rss_kb": 67984, "upstream_rss_kb": 77904, "calls": 2821062, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8272}
+{"t": 9064.5, "guard_rss_kb": 67984, "upstream_rss_kb": 79024, "calls": 2824278, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8336}
+{"t": 9075.6, "guard_rss_kb": 67920, "upstream_rss_kb": 79248, "calls": 2827492, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8336}
+{"t": 9086.6, "guard_rss_kb": 67952, "upstream_rss_kb": 79200, "calls": 2831022, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8304, "guard_fds": 70, "upstream_fds": 86, "tcp_time_wait": 6, "counts": {"calls": 2831022, "ok_expected": 2462657, "refused_expected": 368359, "unexpected": 6, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 9097.8, "guard_rss_kb": 67952, "upstream_rss_kb": 79136, "calls": 2834234, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8304}
+{"t": 9108.8, "guard_rss_kb": 67824, "upstream_rss_kb": 78176, "calls": 2837766, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8432}
+{"t": 9119.8, "guard_rss_kb": 67888, "upstream_rss_kb": 77296, "calls": 2841139, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8368}
+{"t": 9130.9, "guard_rss_kb": 67840, "upstream_rss_kb": 75888, "calls": 2844435, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8432}
+{"t": 9142.0, "guard_rss_kb": 67792, "upstream_rss_kb": 75424, "calls": 2847651, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8544}
+{"t": 9153.0, "guard_rss_kb": 67760, "upstream_rss_kb": 75408, "calls": 2851178, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8496, "guard_fds": 71, "upstream_fds": 79, "tcp_time_wait": 10, "counts": {"calls": 2851178, "ok_expected": 2480148, "refused_expected": 371024, "unexpected": 6, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 9164.2, "guard_rss_kb": 67424, "upstream_rss_kb": 74688, "calls": 2854394, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8832}
+{"t": 9175.2, "guard_rss_kb": 67408, "upstream_rss_kb": 76032, "calls": 2857888, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8848}
+{"t": 9186.2, "guard_rss_kb": 67568, "upstream_rss_kb": 48688, "calls": 2861418, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8688}
+{"t": 9197.3, "guard_rss_kb": 67584, "upstream_rss_kb": 49904, "calls": 2864715, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8672}
+{"t": 9208.3, "guard_rss_kb": 67808, "upstream_rss_kb": 76416, "calls": 2868243, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8448}
+{"t": 9219.4, "guard_rss_kb": 67792, "upstream_rss_kb": 77520, "calls": 2871778, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8464, "guard_fds": 71, "upstream_fds": 94, "tcp_time_wait": 4, "counts": {"calls": 2871778, "ok_expected": 2498093, "refused_expected": 373679, "unexpected": 6, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 9230.6, "guard_rss_kb": 67664, "upstream_rss_kb": 76656, "calls": 2874994, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8592}
+{"t": 9241.6, "guard_rss_kb": 67712, "upstream_rss_kb": 77312, "calls": 2878368, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8544}
+{"t": 9252.7, "guard_rss_kb": 67712, "upstream_rss_kb": 77152, "calls": 2881818, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8544}
+{"t": 9263.7, "guard_rss_kb": 67824, "upstream_rss_kb": 78496, "calls": 2885348, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8432}
+{"t": 9274.7, "guard_rss_kb": 67824, "upstream_rss_kb": 78912, "calls": 2888875, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8432}
+{"t": 9285.7, "guard_rss_kb": 67680, "upstream_rss_kb": 76880, "calls": 2892404, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8576, "guard_fds": 70, "upstream_fds": 90, "tcp_time_wait": 6, "counts": {"calls": 2892404, "ok_expected": 2516029, "refused_expected": 376369, "unexpected": 6, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 9297.0, "guard_rss_kb": 67632, "upstream_rss_kb": 78592, "calls": 2895620, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8624}
+{"t": 9308.0, "guard_rss_kb": 67952, "upstream_rss_kb": 77776, "calls": 2898836, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8320}
+{"t": 9319.0, "guard_rss_kb": 67984, "upstream_rss_kb": 78144, "calls": 2902364, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8272}
+{"t": 9330.1, "guard_rss_kb": 67680, "upstream_rss_kb": 77488, "calls": 2905892, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8576}
+{"t": 9341.1, "guard_rss_kb": 67680, "upstream_rss_kb": 77248, "calls": 2909268, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8576}
+{"t": 9352.2, "guard_rss_kb": 67760, "upstream_rss_kb": 76608, "calls": 2912524, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8496, "guard_fds": 71, "upstream_fds": 103, "tcp_time_wait": 14, "counts": {"calls": 2912524, "ok_expected": 2533649, "refused_expected": 378869, "unexpected": 6, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 9363.4, "guard_rss_kb": 67792, "upstream_rss_kb": 77584, "calls": 2915739, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8464}
+{"t": 9374.4, "guard_rss_kb": 67808, "upstream_rss_kb": 77792, "calls": 2918992, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8448}
+{"t": 9385.5, "guard_rss_kb": 68096, "upstream_rss_kb": 79312, "calls": 2922524, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8160}
+{"t": 9396.5, "guard_rss_kb": 67968, "upstream_rss_kb": 78800, "calls": 2926052, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8288}
+{"t": 9407.5, "guard_rss_kb": 67776, "upstream_rss_kb": 50576, "calls": 2929580, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8480}
+{"t": 9418.6, "guard_rss_kb": 67648, "upstream_rss_kb": 78704, "calls": 2932796, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8624, "guard_fds": 72, "upstream_fds": 93, "tcp_time_wait": 9, "counts": {"calls": 2932796, "ok_expected": 2551288, "refused_expected": 381502, "unexpected": 6, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 9429.8, "guard_rss_kb": 67520, "upstream_rss_kb": 76784, "calls": 2936008, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8736}
+{"t": 9440.9, "guard_rss_kb": 67536, "upstream_rss_kb": 77776, "calls": 2939344, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8720}
+{"t": 9451.9, "guard_rss_kb": 67616, "upstream_rss_kb": 78320, "calls": 2942872, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8656}
+{"t": 9462.9, "guard_rss_kb": 67616, "upstream_rss_kb": 77392, "calls": 2946404, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8688}
+{"t": 9474.0, "guard_rss_kb": 67584, "upstream_rss_kb": 77744, "calls": 2949620, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8688}
+{"t": 9485.1, "guard_rss_kb": 67632, "upstream_rss_kb": 78192, "calls": 2952836, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8640, "guard_fds": 71, "upstream_fds": 87, "tcp_time_wait": 8, "counts": {"calls": 2952836, "ok_expected": 2568691, "refused_expected": 384139, "unexpected": 6, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 9496.3, "guard_rss_kb": 67696, "upstream_rss_kb": 52640, "calls": 2956051, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8576}
+{"t": 9507.3, "guard_rss_kb": 67728, "upstream_rss_kb": 79824, "calls": 2959580, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8544}
+{"t": 9518.3, "guard_rss_kb": 67728, "upstream_rss_kb": 78560, "calls": 2963105, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8544}
+{"t": 9529.3, "guard_rss_kb": 67824, "upstream_rss_kb": 76944, "calls": 2966630, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8448}
+{"t": 9540.4, "guard_rss_kb": 67824, "upstream_rss_kb": 77616, "calls": 2969846, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8736}
+{"t": 9551.5, "guard_rss_kb": 67680, "upstream_rss_kb": 76480, "calls": 2973258, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8592, "guard_fds": 70, "upstream_fds": 78, "tcp_time_wait": 6, "counts": {"calls": 2973258, "ok_expected": 2586503, "refused_expected": 386749, "unexpected": 6, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 9562.7, "guard_rss_kb": 67600, "upstream_rss_kb": 76544, "calls": 2976474, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8672}
+{"t": 9573.7, "guard_rss_kb": 67632, "upstream_rss_kb": 78736, "calls": 2979728, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8640}
+{"t": 9584.8, "guard_rss_kb": 67776, "upstream_rss_kb": 75904, "calls": 2983258, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8576}
+{"t": 9595.8, "guard_rss_kb": 67776, "upstream_rss_kb": 75952, "calls": 2986472, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8512}
+{"t": 9606.9, "guard_rss_kb": 67712, "upstream_rss_kb": 76544, "calls": 2989848, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8560}
+{"t": 9617.9, "guard_rss_kb": 67536, "upstream_rss_kb": 76928, "calls": 2993064, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8736, "guard_fds": 68, "upstream_fds": 106, "tcp_time_wait": 12, "counts": {"calls": 2993064, "ok_expected": 2603738, "refused_expected": 389320, "unexpected": 6, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 9629.1, "guard_rss_kb": 67584, "upstream_rss_kb": 77920, "calls": 2996279, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8688}
+{"t": 9640.1, "guard_rss_kb": 67648, "upstream_rss_kb": 78160, "calls": 2999803, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8624}
+{"t": 9651.2, "guard_rss_kb": 67584, "upstream_rss_kb": 78128, "calls": 3003336, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8688}
+{"t": 9662.2, "guard_rss_kb": 67616, "upstream_rss_kb": 78624, "calls": 3006592, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8688}
+{"t": 9673.3, "guard_rss_kb": 67568, "upstream_rss_kb": 77696, "calls": 3009928, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8704}
+{"t": 9684.3, "guard_rss_kb": 67584, "upstream_rss_kb": 76816, "calls": 3013456, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8688, "guard_fds": 68, "upstream_fds": 89, "tcp_time_wait": 12, "counts": {"calls": 3013456, "ok_expected": 2621450, "refused_expected": 392000, "unexpected": 6, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 9695.5, "guard_rss_kb": 67504, "upstream_rss_kb": 77296, "calls": 3016672, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8848}
+{"t": 9706.6, "guard_rss_kb": 67296, "upstream_rss_kb": 76928, "calls": 3020203, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8976}
+{"t": 9717.6, "guard_rss_kb": 67408, "upstream_rss_kb": 77504, "calls": 3023419, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8880}
+{"t": 9728.6, "guard_rss_kb": 67520, "upstream_rss_kb": 77216, "calls": 3026947, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8752}
+{"t": 9739.7, "guard_rss_kb": 67520, "upstream_rss_kb": 77360, "calls": 3030483, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8752}
+{"t": 9750.7, "guard_rss_kb": 67520, "upstream_rss_kb": 77264, "calls": 3034013, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8800, "guard_fds": 68, "upstream_fds": 76, "tcp_time_wait": 10, "counts": {"calls": 3034013, "ok_expected": 2639384, "refused_expected": 394623, "unexpected": 6, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 9761.9, "guard_rss_kb": 67456, "upstream_rss_kb": 77904, "calls": 3037229, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8896}
+{"t": 9773.0, "guard_rss_kb": 67424, "upstream_rss_kb": 77744, "calls": 3040485, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8848}
+{"t": 9784.1, "guard_rss_kb": 67520, "upstream_rss_kb": 77856, "calls": 3044013, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8752}
+{"t": 9795.1, "guard_rss_kb": 67440, "upstream_rss_kb": 76128, "calls": 3047229, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8832}
+{"t": 9806.1, "guard_rss_kb": 67488, "upstream_rss_kb": 77232, "calls": 3050683, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8784}
+{"t": 9817.2, "guard_rss_kb": 67520, "upstream_rss_kb": 77872, "calls": 3054213, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8752, "guard_fds": 70, "upstream_fds": 88, "tcp_time_wait": 6, "counts": {"calls": 3054213, "ok_expected": 2656941, "refused_expected": 397266, "unexpected": 6, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 9828.4, "guard_rss_kb": 67568, "upstream_rss_kb": 48144, "calls": 3057428, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8784}
+{"t": 9839.4, "guard_rss_kb": 67328, "upstream_rss_kb": 47840, "calls": 3060644, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8944}
+{"t": 9850.5, "guard_rss_kb": 67456, "upstream_rss_kb": 75616, "calls": 3064136, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8816}
+{"t": 9861.5, "guard_rss_kb": 67424, "upstream_rss_kb": 76528, "calls": 3067355, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8848}
+{"t": 9872.6, "guard_rss_kb": 67472, "upstream_rss_kb": 77456, "calls": 3070888, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8800}
+{"t": 9883.6, "guard_rss_kb": 67552, "upstream_rss_kb": 76144, "calls": 3074262, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8720, "guard_fds": 71, "upstream_fds": 86, "tcp_time_wait": 9, "counts": {"calls": 3074262, "ok_expected": 2674428, "refused_expected": 399828, "unexpected": 6, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 9894.9, "guard_rss_kb": 67440, "upstream_rss_kb": 75840, "calls": 3077478, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8832}
+{"t": 9905.9, "guard_rss_kb": 67456, "upstream_rss_kb": 76800, "calls": 3081010, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8816}
+{"t": 9917.0, "guard_rss_kb": 67328, "upstream_rss_kb": 76384, "calls": 3084227, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8944}
+{"t": 9928.0, "guard_rss_kb": 67456, "upstream_rss_kb": 76688, "calls": 3087755, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8816}
+{"t": 9939.1, "guard_rss_kb": 67456, "upstream_rss_kb": 77008, "calls": 3091248, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8816}
+{"t": 9950.1, "guard_rss_kb": 67536, "upstream_rss_kb": 76544, "calls": 3094779, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8736, "guard_fds": 67, "upstream_fds": 77, "tcp_time_wait": 11, "counts": {"calls": 3094779, "ok_expected": 2692292, "refused_expected": 402481, "unexpected": 6, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 9961.3, "guard_rss_kb": 67536, "upstream_rss_kb": 76480, "calls": 3097995, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8768}
+{"t": 9972.4, "guard_rss_kb": 67568, "upstream_rss_kb": 77408, "calls": 3101209, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8704}
+{"t": 9983.4, "guard_rss_kb": 67632, "upstream_rss_kb": 78336, "calls": 3104740, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8640}
+{"t": 9994.5, "guard_rss_kb": 67632, "upstream_rss_kb": 78304, "calls": 3107956, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8640}
+{"t": 10005.6, "guard_rss_kb": 67488, "upstream_rss_kb": 73328, "calls": 3111169, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8816}
+{"t": 10016.7, "guard_rss_kb": 67184, "upstream_rss_kb": 76960, "calls": 3114386, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 9104, "guard_fds": 70, "upstream_fds": 87, "tcp_time_wait": 11, "counts": {"calls": 3114386, "ok_expected": 2709413, "refused_expected": 404967, "unexpected": 6, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 10027.9, "guard_rss_kb": 67376, "upstream_rss_kb": 49024, "calls": 3117602, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8896}
+{"t": 10039.0, "guard_rss_kb": 67456, "upstream_rss_kb": 77312, "calls": 3121131, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8816}
+{"t": 10050.0, "guard_rss_kb": 67488, "upstream_rss_kb": 77952, "calls": 3124386, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8784}
+{"t": 10061.1, "guard_rss_kb": 67456, "upstream_rss_kb": 76992, "calls": 3127602, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8816}
+{"t": 10072.1, "guard_rss_kb": 67408, "upstream_rss_kb": 76592, "calls": 3130816, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8864}
+{"t": 10083.2, "guard_rss_kb": 67408, "upstream_rss_kb": 77856, "calls": 3134072, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8864, "guard_fds": 68, "upstream_fds": 90, "tcp_time_wait": 6, "counts": {"calls": 3134072, "ok_expected": 2726455, "refused_expected": 407611, "unexpected": 6, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 10094.4, "guard_rss_kb": 67392, "upstream_rss_kb": 77936, "calls": 3137286, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8880}
+{"t": 10105.5, "guard_rss_kb": 67424, "upstream_rss_kb": 76608, "calls": 3140502, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8848}
+{"t": 10116.5, "guard_rss_kb": 67424, "upstream_rss_kb": 76224, "calls": 3143994, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8896}
+{"t": 10127.6, "guard_rss_kb": 67248, "upstream_rss_kb": 75152, "calls": 3147523, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 9024}
+{"t": 10138.6, "guard_rss_kb": 67648, "upstream_rss_kb": 75952, "calls": 3150739, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8624}
+{"t": 10149.7, "guard_rss_kb": 67824, "upstream_rss_kb": 75296, "calls": 3153954, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8464, "guard_fds": 69, "upstream_fds": 74, "tcp_time_wait": 12, "counts": {"calls": 3153954, "ok_expected": 2743720, "refused_expected": 410228, "unexpected": 6, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 10160.9, "guard_rss_kb": 67840, "upstream_rss_kb": 75136, "calls": 3157170, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8432}
+{"t": 10172.0, "guard_rss_kb": 67952, "upstream_rss_kb": 75952, "calls": 3160464, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8320}
+{"t": 10183.0, "guard_rss_kb": 67968, "upstream_rss_kb": 77184, "calls": 3163991, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8304}
+{"t": 10194.0, "guard_rss_kb": 68000, "upstream_rss_kb": 77216, "calls": 3167522, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8272}
+{"t": 10205.1, "guard_rss_kb": 68160, "upstream_rss_kb": 77600, "calls": 3171014, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8112}
+{"t": 10216.1, "guard_rss_kb": 68160, "upstream_rss_kb": 78640, "calls": 3174388, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8112, "guard_fds": 70, "upstream_fds": 75, "tcp_time_wait": 9, "counts": {"calls": 3174388, "ok_expected": 2761518, "refused_expected": 412864, "unexpected": 6, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 10227.3, "guard_rss_kb": 67200, "upstream_rss_kb": 76160, "calls": 3177604, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 9072}
+{"t": 10238.3, "guard_rss_kb": 67328, "upstream_rss_kb": 77824, "calls": 3181132, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8944}
+{"t": 10249.4, "guard_rss_kb": 67248, "upstream_rss_kb": 50064, "calls": 3184348, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 9024}
+{"t": 10260.5, "guard_rss_kb": 67488, "upstream_rss_kb": 51632, "calls": 3187564, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8784}
+{"t": 10271.5, "guard_rss_kb": 67488, "upstream_rss_kb": 79232, "calls": 3190780, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8784}
+{"t": 10282.6, "guard_rss_kb": 67536, "upstream_rss_kb": 79712, "calls": 3194033, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8736, "guard_fds": 71, "upstream_fds": 103, "tcp_time_wait": 7, "counts": {"calls": 3194033, "ok_expected": 2778516, "refused_expected": 415511, "unexpected": 6, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 10293.8, "guard_rss_kb": 67568, "upstream_rss_kb": 80560, "calls": 3197247, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8704}
+{"t": 10304.9, "guard_rss_kb": 67456, "upstream_rss_kb": 76096, "calls": 3200543, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8816}
+{"t": 10316.0, "guard_rss_kb": 67504, "upstream_rss_kb": 78752, "calls": 3203759, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8768}
+{"t": 10327.0, "guard_rss_kb": 67456, "upstream_rss_kb": 79264, "calls": 3206975, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8816}
+{"t": 10338.1, "guard_rss_kb": 67232, "upstream_rss_kb": 75232, "calls": 3210269, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 9264}
+{"t": 10349.5, "guard_rss_kb": 67072, "upstream_rss_kb": 77360, "calls": 3213527, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 9200, "guard_fds": 67, "upstream_fds": 85, "tcp_time_wait": 9, "counts": {"calls": 3213527, "ok_expected": 2795522, "refused_expected": 417999, "unexpected": 6, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 10360.9, "guard_rss_kb": 67184, "upstream_rss_kb": 78640, "calls": 3216737, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 9088}
+{"t": 10372.0, "guard_rss_kb": 67344, "upstream_rss_kb": 79056, "calls": 3220271, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8928}
+{"t": 10383.0, "guard_rss_kb": 67456, "upstream_rss_kb": 79328, "calls": 3223487, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8816}
+{"t": 10394.0, "guard_rss_kb": 67488, "upstream_rss_kb": 79424, "calls": 3227013, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8784}
+{"t": 10405.1, "guard_rss_kb": 67504, "upstream_rss_kb": 79584, "calls": 3230543, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8768}
+{"t": 10416.1, "guard_rss_kb": 67504, "upstream_rss_kb": 80448, "calls": 3234076, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8768, "guard_fds": 70, "upstream_fds": 71, "tcp_time_wait": 10, "counts": {"calls": 3234076, "ok_expected": 2813324, "refused_expected": 420746, "unexpected": 6, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 10427.3, "guard_rss_kb": 67504, "upstream_rss_kb": 80384, "calls": 3237292, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8768}
+{"t": 10438.4, "guard_rss_kb": 67504, "upstream_rss_kb": 80448, "calls": 3240505, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8768}
+{"t": 10449.5, "guard_rss_kb": 67520, "upstream_rss_kb": 80496, "calls": 3244035, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8752}
+{"t": 10460.5, "guard_rss_kb": 67536, "upstream_rss_kb": 81008, "calls": 3247564, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8736}
+{"t": 10471.5, "guard_rss_kb": 67536, "upstream_rss_kb": 80944, "calls": 3251092, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8736}
+{"t": 10482.5, "guard_rss_kb": 67536, "upstream_rss_kb": 80944, "calls": 3254620, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8736, "guard_fds": 68, "upstream_fds": 79, "tcp_time_wait": 9, "counts": {"calls": 3254620, "ok_expected": 2831224, "refused_expected": 423390, "unexpected": 6, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 10493.7, "guard_rss_kb": 67552, "upstream_rss_kb": 81232, "calls": 3257831, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8720}
+{"t": 10504.7, "guard_rss_kb": 67648, "upstream_rss_kb": 81184, "calls": 3261359, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8624}
+{"t": 10515.8, "guard_rss_kb": 67648, "upstream_rss_kb": 81248, "calls": 3264692, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8624}
+{"t": 10526.8, "guard_rss_kb": 67648, "upstream_rss_kb": 81488, "calls": 3268220, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8624}
+{"t": 10537.8, "guard_rss_kb": 67648, "upstream_rss_kb": 81520, "calls": 3271748, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8624}
+{"t": 10548.8, "guard_rss_kb": 67776, "upstream_rss_kb": 81648, "calls": 3275268, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8496, "guard_fds": 72, "upstream_fds": 82, "tcp_time_wait": 6, "counts": {"calls": 3275268, "ok_expected": 2849163, "refused_expected": 426099, "unexpected": 6, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 10560.0, "guard_rss_kb": 67776, "upstream_rss_kb": 81488, "calls": 3278484, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8496}
+{"t": 10571.1, "guard_rss_kb": 68288, "upstream_rss_kb": 81200, "calls": 3282012, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7984}
+{"t": 10582.2, "guard_rss_kb": 68272, "upstream_rss_kb": 81264, "calls": 3285229, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8000}
+{"t": 10593.3, "guard_rss_kb": 68432, "upstream_rss_kb": 81328, "calls": 3288440, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7872}
+{"t": 10604.3, "guard_rss_kb": 68432, "upstream_rss_kb": 81648, "calls": 3291656, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7872}
+{"t": 10615.4, "guard_rss_kb": 68432, "upstream_rss_kb": 81648, "calls": 3294990, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7872, "guard_fds": 71, "upstream_fds": 92, "tcp_time_wait": 11, "counts": {"calls": 3294990, "ok_expected": 2866281, "refused_expected": 428703, "unexpected": 6, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 10626.6, "guard_rss_kb": 68432, "upstream_rss_kb": 82080, "calls": 3298201, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7872}
+{"t": 10637.6, "guard_rss_kb": 68432, "upstream_rss_kb": 82192, "calls": 3301497, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7872}
+{"t": 10648.7, "guard_rss_kb": 68432, "upstream_rss_kb": 82272, "calls": 3304910, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7872}
+{"t": 10659.7, "guard_rss_kb": 68432, "upstream_rss_kb": 82272, "calls": 3308401, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7872}
+{"t": 10670.7, "guard_rss_kb": 68448, "upstream_rss_kb": 82368, "calls": 3311935, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7856}
+{"t": 10681.8, "guard_rss_kb": 68432, "upstream_rss_kb": 80736, "calls": 3315231, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7872, "guard_fds": 69, "upstream_fds": 94, "tcp_time_wait": 6, "counts": {"calls": 3315231, "ok_expected": 2883854, "refused_expected": 431371, "unexpected": 6, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 10693.0, "guard_rss_kb": 68432, "upstream_rss_kb": 81024, "calls": 3318447, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7872}
+{"t": 10704.1, "guard_rss_kb": 68432, "upstream_rss_kb": 81568, "calls": 3321903, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7872}
+{"t": 10715.1, "guard_rss_kb": 68416, "upstream_rss_kb": 79424, "calls": 3325106, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 8000}
+{"t": 10726.4, "guard_rss_kb": 68368, "upstream_rss_kb": 51488, "calls": 3328322, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7984}
+{"t": 10737.4, "guard_rss_kb": 68384, "upstream_rss_kb": 79952, "calls": 3331535, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7968}
+{"t": 10748.5, "guard_rss_kb": 68416, "upstream_rss_kb": 80400, "calls": 3335067, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7936, "guard_fds": 71, "upstream_fds": 75, "tcp_time_wait": 21, "counts": {"calls": 3335067, "ok_expected": 2901127, "refused_expected": 433934, "unexpected": 6, "exceptions": 0, "session_failures": 0, "session_reopens": 0}}
+{"t": 10759.7, "guard_rss_kb": 68416, "upstream_rss_kb": 80640, "calls": 3338283, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7936}
+{"t": 10770.7, "guard_rss_kb": 68464, "upstream_rss_kb": 81024, "calls": 3341807, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7888}
+{"t": 10781.7, "guard_rss_kb": 68464, "upstream_rss_kb": 81024, "calls": 3345331, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7888}
+{"t": 10792.8, "guard_rss_kb": 68464, "upstream_rss_kb": 81008, "calls": 3348547, "guard_alive": true, "guard_footprint_kb": 68608, "guard_compressed_kb": 7888}

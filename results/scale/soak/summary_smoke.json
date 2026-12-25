@@ -1,0 +1,287 @@
+{
+ "started": "2026-12-25T20:20:20+00:00",
+ "lock_wait_seconds": 0,
+ "machine": {
+  "platform": "macOS-15.7.4-arm64-i386-64bit",
+  "python": "3.12.11",
+  "cpu": "Apple M2 Pro",
+  "cores": "10",
+  "mem_gb": 16.0,
+  "mcp_guard": "0.2.0",
+  "git": "a57098d"
+ },
+ "args": {
+  "hours": 0.04,
+  "sessions": 8,
+  "dashboards": 2,
+  "rate": 50.0,
+  "tag": "_smoke"
+ },
+ "soak": {
+  "duration_s": 144.0,
+  "sessions": 8,
+  "dashboard_sessions": 2,
+  "target_rate_per_session": 50.0,
+  "counts": {
+   "calls": 55431,
+   "ok_expected": 48313,
+   "refused_expected": 7118,
+   "unexpected": 0,
+   "exceptions": 0,
+   "session_failures": 0,
+   "session_reopens": 0
+  },
+  "calls_per_sec": 384.92682939452504,
+  "by_tool": {
+   "no_such_tool": 1258,
+   "send_email": 2082,
+   "search_customers": 12400,
+   "get_order": 16834,
+   "get_customer": 10476,
+   "add_customer_note": 2564,
+   "list_orders": 4109,
+   "get_ticket": 3262,
+   "delete_account": 1212,
+   "issue_refund": 1234
+  },
+  "latency_ms": {
+   "n": 55431,
+   "mean": 9.458340903988743,
+   "max": 1201.060792,
+   "p50": 8.336583,
+   "p95": 13.742542,
+   "p99": 26.45499189999999,
+   "p99_9": 997.08555856
+  },
+  "unexpected_examples": [],
+  "session_failures": [],
+  "guard_upstream_reconnects": 0,
+  "guard_alive_at_end": true,
+  "memory_samples": [
+   {
+    "t": 0.0,
+    "guard_rss_kb": 77312,
+    "upstream_rss_kb": 72192,
+    "calls": 0,
+    "guard_alive": true,
+    "guard_footprint_kb": 63488,
+    "guard_compressed_kb": 0,
+    "guard_fds": 57,
+    "upstream_fds": 53,
+    "tcp_time_wait": 8,
+    "counts": {
+     "calls": 0,
+     "ok_expected": 0,
+     "refused_expected": 0,
+     "unexpected": 0,
+     "exceptions": 0,
+     "session_failures": 0,
+     "session_reopens": 0
+    }
+   },
+   {
+    "t": 11.4,
+    "guard_rss_kb": 75600,
+    "upstream_rss_kb": 81712,
+    "calls": 3991,
+    "guard_alive": true,
+    "guard_footprint_kb": 66560,
+    "guard_compressed_kb": 4848
+   },
+   {
+    "t": 22.4,
+    "guard_rss_kb": 75488,
+    "upstream_rss_kb": 85616,
+    "calls": 8393,
+    "guard_alive": true,
+    "guard_footprint_kb": 67584,
+    "guard_compressed_kb": 5072
+   },
+   {
+    "t": 33.5,
+    "guard_rss_kb": 76112,
+    "upstream_rss_kb": 86832,
+    "calls": 12808,
+    "guard_alive": true,
+    "guard_footprint_kb": 67584,
+    "guard_compressed_kb": 4896
+   },
+   {
+    "t": 44.5,
+    "guard_rss_kb": 75616,
+    "upstream_rss_kb": 86032,
+    "calls": 17209,
+    "guard_alive": true,
+    "guard_footprint_kb": 67584,
+    "guard_compressed_kb": 5392
+   },
+   {
+    "t": 55.5,
+    "guard_rss_kb": 75728,
+    "upstream_rss_kb": 86160,
+    "calls": 21609,
+    "guard_alive": true,
+    "guard_footprint_kb": 67584,
+    "guard_compressed_kb": 5344
+   },
+   {
+    "t": 66.5,
+    "guard_rss_kb": 75696,
+    "upstream_rss_kb": 86656,
+    "calls": 25675,
+    "guard_alive": true,
+    "guard_footprint_kb": 67584,
+    "guard_compressed_kb": 5344,
+    "guard_fds": 72,
+    "upstream_fds": 102,
+    "tcp_time_wait": 1,
+    "counts": {
+     "calls": 25675,
+     "ok_expected": 22373,
+     "refused_expected": 3302,
+     "unexpected": 0,
+     "exceptions": 0,
+     "session_failures": 0,
+     "session_reopens": 0
+    }
+   },
+   {
+    "t": 77.7,
+    "guard_rss_kb": 75808,
+    "upstream_rss_kb": 86752,
+    "calls": 29684,
+    "guard_alive": true,
+    "guard_footprint_kb": 67584,
+    "guard_compressed_kb": 5232
+   },
+   {
+    "t": 88.8,
+    "guard_rss_kb": 75808,
+    "upstream_rss_kb": 86816,
+    "calls": 33800,
+    "guard_alive": true,
+    "guard_footprint_kb": 67584,
+    "guard_compressed_kb": 5232
+   },
+   {
+    "t": 99.8,
+    "guard_rss_kb": 75824,
+    "upstream_rss_kb": 86848,
+    "calls": 38212,
+    "guard_alive": true,
+    "guard_footprint_kb": 67584,
+    "guard_compressed_kb": 5232
+   },
+   {
+    "t": 110.8,
+    "guard_rss_kb": 75824,
+    "upstream_rss_kb": 86864,
+    "calls": 42616,
+    "guard_alive": true,
+    "guard_footprint_kb": 67584,
+    "guard_compressed_kb": 5232
+   },
+   {
+    "t": 121.8,
+    "guard_rss_kb": 75824,
+    "upstream_rss_kb": 86880,
+    "calls": 47024,
+    "guard_alive": true,
+    "guard_footprint_kb": 67584,
+    "guard_compressed_kb": 5232
+   },
+   {
+    "t": 132.8,
+    "guard_rss_kb": 75840,
+    "upstream_rss_kb": 86576,
+    "calls": 51428,
+    "guard_alive": true,
+    "guard_footprint_kb": 67584,
+    "guard_compressed_kb": 5216,
+    "guard_fds": 70,
+    "upstream_fds": 95,
+    "tcp_time_wait": 5,
+    "counts": {
+     "calls": 51428,
+     "ok_expected": 44808,
+     "refused_expected": 6620,
+     "unexpected": 0,
+     "exceptions": 0,
+     "session_failures": 0,
+     "session_reopens": 0
+    }
+   }
+  ],
+  "guard_rss_trend": null,
+  "upstream_rss_trend": null,
+  "guard_footprint_trend": null,
+  "per_minute": [
+   {
+    "minute": 0,
+    "calls": 23067,
+    "p50": 10.183708,
+    "p95": 14.687083200000004,
+    "p99": 28.53328394,
+    "p99_9": 997.2146722720005
+   },
+   {
+    "minute": 1,
+    "calls": 23227,
+    "p50": 7.119625,
+    "p95": 12.975683,
+    "p99": 24.666758160000068,
+    "p99_9": 999.2680525240003
+   },
+   {
+    "minute": 2,
+    "calls": 9137,
+    "p50": 5.10775,
+    "p95": 12.180816399999996,
+    "p99": 19.075794879999865,
+    "p99_9": 31.008957135999875
+   }
+  ],
+  "audit": {
+   "tool_call_entries": 55432,
+   "decisions": {
+    "denied": 4672,
+    "allowed": 48314,
+    "rejected": 2446
+   },
+   "policy": {
+    "p50": 0.02,
+    "p95": 0.054,
+    "p99": 0.149,
+    "p99_9": 0.28956900000000313
+   },
+   "upstream": {
+    "p50": 5.639,
+    "p95": 9.87135,
+    "p99": 18.340920000000043,
+    "p99_9": 25.92099199999997
+   },
+   "sanitize": {
+    "p50": 0.134,
+    "p95": 0.627,
+    "p99": 0.665,
+    "p99_9": 0.717
+   },
+   "total": {
+    "p50": 5.418,
+    "p95": 10.04,
+    "p99": 13.182830000000017,
+    "p99_9": 25.93198300000002
+   },
+   "chain_verify": {
+    "ok": true,
+    "entries": 55440,
+    "message": "ok",
+    "seconds": 0.7
+   },
+   "audit_file_bytes": 39801739,
+   "expected_tool_call_entries": 55431
+  },
+  "guard_stderr_lines": 1
+ },
+ "finished": "2026-12-25T20:22:47+00:00"
+}

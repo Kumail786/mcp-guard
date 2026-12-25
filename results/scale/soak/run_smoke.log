@@ -1,0 +1,5 @@
+2026-12-25T20:20:20+00:00 cpu lock acquired (mcp-guard soak) after 0 s
+2026-12-25T20:20:23+00:00 soak t=0 min calls=0 unexpected=0 guard_rss=77312 kB (minute 0)
+2026-12-25T20:22:46+00:00 soak done: {'calls': 55431, 'ok_expected': 48313, 'refused_expected': 7118, 'unexpected': 0, 'exceptions': 0, 'session_failures': 0, 'session_reopens': 0}; verifying audit log
+2026-12-25T20:22:47+00:00 cpu lock released (mcp-guard soak)
+2026-12-25T20:22:47+00:00 done

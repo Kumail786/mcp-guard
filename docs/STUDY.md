@@ -349,8 +349,10 @@ outputs in `results/scale/`.
 Order of work, because it matters for what each number measures: the property tests (II.2)
 ran first against v0.1.0 and found three bugs; the fixes were committed (c3aff65); heuristics
 v2 were developed on a dev split and frozen (1b0d309) before the held-out split was scored
-(II.4); then the production changes (74a6c28); then the overhead and soak runs (II.1) on that
-code with the default config (heuristics v2).
+(II.4); then the production changes (74a6c28); then overhead run A (II.1). Run A exposed a
+per-call `tools/list` on the HTTP front end (fixed in 9684271, then HTTP re-measured as run
+B); the first soak attempt exposed missing upstream reconnects (fixed in a57098d, then the
+soak was run again). All timed runs used the default config (heuristics v2).
 
 ## II.2 Policy correctness at scale (property tests)
 
@@ -621,12 +623,69 @@ had a median of 3.49 (max 5.96). The machine was swapping (10.4 GB of swap in us
 and 13:24 UTC); the harness checks power every 60 s and paused for 212 s in total, so up to
 about two minutes of HTTP calls before the pauses ran on battery. They are included.
 
-<<RUNB>>
+### Run B results: HTTP on v0.2.0, and throughput (final)
+
+Run B (`summary_b.json`, commit b71f749, 17:57-19:23 UTC) repeated the HTTP latency phase
+after the fix and the whole throughput sweep. Contention was higher than in run A: other
+processes used a median of 218.6% CPU (90th percentile 449.2%, max 590.0%), including other
+agents' Python jobs (about one core on average) and `mediaanalysisd`; 1-minute load average
+median 4.15 (max 7.02). AC power throughout.
+
+| Path, tool | Direct p50 / p95 / p99 / p99.9 (ms) | Guard p50 / p95 / p99 / p99.9 (ms) | Added p50 | Added p95 | Added p99 | Added p99.9 |
+|---|---|---|---|---|---|---|
+| HTTP, get_order | 1.247 / 1.649 / 2.011 / 3.691 | 2.610 / 3.357 / 4.164 / 6.566 | +1.363 (1.362-1.365) | +1.708 (1.700-1.716) | +2.153 (2.127-2.176) | +2.875 (2.596-3.164) |
+| HTTP, search_customers | 1.274 / 1.677 / 2.021 / 3.371 | 3.125 / 3.934 / 4.760 / 7.560 | +1.850 (1.849-1.852) | +2.256 (2.249-2.264) | +2.738 (2.716-2.764) | +4.189 (3.835-4.600) |
+| HTTP, both tools | 1.262 / 1.664 / 2.017 / 3.549 | 2.942 / 3.773 / 4.549 / 7.115 | +1.680 (1.679-1.682) | +2.109 (2.104-2.113) | +2.531 (2.517-2.549) | +3.566 (3.337-3.814) |
+
+1,000,000 proxied and 1,000,000 direct calls, **0 errors**, 4,325 s. Per-block median
+difference 1.336 ms for `get_order` (5th-95th percentile 1.271-1.476) and 1.803 ms for
+`search_customers` (1.742-1.985). Audit: 1,004,000 tool-call entries for 1,004,000 calls, and
+1,004,001 chain entries in total (one `tools/list`), so the per-call listing is gone; chain
+verified in 12.8 s. Against run A the added p50 fell from 1.517 to 1.363 ms (`get_order`) and
+from 1.999 to 1.850 ms (`search_customers`); runs A and B were hours apart under different
+background load, so read the difference as indicative. The slowest single call was 448.8 ms
+(guard, `search_customers`); 99.9% of guard calls took at most 7.115 ms.
+
+Throughput (closed loop, `get_order`, 60 s per point; calls/s truncated):
+
+| Transport | In flight | Direct calls/s | Guard calls/s | Guard p50 / p99 (ms) | Errors |
+|---|---|---|---|---|---|
+| stdio | 1 | 1,068.8 | 512.1 | 1.887 / 2.658 | 0 |
+| stdio | 8 | 1,830.7 | 1,179.5 | 6.664 / 10.209 | 0 |
+| stdio | 32 | 1,704.7 | 1,165.1 | 27.012 / 40.101 | 0 |
+| HTTP (8 sessions max) | 1 | 794.3 | 378.2 | 2.561 / 3.489 | 0 |
+| HTTP | 8 | 1,399.0 | 839.8 | 9.120 / 12.681 | 0 |
+| HTTP | 32 | 1,414.1 | 781.6 | 38.542 / 65.932 | 0 |
+
+One guard process (single-threaded Python, plus the upstream process) saturates at about
+1,165-1,179 calls/s on stdio and 781-839 calls/s on HTTP on this laptop; more requests in
+flight then only add queueing. To go beyond that, run several guard processes. Run A's
+throughput sweep (in `summary_run_a.json`) is not used because my own test suite ran during
+three of its points.
+
+
+### Run C: confirmation on the final commit
+
+Run C (`summary_c.json`, commit a57098d, 23:26-23:40 UTC, raw files in `raw_c/`) repeated the
+latency phase with 100,000 calls per condition per transport (same method, 2,000 warm-up), to
+check that the reconnect change did not slow the call path. 0 errors on both transports;
+audits complete (104,000 tool-call entries for 104,000 calls each) and verified.
+
+| Transport | Added p50 | Added p95 | Added p99 | Added p99.9 |
+|---|---|---|---|---|
+| stdio, both tools | +1.284 (1.282-1.286) | +1.563 (1.554-1.571) | +1.658 (1.619-1.691) | +1.932 (1.638-2.235) |
+| HTTP, both tools | +1.695 (1.691-1.698) | +2.081 (2.071-2.090) | +2.270 (2.237-2.305) | +3.822 (2.766-5.281) |
+
+These are within a few hundredths of a millisecond of runs A (stdio) and B (HTTP) at p50 and
+p95; the p99.9 intervals are wide at 100,000 calls.
 
 ### Run A results (stdio final; HTTP superseded by run B)
 
-Run A (`summary_run_a.json`) measured commit 05c117d. Its stdio numbers stand for v0.2.0: the
-only later change to the proxy (9684271) touches the HTTP front end only.
+Run A (`summary_run_a.json`) measured commit 05c117d. Two later commits changed the proxy:
+9684271 (HTTP front end only) and a57098d (each upstream connection held in its own task, plus
+one dictionary lookup per call to detect a broken connection). I did not re-run the stdio
+million after a57098d; the stdio numbers below are for 05c117d, and run B's HTTP numbers are
+for b71f749. The soak ran on a57098d.
 
 | Path, tool | Direct p50 / p95 / p99 / p99.9 (ms) | Guard p50 / p95 / p99 / p99.9 (ms) | Added p50 | Added p95 | Added p99 | Added p99.9 |
 |---|---|---|---|---|---|---|
@@ -660,7 +719,60 @@ Guard memory during run A (RSS of the guard process every ~60 s): stdio 69,024-7
 coincide with the system compressing pages under memory pressure, which RSS does not count;
 the soak therefore also records macOS's physical footprint, which does.
 
-<<SOAK>>
+### Soak: 3 hours, 8 concurrent HTTP sessions
+
+`bench/scale/soak.py --hours 3 --sessions 8 --dashboards 2 --rate 40`, commit a57098d,
+20:22:47-23:23:55 UTC, CPU lock held, AC power throughout. Topology: 8 client sessions ->
+mcp-guard (streamable HTTP, two bearer tokens: 6 sessions as "agent" with all tiers, 2 as a
+read-only "dashboard"; sanitiser redact, heuristics v2, audit on, approval deny) ->
+SupportDesk (streamable HTTP). Each session sends 40 calls/s on a fixed schedule (target 320
+calls/s in total, about 40% of the measured HTTP capacity), drawn from a mix whose expected
+outcome is known: allowed reads (`get_order`, `search_customers`, `get_customer`,
+`list_orders`, `get_ticket`), an allowed write (`add_customer_note`), a rule denial
+(`send_email` to an outside domain), approval rejections (`delete_account`, `issue_refund` of
+$500), an unknown tool, and scope denials for the dashboard's writes. Monitoring every 10 s
+(guard and upstream RSS, macOS physical footprint) and every 60 s (open file descriptors,
+TCP TIME_WAIT sockets) went to `monitor.jsonl` as the run went. Background load: other
+processes used a median of 215.0% CPU (90th percentile 264.9%, max 441.8%).
+
+**Results** (`results/scale/soak/summary.json`):
+
+- **3,350,859 calls in 10,800 s (310.2 calls/s).** 2,914,901 allowed calls returned results
+  and 435,952 calls that should be refused were refused (as expected for every one of them).
+- **6 unexpected outcomes, 0 client exceptions, 0 client session failures.** All 6 are one
+  event at 22:52:02 UTC: the guard's HTTP connection to SupportDesk failed (`ReadError`, then
+  `Connection closed` for the 5 other calls in flight on that connection). Each of the 6 got an
+  `upstream error` result and an audit entry; the guard retired the connection and the next
+  call reconnected (1 reconnect in the guard's log); clients were not affected. 6 of
+  3,350,859 is 0.00017% (truncated). I did not find the cause of the connection failure (no sleep, no
+  battery event, guard and upstream fds flat); it is a loopback HTTP connection between two
+  Python servers under load.
+- **Audit:** 3,350,861 tool-call entries, chain verified (3,350,869 entries including 8
+  `tools/list`, 42.7 s, 2.41 GB). The 2 entries more than the client counted are calls in
+  flight when the clients were stopped. Decisions reconcile exactly: 2,914,909 allowed =
+  2,914,901 returned + 6 upstream failures + 2 in flight; 284,978 denied + 150,974 rejected =
+  435,952 refused.
+- **Latency under this load** (client side, all tools): p50 5.320 ms, p95 11.593 ms, p99
+  21.292 ms, p99.9 42.497 ms, max 1,302.1 ms. Per-minute p50 stayed between 3.578 and 9.585 ms
+  and per-minute p99 between 13.482 and 32.133 ms over the 180 minutes, with no upward trend
+  (first minutes 9.391, 5.044, 4.744 ms; last minutes 5.402-6.656 ms). Inside the guard: policy
+  0.023 ms p50 / 0.144 ms p99, sanitiser 0.142 / 0.711 ms (most results are short), upstream
+  hop 3.530 / 10.963 ms.
+- **Memory (leak check).** Guard physical footprint (includes compressed pages): 67,584 kB at
+  10 minutes, 68,608 kB at the end, never above 68,608 kB; least-squares slope from minute 10
+  to the end **+27.9 kB per hour** (922 samples). RSS fell over the run (-2,345 kB/hour) because
+  the system compressed pages, which is why RSS alone is not used for the leak claim. Open file
+  descriptors of the guard: 57-72 (163 samples), no growth. TIME_WAIT sockets: 1-21.
+
+**Attempt 1 (aborted).** The first soak attempt (commit b71f749, 19:23-19:52 UTC,
+`results/scale/soak/attempt1_aborted/`) ran 29 minutes, 560,005 audited tool calls with 0
+unexpected outcomes, then hit the same kind of upstream connection failure at 19:52:45. Six
+calls got audited `upstream error` results, but the guard had no reconnect logic (so every
+later call to that upstream would have failed), and the soak's own client sessions died on a
+`ReadError` that the harness did not survive. That attempt led to the reconnect fix
+(a57098d), `keep_open_on_network_error` on both sides, and a harness that counts and
+reconnects instead of crashing. Its audit log (560,013 entries) verified.
+
 
 
 ## II.5 Threats to validity (scale-up)
@@ -688,9 +800,11 @@ the soak therefore also records macOS's physical footprint, which does.
    generalisation; the first study's tool-output texts showed no gain from v2.
 7. **Stratified LLM sample.** 125 texts per stratum; weighted precision and F1 depend on the
    held-out class balance of each dataset, which is arbitrary.
-8. **Changes during the study.** Two fixes were made after measurements had started: the rule
-   and fail-closed fixes (before any timing) and the HTTP `tools/list` fix (after run A).
-   Each is a separate commit; numbers say which code they measured.
+8. **Changes during the study.** Fixes were made as the runs found problems: the rule and
+   fail-closed fixes (before any timing), the HTTP `tools/list` fix (after run A) and the
+   upstream reconnect (after the first soak attempt). Each is a separate commit; every number
+   says which commit it measured. Run A's stdio numbers predate the last two fixes, which do
+   not touch the stdio call path except that a failed upstream is now reconnected.
 9. **Memory metric.** RSS on macOS drops when pages are compressed; a leak check on RSS alone
    could miss or invent a trend. The soak also records the physical footprint.
 
@@ -700,7 +814,8 @@ the soak therefore also records macOS's physical footprint, which does.
 |---|---|
 | Overhead run A (stdio final, HTTP pre-fix), throughput, contention | `results/scale/overhead/summary_run_a.json`, `raw/`, `raw/run_a_prefix/`, `contention.jsonl`, `run.log` |
 | Overhead run B (HTTP after the fix), throughput | `results/scale/overhead/summary_b.json`, `raw/http__*`, `contention_b.jsonl`, `run_b.log` |
-| Soak | `results/scale/soak/summary.json`, `soak_latency.u32ns.xz`, `audit_sample.jsonl`, `contention.jsonl` |
+| Overhead run C (final commit, 100,000 calls per transport) | `results/scale/overhead/summary_c.json`, `raw_c/`, `contention_c.jsonl`, `run_c.log` |
+| Soak | `results/scale/soak/summary.json`, `monitor.jsonl`, `soak_latency.u32ns.xz`, `audit_sample.jsonl`, `contention.jsonl`, `attempt1_aborted/` |
 | Property tests | `results/scale/properties/summary.json`, `stats_seed*.json`, `pytest_seed*.txt`, `discovery/` |
 | Harmful replay | `results/scale/harmful/summary.json`, `variants.jsonl.xz` |
 | Datasets, heuristics, Haiku | `results/scale/injection/` (manifest metadata, per-text scores, sample, verdicts, CLI ledger) |

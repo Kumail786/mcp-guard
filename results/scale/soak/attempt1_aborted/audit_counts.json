@@ -1,0 +1,10 @@
+{
+ "audit_lines": 560013,
+ "by_event_decision": {
+  "list_tools/None": 8,
+  "tool_call/denied": 47309,
+  "tool_call/allowed": 487603,
+  "tool_call/rejected": 25093
+ },
+ "upstream_error_entries": 6
+}

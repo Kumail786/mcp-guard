@@ -1,0 +1,13 @@
+2026-12-25T12:52:26+00:00 cpu lock held by another job; waiting (0 min so far)
+2026-12-25T13:02:26+00:00 cpu lock held by another job; waiting (10 min so far)
+2026-12-25T13:12:26+00:00 cpu lock held by another job; waiting (20 min so far)
+2026-12-25T13:22:26+00:00 cpu lock held by another job; waiting (30 min so far)
+2026-12-25T13:32:26+00:00 cpu lock held by another job; waiting (40 min so far)
+2026-12-25T13:42:26+00:00 cpu lock held by another job; waiting (50 min so far)
+2026-12-25T13:52:26+00:00 cpu lock held by another job; waiting (60 min so far)
+2026-12-25T14:02:27+00:00 cpu lock held by another job; waiting (70 min so far)
+2026-12-25T19:23:25+00:00 cpu lock acquired (mcp-guard soak) after 0 s
+2026-12-25T19:23:28+00:00 soak t=0 min calls=0 unexpected=0 guard_rss=79376 kB (minute 0)
+2026-12-25T19:33:34+00:00 soak t=10 min calls=193155 unexpected=0 guard_rss=82208 kB (minute 10)
+2026-12-25T19:43:28+00:00 soak t=20 min calls=382634 unexpected=0 guard_rss=76096 kB (minute 20)
+2026-12-25T19:52:45+00:00 cpu lock released (mcp-guard soak)
