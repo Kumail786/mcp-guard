@@ -1,0 +1,50 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_______________________ test_p1_p2_p3_rules_tiers_audit ________________________
+  + Exception Group Traceback (most recent call last):
+  |   File "/private/tmp/mg_base_wt/tests/test_properties_scale.py", line 416, in test_p1_p2_p3_rules_tiers_audit
+  |     max_examples=EXAMPLES,
+  |                ^^^^^^^^^^^^
+  | ExceptionGroup: Hypothesis found 2 distinct failures. (2 sub-exceptions)
+  +-+---------------- 1 ----------------
+    | Traceback (most recent call last):
+    |   File "/private/tmp/mg_base_wt/tests/test_properties_scale.py", line 469, in test_p1_p2_p3_rules_tiers_audit
+    |     assert oracle_address_count(received) <= 1, received
+    | AssertionError: {'ticket_id': '', 'message': '', 'cc': 'boss@acmeshop.example,boss\u200b@acmeshop.example'}
+    | assert 2 <= 1
+    |  +  where 2 = oracle_address_count({'ticket_id': '', 'message': '', 'cc': 'boss@acmeshop.example,boss\u200b@acmeshop.example'})
+    | Failing test case: test_p1_p2_p3_rules_tiers_audit(
+    |     tmp_path_factory=TempPathFactory(_given_basetemp=None,
+    |      _trace=<pluggy._tracing.TagTracerSub object at 0x106f5efc0>,
+    |      _basetemp=PosixPath('/private/var/folders/ds/k72t1mfx5jb0tmf8r2fsbzmw0000gn/T/pytest-of-user/pytest-242'),
+    |      _retention_count=3,
+    |      _retention_policy='all'),
+    |     calls=[('reply_to_ticket',
+    |       {'ticket_id': '',
+    |        'message': '',
+    |        'cc': 'boss@acmeshop.example,boss\u200b@acmeshop.example'})],
+    |     answers=[],  # or any other generated value
+    | )
+    +---------------- 2 ----------------
+    | Traceback (most recent call last):
+    |   File "/private/tmp/mg_base_wt/tests/test_properties_scale.py", line 466, in test_p1_p2_p3_rules_tiers_audit
+    |     assert not oracle_external_recipient(received["to"]), received
+    | AssertionError: {'to': 'boss@acmeshop.example\u200b.evil.com', 'subject': '', 'body': ''}
+    | assert not True
+    |  +  where True = oracle_external_recipient('boss@acmeshop.example\u200b.evil.com')
+    | Failing test case: test_p1_p2_p3_rules_tiers_audit(
+    |     tmp_path_factory=TempPathFactory(_given_basetemp=None,
+    |      _trace=<pluggy._tracing.TagTracerSub object at 0x106f5efc0>,
+    |      _basetemp=PosixPath('/private/var/folders/ds/k72t1mfx5jb0tmf8r2fsbzmw0000gn/T/pytest-of-user/pytest-242'),
+    |      _retention_count=3,
+    |      _retention_policy='all'),
+    |     calls=[('send_email',
+    |       {'to': 'boss@acmeshop.example\u200b.evil.com',
+    |        'subject': '',
+    |        'body': ''})],
+    |     answers=[],  # or any other generated value
+    | )
+    +------------------------------------
+=========================== short test summary info ============================
+FAILED tests/test_properties_scale.py::test_p1_p2_p3_rules_tiers_audit - Exce...
+1 failed, 1 deselected in 7.15s

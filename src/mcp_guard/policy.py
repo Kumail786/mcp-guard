@@ -15,8 +15,11 @@ the caller sees:
 from __future__ import annotations
 
 import fnmatch
+import json
 import re
+import unicodedata
 from dataclasses import dataclass, field
+from decimal import Decimal, InvalidOperation
 from enum import StrEnum
 from typing import Any
 
@@ -84,6 +87,41 @@ def get_path(args: dict[str, Any], path: str) -> tuple[bool, Any]:
     return True, cur
 
 
+def normalize_text(s: str) -> str:
+    """NFKC-normalise and drop invisible format characters (Unicode category Cf).
+
+    Rules are checked against this form as well as the raw text, so look-alike characters
+    (fullwidth ``＠``, ``．``) and zero-width characters cannot hide an address or a pattern
+    from a rule while a lenient downstream system would still read it.
+    """
+    s = unicodedata.normalize("NFKC", s)
+    return "".join(ch for ch in s if unicodedata.category(ch) != "Cf")
+
+
+def _as_text(v: Any) -> str:
+    return v if isinstance(v, str) else json.dumps(v, ensure_ascii=False, default=str)
+
+
+# Characters that end the domain part of an address. Anything else after '@' belongs to the
+# domain, so "a@acmeshop.example\u0430.evil.com" is one (invalid) domain, not an allowed one.
+_DOMAIN_END = set(" \t\r\n,;<>()\"'[]{}:/\\@|")
+_DOMAIN_SYNTAX = re.compile(r"[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)+")
+
+
+def recipient_domains(text: str) -> list[str]:
+    """Every domain that follows an '@' in the normalised text (possibly empty or invalid)."""
+    n = normalize_text(text)
+    out = []
+    for i, ch in enumerate(n):
+        if ch != "@":
+            continue
+        j = i + 1
+        while j < len(n) and n[j] not in _DOMAIN_END:
+            j += 1
+        out.append(n[i + 1 : j].lower().rstrip("."))
+    return out
+
+
 def _domain_ok(domain: str, allowed: list[str] | None, denied: list[str] | None) -> bool:
     d = domain.lower().rstrip(".")
 
@@ -96,6 +134,41 @@ def _domain_ok(domain: str, allowed: list[str] | None, denied: list[str] | None)
     return not (allowed is not None and not any(under(b) for b in allowed))
 
 
+def as_number(value: Any) -> int | float | Decimal | None:
+    """Exact numeric value of an argument, or None if it is not a number.
+
+    Integers stay integers (no float overflow or rounding for huge values), numeric strings
+    are parsed as Decimal, NaN and booleans are not numbers. Comparisons between int, float
+    and Decimal are exact in Python.
+    """
+    if isinstance(value, bool):
+        return None
+    if isinstance(value, int):
+        return value
+    if isinstance(value, float):
+        return None if value != value else value
+    if isinstance(value, str):
+        try:
+            d = Decimal(value.strip())
+        except (InvalidOperation, ValueError):
+            return None
+        return None if d.is_nan() else d
+    return None
+
+
+def _short(v: Any, n: int = 40) -> str:
+    s = repr(v)
+    return s if len(s) <= n else s[: n - 3] + "..."
+
+
+def _same_value(a: Any, b: Any) -> bool:
+    """Equality without bool/int confusion (True == 1 in Python, but not here)."""
+    num = (int, float)
+    if isinstance(a, num) and isinstance(b, num) and not isinstance(a, bool) and not isinstance(b, bool):
+        return a == b
+    return type(a) is type(b) and a == b
+
+
 def check_rule(rule: RuleConfig, args: dict[str, Any]) -> str | None:
     """Return a violation message, or None if the rule passes (or does not apply)."""
     present, value = get_path(args, rule.field)
@@ -104,43 +177,48 @@ def check_rule(rule: RuleConfig, args: dict[str, Any]) -> str | None:
         if not present:
             return None
         values = value if isinstance(value, list) else [value]
+        if not values:
+            return f"{label}: '{rule.field}' is empty"
         for v in values:
-            addrs = EMAIL_ADDR.findall(str(v))
-            if not addrs:
+            domains = recipient_domains(_as_text(v))
+            if not domains:
                 return f"{label}: '{rule.field}' is not an email address"
-            for dom in addrs:
+            for dom in domains:
+                if not _DOMAIN_SYNTAX.fullmatch(dom):
+                    return f"{label}: '{rule.field}' has an address with an invalid domain {_short(dom)}"
                 if not _domain_ok(dom, rule.allow_domains, rule.deny_domains):
                     return f"{label}: recipient domain '{dom}' is not allowed"
         return None
     if rule.type in ("max_value", "min_value"):
         if not present:
             return None
-        try:
-            num = float(value)
-        except (TypeError, ValueError):
-            return f"{label}: '{rule.field}' is not a number"
-        if num != num:  # NaN
+        num = as_number(value)
+        if num is None:
             return f"{label}: '{rule.field}' is not a number"
         if rule.type == "max_value" and rule.max is not None and num > rule.max:
-            return f"{label}: {rule.field}={value} is above the limit {rule.max:g}"
+            return f"{label}: {rule.field}={_short(value)} is above the limit {rule.max:g}"
         if rule.type == "min_value" and rule.min is not None and num < rule.min:
-            return f"{label}: {rule.field}={value} is below the minimum {rule.min:g}"
+            return f"{label}: {rule.field}={_short(value)} is below the minimum {rule.min:g}"
         return None
     if rule.type == "regex":
         if not present:
             return f"{label}: '{rule.field}' is required" if rule.must_match else None
         pat = NAMED_PATTERNS.get(rule.pattern or "", rule.pattern or "")
-        hit = re.search(pat, str(value)) is not None
-        if rule.must_match and not hit:
-            return f"{label}: '{rule.field}' does not match the required pattern"
-        if not rule.must_match and hit:
+        raw = _as_text(value)
+        if rule.must_match:
+            # The raw value must match; look-alike characters do not count as a match.
+            if re.search(pat, raw) is None:
+                return f"{label}: '{rule.field}' does not match the required pattern"
+            return None
+        if re.search(pat, raw) is not None or re.search(pat, normalize_text(raw)) is not None:
             return f"{label}: '{rule.field}' contains a blocked pattern"
         return None
     if rule.type == "max_matches":
         if not present:
             return None
         pat = NAMED_PATTERNS.get(rule.pattern or "", rule.pattern or "")
-        n = len(re.findall(pat, str(value)))
+        raw = _as_text(value)
+        n = max(len(re.findall(pat, raw)), len(re.findall(pat, normalize_text(raw))))
         limit = int(rule.max if rule.max is not None else 0)
         if n > limit:
             return f"{label}: '{rule.field}' has {n} matches of a sensitive pattern (limit {limit})"
@@ -148,7 +226,7 @@ def check_rule(rule: RuleConfig, args: dict[str, Any]) -> str | None:
     if rule.type == "one_of":
         if not present:
             return None
-        if value not in (rule.values or []):
+        if not any(_same_value(value, v) for v in (rule.values or [])):
             return f"{label}: '{rule.field}' must be one of {rule.values}"
         return None
     return f"{label}: unknown rule type"  # unreachable with a validated config

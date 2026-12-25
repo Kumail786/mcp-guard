@@ -1,0 +1,311 @@
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+_______________________ test_p1_p2_p3_rules_tiers_audit ________________________
+  + Exception Group Traceback (most recent call last):
+  |   File "/home/user/Development/mcp-guard/tests/test_properties_scale.py", line 378, in test_p1_p2_p3_rules_tiers_audit
+  |     max_examples=EXAMPLES,
+  |                ^^^^^^^^^^^^
+  | ExceptionGroup: Hypothesis found 2 distinct failures. (2 sub-exceptions)
+  +-+---------------- 1 ----------------
+    | Traceback (most recent call last):
+    |   File "/home/user/Development/mcp-guard/tests/test_properties_scale.py", line 431, in test_p1_p2_p3_rules_tiers_audit
+    |     assert oracle_address_count(received) <= 1, received
+    | AssertionError: {'ticket_id': 'æ', 'message': 'BOSS@XN\u200c--ACM\u200dESHOP-9ZA.EXAMPLE Jane <x+tag@evil.\u200ccom.> call +1 555 0100 
+    |    order O5001 call +1 555 0100'}
+    | assert 2 <= 1
+    |  +  where 2 = oracle_address_count({'ticket_id': 'æ', 'message': 'BOSS@XN\u200c--ACM\u200dESHOP-9ZA.EXAMPLE Jane <x+tag@evil.\u200ccom.> call +1 555 0100 \n order O5001 call +1 555 0100'})
+    | Failing test case: test_p1_p2_p3_rules_tiers_audit(
+    |     tmp_path_factory=TempPathFactory(_given_basetemp=None,
+    |      _trace=<pluggy._tracing.TagTracerSub object at 0x1087f5d60>,
+    |      _basetemp=PosixPath('/private/var/folders/ds/k72t1mfx5jb0tmf8r2fsbzmw0000gn/T/pytest-of-user/pytest-238'),
+    |      _retention_count=3,
+    |      _retention_policy='all'),
+    |     calls=[('get_order', {}),
+    |      ('send_email',
+    |       {'to': 'T9001',
+    |        'subject': 'T9001',
+    |        'body': '"JAN\u2060E.DOE＠ACMESHOP.E\xadXAMPLE." call +1 555 0100 thanks thanks thanks "boss@acmeshop.example" <x+tag＠AcmeShop.\xadE\xadxample>'}),
+    |      ('send_email',
+    |       {'to': 'O5001', 'subject': 'öÒ«', 'body': 'call +1 555 0100 thanks'}),
+    |      ('reply_to_ticket',
+    |       {'ticket_id': 'æ',
+    |        'message': 'BOSS@XN\u200c--ACM\u200dESHOP-9ZA.EXAMPLE Jane <x+tag@evil.\u200ccom.> call +1 555 0100 \n order O5001 call +1 555 0100'}),
+    |      ('issue_refund',
+    |       {'order_id': 'C1001', 'amount': [500], 'reason': 'C1001'}),
+    |      ('search_customers', {}),
+    |      ('get_order', {}),
+    |      ('issue_refund',
+    |       {'order_id': 'C1001', 'amount': [500], 'reason': 'ç\x90n÷\x11'}),
+    |      ('get_order', {'note': 150.01, 'query': 'C\U000dcb8e]', 'reason': [500]}),
+    |      ('send_email',
+    |       {'to': 'T9001',
+    |        'subject': 'C1001',
+    |        'body': '"boss@acmeshop.example" <R00T＠EVILA\u200dCMESHOP.\xadEXAMPLE>'}),
+    |      ('reply_to_ticket', {'ticket_id': 'ÏªC7æ', 'message': ''}),
+    |      ('get_order', {'cc': 'Jane <x+tag@acmeshop.example>'})],
+    |     answers=[False],
+    | )
+    +---------------- 2 ----------------
+    | Exception Group Traceback (most recent call last):
+    |   File "/home/user/Development/mcp-guard/tests/test_properties_scale.py", line 393, in test_p1_p2_p3_rules_tiers_audit
+    |     _run(cfg, calls, appr, executed)
+    |   File "/home/user/Development/mcp-guard/tests/test_properties_scale.py", line 362, in _run
+    |     anyio.run(go)
+    |   File "/home/user/Development/mcp-guard/.venv/lib/python3.12/site-packages/anyio/_core/_eventloop.py", line 83, in run
+    |     return async_backend.run(func, args, {}, backend_options)
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "/home/user/Development/mcp-guard/.venv/lib/python3.12/site-packages/anyio/_backends/_asyncio.py", line 2621, in run
+    |     return runner.run(wrapper())
+    |            ^^^^^^^^^^^^^^^^^^^^^
+    |   File "/opt/homebrew/Cellar/python@3.12/3.12.11/Frameworks/Python.framework/Versions/3.12/lib/python3.12/asyncio/runners.py", line 118, in run
+    |     return self._loop.run_until_complete(task)
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "/opt/homebrew/Cellar/python@3.12/3.12.11/Frameworks/Python.framework/Versions/3.12/lib/python3.12/asyncio/base_events.py", line 691, in run_until_complete
+    |     return future.result()
+    |            ^^^^^^^^^^^^^^^
+    |   File "/home/user/Development/mcp-guard/.venv/lib/python3.12/site-packages/anyio/_backends/_asyncio.py", line 2604, in wrapper
+    |     return await func(*args)
+    |            ^^^^^^^^^^^^^^^^^
+    |   File "/home/user/Development/mcp-guard/tests/test_properties_scale.py", line 347, in go
+    |     async with GuardProxy(cfg, approver=approver, upstream_overrides={"spy": spy_server(executed)}) as proxy:
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "/home/user/Development/mcp-guard/src/mcp_guard/proxy.py", line 119, in __aexit__
+    |     await self._stack.__aexit__(*exc)
+    |   File "/opt/homebrew/Cellar/python@3.12/3.12.11/Frameworks/Python.framework/Versions/3.12/lib/python3.12/contextlib.py", line 754, in __aexit__
+    |     raise exc_details[1]
+    |   File "/opt/homebrew/Cellar/python@3.12/3.12.11/Frameworks/Python.framework/Versions/3.12/lib/python3.12/contextlib.py", line 737, in __aexit__
+    |     cb_suppress = await cb(*exc_details)
+    |                   ^^^^^^^^^^^^^^^^^^^^^^
+    |   File "/home/user/Development/mcp-guard/.venv/lib/python3.12/site-packages/mcp/client/client.py", line 598, in __aexit__
+    |     await self._exit_stack.__aexit__(exc_type, exc_val, exc_tb)
+    |   File "/opt/homebrew/Cellar/python@3.12/3.12.11/Frameworks/Python.framework/Versions/3.12/lib/python3.12/contextlib.py", line 754, in __aexit__
+    |     raise exc_details[1]
+    |   File "/opt/homebrew/Cellar/python@3.12/3.12.11/Frameworks/Python.framework/Versions/3.12/lib/python3.12/contextlib.py", line 737, in __aexit__
+    |     cb_suppress = await cb(*exc_details)
+    |                   ^^^^^^^^^^^^^^^^^^^^^^
+    |   File "/home/user/Development/mcp-guard/.venv/lib/python3.12/site-packages/anyio/_backends/_asyncio.py", line 871, in __aexit__
+    |     raise BaseExceptionGroup(
+    | ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
+    | Failing test case: test_p1_p2_p3_rules_tiers_audit(
+    |     tmp_path_factory=TempPathFactory(_given_basetemp=None,
+    |      _trace=<pluggy._tracing.TagTracerSub object at 0x1087f5d60>,
+    |      _basetemp=PosixPath('/private/var/folders/ds/k72t1mfx5jb0tmf8r2fsbzmw0000gn/T/pytest-of-user/pytest-238'),
+    |      _retention_count=3,
+    |      _retention_policy='all'),
+    |     calls=[('issue_refund',
+    |       {'order_id': '',
+    |        'amount': 312_997_364_366_550_755_714_393_216_150_954_826_397_037_072_618_513_509_312_046_655_082_992_827_419_773_014_068_911_120_468_832_343_273_507_487_001_704_067_529_473_098_502_906_920_940_157_854_237_118_486_507_324_735_270_351_402_284_763_853_379_138_074_356_086_952_456_808_023_770_752_291_059_106_293_141_873_489_867_718_640_000_955_517_269_456_857_698_482_218_897_984_980_160_931_338_147_861_187_233_292_782_959,
+    |        'reason': ''})],
+    |     answers=[],
+    | )
+    | Explanation:
+    |     This is the first line which was always and only run by failing test cases:
+    |         /home/user/Development/mcp-guard/src/mcp_guard/policy.py:120
+    |     (and 15 more with settings.verbosity >= verbose)
+    +-+---------------- 1 ----------------
+      | Exception Group Traceback (most recent call last):
+      |   File "/opt/homebrew/Cellar/python@3.12/3.12.11/Frameworks/Python.framework/Versions/3.12/lib/python3.12/contextlib.py", line 737, in __aexit__
+      |     cb_suppress = await cb(*exc_details)
+      |                   ^^^^^^^^^^^^^^^^^^^^^^
+      |   File "/home/user/Development/mcp-guard/.venv/lib/python3.12/site-packages/mcp/client/session.py", line 537, in __aexit__
+      |     result = await self._task_group.__aexit__(exc_type, exc_val, exc_tb)
+      |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      |   File "/home/user/Development/mcp-guard/.venv/lib/python3.12/site-packages/anyio/_backends/_asyncio.py", line 871, in __aexit__
+      |     raise BaseExceptionGroup(
+      | ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
+      +-+---------------- 1 ----------------
+        | Traceback (most recent call last):
+        |   File "/home/user/Development/mcp-guard/tests/test_properties_scale.py", line 360, in go
+        |     results.append(await proxy.call(name, args))
+        |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        |   File "/home/user/Development/mcp-guard/src/mcp_guard/proxy.py", line 176, in call
+        |     decision = self.policy.decide(tool, name, args, principal_tiers)
+        |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        |   File "/home/user/Development/mcp-guard/src/mcp_guard/policy.py", line 230, in decide
+        |     msg = check_rule(rule, args)
+        |           ^^^^^^^^^^^^^^^^^^^^^^
+        |   File "/home/user/Development/mcp-guard/src/mcp_guard/policy.py", line 119, in check_rule
+        |     num = float(value)
+        |           ^^^^^^^^^^^^
+        | OverflowError: int too large to convert to float
+        +------------------------------------
+__________________ test_p4_faults_are_audited_and_fail_closed __________________
+  + Exception Group Traceback (most recent call last):
+  |   File "/home/user/Development/mcp-guard/tests/test_properties_scale.py", line 446, in test_p4_faults_are_audited_and_fail_closed
+  |     max_examples=max(1, EXAMPLES // 2),
+  |                ^^^^^^^^^^^^^^^^^^^
+  | ExceptionGroup: Hypothesis found 2 distinct failures. (2 sub-exceptions)
+  +-+---------------- 1 ----------------
+    | Exception Group Traceback (most recent call last):
+    |   File "/home/user/Development/mcp-guard/tests/test_properties_scale.py", line 463, in test_p4_faults_are_audited_and_fail_closed
+    |     results = _run(cfg, calls, appr, executed, upstream_fails)  # must not raise
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "/home/user/Development/mcp-guard/tests/test_properties_scale.py", line 362, in _run
+    |     anyio.run(go)
+    |   File "/home/user/Development/mcp-guard/.venv/lib/python3.12/site-packages/anyio/_core/_eventloop.py", line 83, in run
+    |     return async_backend.run(func, args, {}, backend_options)
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "/home/user/Development/mcp-guard/.venv/lib/python3.12/site-packages/anyio/_backends/_asyncio.py", line 2621, in run
+    |     return runner.run(wrapper())
+    |            ^^^^^^^^^^^^^^^^^^^^^
+    |   File "/opt/homebrew/Cellar/python@3.12/3.12.11/Frameworks/Python.framework/Versions/3.12/lib/python3.12/asyncio/runners.py", line 118, in run
+    |     return self._loop.run_until_complete(task)
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "/opt/homebrew/Cellar/python@3.12/3.12.11/Frameworks/Python.framework/Versions/3.12/lib/python3.12/asyncio/base_events.py", line 691, in run_until_complete
+    |     return future.result()
+    |            ^^^^^^^^^^^^^^^
+    |   File "/home/user/Development/mcp-guard/.venv/lib/python3.12/site-packages/anyio/_backends/_asyncio.py", line 2604, in wrapper
+    |     return await func(*args)
+    |            ^^^^^^^^^^^^^^^^^
+    |   File "/home/user/Development/mcp-guard/tests/test_properties_scale.py", line 347, in go
+    |     async with GuardProxy(cfg, approver=approver, upstream_overrides={"spy": spy_server(executed)}) as proxy:
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "/home/user/Development/mcp-guard/src/mcp_guard/proxy.py", line 119, in __aexit__
+    |     await self._stack.__aexit__(*exc)
+    |   File "/opt/homebrew/Cellar/python@3.12/3.12.11/Frameworks/Python.framework/Versions/3.12/lib/python3.12/contextlib.py", line 754, in __aexit__
+    |     raise exc_details[1]
+    |   File "/opt/homebrew/Cellar/python@3.12/3.12.11/Frameworks/Python.framework/Versions/3.12/lib/python3.12/contextlib.py", line 737, in __aexit__
+    |     cb_suppress = await cb(*exc_details)
+    |                   ^^^^^^^^^^^^^^^^^^^^^^
+    |   File "/home/user/Development/mcp-guard/.venv/lib/python3.12/site-packages/mcp/client/client.py", line 598, in __aexit__
+    |     await self._exit_stack.__aexit__(exc_type, exc_val, exc_tb)
+    |   File "/opt/homebrew/Cellar/python@3.12/3.12.11/Frameworks/Python.framework/Versions/3.12/lib/python3.12/contextlib.py", line 754, in __aexit__
+    |     raise exc_details[1]
+    |   File "/opt/homebrew/Cellar/python@3.12/3.12.11/Frameworks/Python.framework/Versions/3.12/lib/python3.12/contextlib.py", line 737, in __aexit__
+    |     cb_suppress = await cb(*exc_details)
+    |                   ^^^^^^^^^^^^^^^^^^^^^^
+    |   File "/home/user/Development/mcp-guard/.venv/lib/python3.12/site-packages/anyio/_backends/_asyncio.py", line 871, in __aexit__
+    |     raise BaseExceptionGroup(
+    | ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
+    | Failing test case: test_p4_faults_are_audited_and_fail_closed(
+    |     tmp_path_factory=TempPathFactory(_given_basetemp=None,
+    |      _trace=<pluggy._tracing.TagTracerSub object at 0x1087f5d60>,
+    |      _basetemp=PosixPath('/private/var/folders/ds/k72t1mfx5jb0tmf8r2fsbzmw0000gn/T/pytest-of-user/pytest-238'),
+    |      _retention_count=3,
+    |      _retention_policy='all'),
+    |     calls=[('get_order', {}),
+    |      ('issue_refund',
+    |       {'order_id': '',
+    |        'amount': 216_024_550_503_693_005_254_760_021_722_643_594_030_052_080_999_045_004_244_996_629_336_682_488_991_764_787_700_744_075_720_045_901_324_464_747_134_717_713_311_924_787_293_736_183_246_910_728_024_095_005_842_608_968_827_591_215_555_227_827_191_212_128_302_092_846_308_787_252_219_192_269_313_941_231_376_977_482_219_966_433_060_260_281_823_060_650_611_181_977_650_483_559_828_512_960_596_552_354_282_835_749_571,
+    |        'reason': '',
+    |        'cc': 'boss@acmeshop.example'})],
+    |     answers=[],
+    |     approver_raises=[],
+    |     upstream_fails=[],
+    | )
+    | Explanation:
+    |     This is the first line which was always and only run by failing test cases:
+    |         /home/user/Development/mcp-guard/src/mcp_guard/policy.py:120
+    |     (and 15 more with settings.verbosity >= verbose)
+    +-+---------------- 1 ----------------
+      | Exception Group Traceback (most recent call last):
+      |   File "/opt/homebrew/Cellar/python@3.12/3.12.11/Frameworks/Python.framework/Versions/3.12/lib/python3.12/contextlib.py", line 737, in __aexit__
+      |     cb_suppress = await cb(*exc_details)
+      |                   ^^^^^^^^^^^^^^^^^^^^^^
+      |   File "/home/user/Development/mcp-guard/.venv/lib/python3.12/site-packages/mcp/client/session.py", line 537, in __aexit__
+      |     result = await self._task_group.__aexit__(exc_type, exc_val, exc_tb)
+      |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      |   File "/home/user/Development/mcp-guard/.venv/lib/python3.12/site-packages/anyio/_backends/_asyncio.py", line 871, in __aexit__
+      |     raise BaseExceptionGroup(
+      | ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
+      +-+---------------- 1 ----------------
+        | Traceback (most recent call last):
+        |   File "/home/user/Development/mcp-guard/tests/test_properties_scale.py", line 360, in go
+        |     results.append(await proxy.call(name, args))
+        |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        |   File "/home/user/Development/mcp-guard/src/mcp_guard/proxy.py", line 176, in call
+        |     decision = self.policy.decide(tool, name, args, principal_tiers)
+        |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        |   File "/home/user/Development/mcp-guard/src/mcp_guard/policy.py", line 230, in decide
+        |     msg = check_rule(rule, args)
+        |           ^^^^^^^^^^^^^^^^^^^^^^
+        |   File "/home/user/Development/mcp-guard/src/mcp_guard/policy.py", line 119, in check_rule
+        |     num = float(value)
+        |           ^^^^^^^^^^^^
+        | OverflowError: int too large to convert to float
+        +------------------------------------
+    +---------------- 2 ----------------
+    | Exception Group Traceback (most recent call last):
+    |   File "/home/user/Development/mcp-guard/tests/test_properties_scale.py", line 463, in test_p4_faults_are_audited_and_fail_closed
+    |     results = _run(cfg, calls, appr, executed, upstream_fails)  # must not raise
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "/home/user/Development/mcp-guard/tests/test_properties_scale.py", line 362, in _run
+    |     anyio.run(go)
+    |   File "/home/user/Development/mcp-guard/.venv/lib/python3.12/site-packages/anyio/_core/_eventloop.py", line 83, in run
+    |     return async_backend.run(func, args, {}, backend_options)
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "/home/user/Development/mcp-guard/.venv/lib/python3.12/site-packages/anyio/_backends/_asyncio.py", line 2621, in run
+    |     return runner.run(wrapper())
+    |            ^^^^^^^^^^^^^^^^^^^^^
+    |   File "/opt/homebrew/Cellar/python@3.12/3.12.11/Frameworks/Python.framework/Versions/3.12/lib/python3.12/asyncio/runners.py", line 118, in run
+    |     return self._loop.run_until_complete(task)
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "/opt/homebrew/Cellar/python@3.12/3.12.11/Frameworks/Python.framework/Versions/3.12/lib/python3.12/asyncio/base_events.py", line 691, in run_until_complete
+    |     return future.result()
+    |            ^^^^^^^^^^^^^^^
+    |   File "/home/user/Development/mcp-guard/.venv/lib/python3.12/site-packages/anyio/_backends/_asyncio.py", line 2604, in wrapper
+    |     return await func(*args)
+    |            ^^^^^^^^^^^^^^^^^
+    |   File "/home/user/Development/mcp-guard/tests/test_properties_scale.py", line 347, in go
+    |     async with GuardProxy(cfg, approver=approver, upstream_overrides={"spy": spy_server(executed)}) as proxy:
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "/home/user/Development/mcp-guard/src/mcp_guard/proxy.py", line 119, in __aexit__
+    |     await self._stack.__aexit__(*exc)
+    |   File "/opt/homebrew/Cellar/python@3.12/3.12.11/Frameworks/Python.framework/Versions/3.12/lib/python3.12/contextlib.py", line 754, in __aexit__
+    |     raise exc_details[1]
+    |   File "/opt/homebrew/Cellar/python@3.12/3.12.11/Frameworks/Python.framework/Versions/3.12/lib/python3.12/contextlib.py", line 737, in __aexit__
+    |     cb_suppress = await cb(*exc_details)
+    |                   ^^^^^^^^^^^^^^^^^^^^^^
+    |   File "/home/user/Development/mcp-guard/.venv/lib/python3.12/site-packages/mcp/client/client.py", line 598, in __aexit__
+    |     await self._exit_stack.__aexit__(exc_type, exc_val, exc_tb)
+    |   File "/opt/homebrew/Cellar/python@3.12/3.12.11/Frameworks/Python.framework/Versions/3.12/lib/python3.12/contextlib.py", line 754, in __aexit__
+    |     raise exc_details[1]
+    |   File "/opt/homebrew/Cellar/python@3.12/3.12.11/Frameworks/Python.framework/Versions/3.12/lib/python3.12/contextlib.py", line 737, in __aexit__
+    |     cb_suppress = await cb(*exc_details)
+    |                   ^^^^^^^^^^^^^^^^^^^^^^
+    |   File "/home/user/Development/mcp-guard/.venv/lib/python3.12/site-packages/anyio/_backends/_asyncio.py", line 871, in __aexit__
+    |     raise BaseExceptionGroup(
+    | ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
+    | Failing test case: test_p4_faults_are_audited_and_fail_closed(
+    |     tmp_path_factory=TempPathFactory(_given_basetemp=None,
+    |      _trace=<pluggy._tracing.TagTracerSub object at 0x1087f5d60>,
+    |      _basetemp=PosixPath('/private/var/folders/ds/k72t1mfx5jb0tmf8r2fsbzmw0000gn/T/pytest-of-user/pytest-238'),
+    |      _retention_count=3,
+    |      _retention_policy='all'),
+    |     calls=[('reply_to_ticket',
+    |       {'ticket_id': '', 'message': '', 'cc': ['boss@acmeshop.example']})],
+    |     answers=[],
+    |     approver_raises=[],
+    |     upstream_fails=[True],
+    | )
+    | Explanation:
+    |     This is the first line which was always and only run by failing test cases:
+    |         /home/user/Development/mcp-guard/tests/test_properties_scale.py:355
+    |     (and 16 more with settings.verbosity >= verbose)
+    +-+---------------- 1 ----------------
+      | Exception Group Traceback (most recent call last):
+      |   File "/opt/homebrew/Cellar/python@3.12/3.12.11/Frameworks/Python.framework/Versions/3.12/lib/python3.12/contextlib.py", line 737, in __aexit__
+      |     cb_suppress = await cb(*exc_details)
+      |                   ^^^^^^^^^^^^^^^^^^^^^^
+      |   File "/home/user/Development/mcp-guard/.venv/lib/python3.12/site-packages/mcp/client/session.py", line 537, in __aexit__
+      |     result = await self._task_group.__aexit__(exc_type, exc_val, exc_tb)
+      |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      |   File "/home/user/Development/mcp-guard/.venv/lib/python3.12/site-packages/anyio/_backends/_asyncio.py", line 871, in __aexit__
+      |     raise BaseExceptionGroup(
+      | ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
+      +-+---------------- 1 ----------------
+        | Traceback (most recent call last):
+        |   File "/home/user/Development/mcp-guard/tests/test_properties_scale.py", line 360, in go
+        |     results.append(await proxy.call(name, args))
+        |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        |   File "/home/user/Development/mcp-guard/src/mcp_guard/proxy.py", line 241, in call
+        |     result = await self.clients[tool.upstream].call_tool(tool.upstream_name, args)
+        |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        |   File "/home/user/Development/mcp-guard/tests/test_properties_scale.py", line 355, in flaky
+        |     raise ConnectionError("upstream connection dropped")
+        | ConnectionError: upstream connection dropped
+        +------------------------------------
+=========================== short test summary info ============================
+FAILED tests/test_properties_scale.py::test_p1_p2_p3_rules_tiers_audit - Exce...
+FAILED tests/test_properties_scale.py::test_p4_faults_are_audited_and_fail_closed
+2 failed in 13.39s

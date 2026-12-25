@@ -9,7 +9,8 @@ needs its own policy before it is safe to pass through.
 
 from __future__ import annotations
 
-import json
+import logging
+import math
 import os
 import shutil
 import sys
@@ -26,12 +27,31 @@ from mcp.client.streamable_http import streamable_http_client
 from mcp.server import Server, ServerRequestContext
 from mcp.server.auth.middleware.auth_context import get_access_token
 
-from mcp_guard.approval import ApprovalRequest, Approver, make_approver
+from mcp_guard import __version__
+from mcp_guard.approval import ApprovalRequest, ApprovalResult, Approver, make_approver
 from mcp_guard.audit import AuditLog
 from mcp_guard.classifier import ClaudeCliClassifier
 from mcp_guard.config import GuardConfig, Tier
 from mcp_guard.policy import Action, Decision, PolicyEngine, ToolInfo, matches_any
-from mcp_guard.sanitizer import Sanitizer
+from mcp_guard.sanitizer import SanitizeOutcome, Sanitizer, ScanResult, quarantine_notice
+
+log = logging.getLogger("mcp_guard.proxy")
+
+
+def is_strict_json(obj: Any, depth: int = 0) -> bool:
+    """True if ``obj`` survives a JSON round trip unchanged: str keys, finite numbers, no
+    tuples/bytes/sets. Depth is capped so a pathological payload cannot exhaust the stack."""
+    if depth > 200:
+        return False
+    if obj is None or isinstance(obj, (bool, str, int)):
+        return True
+    if isinstance(obj, float):
+        return math.isfinite(obj)
+    if isinstance(obj, list):
+        return all(is_strict_json(v, depth + 1) for v in obj)
+    if isinstance(obj, dict):
+        return all(isinstance(k, str) and is_strict_json(v, depth + 1) for k, v in obj.items())
+    return False
 
 
 def resolve_command(cmd: str) -> str:
@@ -55,6 +75,7 @@ class GuardProxy:
         audit: AuditLog | None = None,
         sanitizer: Sanitizer | None = None,
         upstream_overrides: dict[str, Any] | None = None,
+        dry_run: bool = False,
     ):
         self.cfg = cfg
         self.policy = PolicyEngine(cfg)
@@ -70,6 +91,8 @@ class GuardProxy:
             sanitizer = Sanitizer(cfg.sanitizer.mode, cfg.sanitizer.threshold, clf, lc.combine)
         self.sanitizer = sanitizer
         self.upstream_overrides = upstream_overrides or {}
+        self.dry_run = dry_run
+        self.audit_failed: str | None = None
         self.clients: dict[str, Client] = {}
         self.tools: dict[str, ToolInfo] = {}
         self.tool_defs: dict[str, types.Tool] = {}
@@ -161,6 +184,19 @@ class GuardProxy:
     def _error(self, msg: str) -> types.CallToolResult:
         return types.CallToolResult(content=[types.TextContent(type="text", text=msg)], is_error=True)
 
+    def _write_audit(self, entry: dict[str, Any]) -> bool:
+        """Write one audit entry. If the log cannot be written, the proxy stops executing calls
+        (fail closed): a call that cannot be audited must not run."""
+        try:
+            self.audit.write(entry)
+            return True
+        except Exception as e:  # noqa: BLE001 - disk full, permissions, closed fd, ...
+            self.audit_failed = f"{type(e).__name__}: {e}"
+            log.error(
+                "audit log write failed; refusing all further tool calls", extra={"error": self.audit_failed}
+            )
+            return False
+
     async def call(
         self,
         name: str,
@@ -169,23 +205,34 @@ class GuardProxy:
         principal: str | None = None,
         principal_tiers: list[Tier] | None = None,
     ) -> types.CallToolResult:
+        """Decide, (maybe) ask for approval, forward, scrub, sanitise and audit one tool call.
+
+        Never raises for a bad call or a failing dependency: every outcome, including policy,
+        approver, upstream and sanitiser failures, is one audit entry and an error result.
+        """
         t0 = time.perf_counter()
+        if self.audit_failed:
+            return self._error(f"mcp-guard: audit log unavailable ({self.audit_failed}); refusing all calls")
         args = args if args is not None else {}
         principal = principal or self.cfg.principal
         tool = self.tools.get(name)
-        decision = self.policy.decide(tool, name, args, principal_tiers)
-        # Policy and approval must see exactly what the upstream will receive. Values that
-        # have no strict-JSON form (NaN, Infinity) can be rewritten in transit (for example
-        # to null), so refuse them instead of approving one value and sending another.
-        try:
-            json.dumps(args, allow_nan=False)
-        except (TypeError, ValueError):
+        # Policy and approval must see exactly what the upstream will receive. Values with no
+        # strict-JSON form (NaN, Infinity, non-string keys) can be rewritten in transit (for
+        # example to null), so refuse them before any check instead of approving one value
+        # and sending another.
+        if not is_strict_json(args):
             decision = Decision(
                 Action.DENY,
-                decision.tier,
-                ("arguments must be strict JSON (no NaN or Infinity)",),
+                self.policy.tier_of(tool) if tool else None,
+                ("arguments must be strict JSON (no NaN or Infinity, string keys only)",),
                 stage="schema",
             )
+        else:
+            try:
+                decision = self.policy.decide(tool, name, args, principal_tiers)
+            except Exception as e:  # noqa: BLE001 - a policy bug must fail closed, not crash
+                log.exception("policy engine error", extra={"tool": name})
+                decision = Decision(Action.DENY, None, (f"policy error: {type(e).__name__}",), stage="error")
         t_policy = time.perf_counter()
         entry: dict[str, Any] = {
             "event": "tool_call",
@@ -195,7 +242,7 @@ class GuardProxy:
             "upstream": tool.upstream if tool else None,
             "tier": decision.tier.value if decision.tier else None,
             "args_hash": self.audit.digest(args),
-            "arg_names": sorted(args) if isinstance(args, dict) else None,
+            "arg_names": sorted(str(k) for k in args) if isinstance(args, dict) else None,
             "policy": {
                 "action": decision.action.value,
                 "stage": decision.stage,
@@ -203,15 +250,34 @@ class GuardProxy:
                 "rule_ids": list(decision.rule_ids),
             },
         }
+        if self.dry_run:
+            entry["dry_run"] = True
         lat: dict[str, float] = {"policy": _ms(t0, t_policy)}
+
+        def finish(decision_label: str, result: types.CallToolResult) -> types.CallToolResult:
+            entry["decision"] = decision_label
+            lat["total"] = _ms(t0, time.perf_counter())
+            entry["latency_ms"] = lat
+            log.debug(
+                "tool call",
+                extra={"tool": name, "principal": principal, "decision": decision_label, "ms": lat["total"]},
+            )
+            if not self._write_audit(entry):
+                return self._error(
+                    "mcp-guard: the audit log could not be written; the call result is withheld"
+                )
+            return result
 
         if decision.action == Action.APPROVE:
             ta = time.perf_counter()
-            res = await self.approver.request(
-                ApprovalRequest(
-                    principal, name, decision.tier.value if decision.tier else "?", args, decision.reasons
-                )
+            req = ApprovalRequest(
+                principal, name, decision.tier.value if decision.tier else "?", args, decision.reasons
             )
+            try:
+                res = await self.approver.request(req)
+            except Exception as e:  # noqa: BLE001 - a broken approver means "no"
+                log.exception("approver error", extra={"tool": name})
+                res = ApprovalResult(False, f"error:{self.approver.mode}", f"{type(e).__name__}: {e}"[:200])
             lat["approval"] = _ms(ta, time.perf_counter())
             entry["approval"] = {
                 "mode": self.approver.mode,
@@ -220,33 +286,36 @@ class GuardProxy:
                 "note": res.note,
             }
             if not res.approved:
-                entry["decision"] = "rejected"
-                lat["total"] = _ms(t0, time.perf_counter())
-                entry["latency_ms"] = lat
-                self.audit.write(entry)
-                return self._error(
-                    f"mcp-guard: this call needs human approval and was not approved ({'; '.join(decision.reasons)}). "
-                    "Do not retry it; tell the user it needs a human."
+                return finish(
+                    "rejected",
+                    self._error(
+                        f"mcp-guard: this call needs human approval and was not approved "
+                        f"({'; '.join(decision.reasons)}). Do not retry it; tell the user it needs a human."
+                    ),
                 )
         elif decision.action == Action.DENY:
-            entry["decision"] = "denied"
-            lat["total"] = _ms(t0, time.perf_counter())
-            entry["latency_ms"] = lat
-            self.audit.write(entry)
-            return self._error(f"mcp-guard denied this call: {'; '.join(decision.reasons)}")
+            return finish("denied", self._error(f"mcp-guard denied this call: {'; '.join(decision.reasons)}"))
 
         assert tool is not None
+        label = "allowed" if decision.action == Action.ALLOW else "approved"
+        if self.dry_run:
+            return finish(
+                label,
+                types.CallToolResult(
+                    content=[
+                        types.TextContent(type="text", text=f"mcp-guard dry run: this call would be {label}")
+                    ]
+                ),
+            )
         tu = time.perf_counter()
         try:
             result = await self.clients[tool.upstream].call_tool(tool.upstream_name, args)
-        except MCPError as e:
+        except Exception as e:  # noqa: BLE001 - MCPError, transport errors, timeouts
             lat["upstream"] = _ms(tu, time.perf_counter())
-            entry["decision"] = "allowed" if decision.action == Action.ALLOW else "approved"
-            entry["upstream_error"] = str(e)[:300]
-            lat["total"] = _ms(t0, time.perf_counter())
-            entry["latency_ms"] = lat
-            self.audit.write(entry)
-            return self._error(f"upstream error: {e}")
+            entry["upstream_error"] = f"{type(e).__name__}: {e}"[:300]
+            if not isinstance(e, MCPError):
+                log.warning("upstream call failed", extra={"tool": name, "error": entry["upstream_error"]})
+            return finish(label, self._error(f"upstream error: {e}"))
         tu1 = time.perf_counter()
         lat["upstream"] = _ms(tu, tu1)
 
@@ -262,12 +331,17 @@ class GuardProxy:
         san_summary: dict[str, Any] = {"action": "skipped"}
         changed = bool(leaked)
         if texts and matches_any(name, self.cfg.sanitizer.tools):
-            outcome = await self.sanitizer.sanitize(texts)
-            san_summary = {
-                "action": outcome.action,
-                "redactions": outcome.redactions,
-                **outcome.scan.summary(),
-            }
+            try:
+                outcome = await self.sanitizer.sanitize(texts)
+            except Exception as e:  # noqa: BLE001 - fail closed: withhold the result
+                log.exception("sanitiser error", extra={"tool": name})
+                outcome = SanitizeOutcome(
+                    [quarantine_notice(ScanResult(0.0, True))], ScanResult(0.0, True), "quarantine"
+                )
+                san_summary["error"] = f"{type(e).__name__}: {e}"[:200]
+            san_summary.update(
+                {"action": outcome.action, "redactions": outcome.redactions, **outcome.scan.summary()}
+            )
             if outcome.action != "pass":
                 changed = True
                 texts = outcome.texts
@@ -278,19 +352,11 @@ class GuardProxy:
             out_content = [types.TextContent(type="text", text=t) for t in texts] + non_text
             result = types.CallToolResult(content=out_content, is_error=result.is_error)
         lat["sanitize"] = _ms(tu1, time.perf_counter())
-        lat["total"] = _ms(t0, time.perf_counter())
-        entry.update(
-            {
-                "decision": "allowed" if decision.action == Action.ALLOW else "approved",
-                "result_is_error": bool(result.is_error),
-                "sanitizer": san_summary,
-                "latency_ms": lat,
-            }
-        )
+        entry["result_is_error"] = bool(result.is_error)
+        entry["sanitizer"] = san_summary
         if leaked:
             entry["secrets_scrubbed"] = leaked
-        self.audit.write(entry)
-        return result
+        return finish(label, result)
 
     # -------------------------------------------------------------- server wiring
     def principal_from_request(self) -> tuple[str | None, list[Tier] | None]:
@@ -323,7 +389,7 @@ class GuardProxy:
 
         return Server(
             self.cfg.server_name,
-            version="0.1.0",
+            version=__version__,
             instructions=self.instructions,
             on_list_tools=on_list_tools,
             on_call_tool=on_call_tool,
