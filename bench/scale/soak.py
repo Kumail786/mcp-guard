@@ -46,7 +46,15 @@ sys.path.insert(0, str(ROOT / "bench"))
 sys.path.insert(0, str(ROOT / "src"))
 from benchenv import ContentionSampler, cpu_lock, now, rss_kb, wait_for_ac  # noqa: E402
 from common import GUARD_BIN, SECRETS, SUPPORTDESK_BIN, WORK, seed_db  # noqa: E402
-from overhead_scale import PCTS, audit_breakdown, free_port, machine, quantile_sorted, wait_port  # noqa: E402
+from overhead_scale import (  # noqa: E402
+    PCTS,
+    audit_breakdown,
+    free_port,
+    keep_audit_sample,
+    machine,
+    quantile_sorted,
+    wait_port,
+)
 
 OUT = ROOT / "results" / "scale" / "soak"
 TOKENS = {"agent": "soak-agent-token-0001", "dashboard": "soak-dashboard-token-0002"}
@@ -103,6 +111,33 @@ def slope_per_hour(samples: list[tuple[float, int]], skip_s: float) -> dict | No
         "min_kb": min(k for _, k in xs),
         "max_kb": max(k for _, k in xs),
     }
+
+
+def _kb(tok: str) -> int | None:
+    tok = tok.rstrip("+-")
+    mult = {"K": 1, "M": 1024, "G": 1024 * 1024, "B": 1 / 1024}
+    try:
+        return int(float(tok[:-1]) * mult[tok[-1]]) if tok[-1] in mult else int(tok) // 1024
+    except (ValueError, IndexError, KeyError):
+        return None
+
+
+def footprint_kb(pid: int) -> dict | None:
+    """macOS 'top' MEM (physical footprint, includes compressed pages) and CMPRS columns.
+    RSS alone drops when the system compresses a process's pages under memory pressure."""
+    out = (
+        subprocess.run(
+            ["top", "-l", "1", "-pid", str(pid), "-stats", "pid,mem,cmprs"], capture_output=True, text=True
+        )
+        .stdout.strip()
+        .splitlines()
+    )
+    if not out:
+        return None
+    parts = out[-1].split()
+    if len(parts) < 3 or not parts[0].rstrip("*").isdigit():
+        return None
+    return {"mem_kb": _kb(parts[1]), "cmprs_kb": _kb(parts[2])}
 
 
 def open_fds(pid: int) -> int | None:
@@ -217,6 +252,10 @@ async def soak(duration: float, sessions_n: int, dashboards: int, rate: float, l
                 "calls": counts["calls"],
                 "guard_alive": guard.poll() is None,
             }
+            fp = footprint_kb(guard.pid)
+            if fp:
+                row["guard_footprint_kb"] = fp["mem_kb"]
+                row["guard_compressed_kb"] = fp["cmprs_kb"]
             if time.time() - last_fd > 300:
                 row["guard_fds"] = open_fds(guard.pid)
                 last_fd = time.time()
@@ -280,11 +319,14 @@ async def soak(duration: float, sessions_n: int, dashboards: int, rate: float, l
         "memory_samples": mem,
         "guard_rss_trend": slope_per_hour([(m["t"], m["guard_rss_kb"]) for m in mem], 600),
         "upstream_rss_trend": slope_per_hour([(m["t"], m["upstream_rss_kb"]) for m in mem], 600),
+        "guard_footprint_trend": slope_per_hour([(m["t"], m.get("guard_footprint_kb")) for m in mem], 600),
         "per_minute": minutes,
     }
     log(f"{now()} soak done: {counts}; verifying audit log")
     res["audit"] = audit_breakdown(work / "audit.jsonl")
     res["audit"]["expected_tool_call_entries"] = counts["calls"]
+    keep_audit_sample(work / "audit.jsonl", OUT / "audit_sample.jsonl")
+    (work / "audit.jsonl").unlink()
     guard_log.close()
     res["guard_stderr_lines"] = sum(1 for _ in (work / "guard_stderr.log").open())
     with (OUT / "soak_latency.u32ns.xz").open("wb") as f:

@@ -11,3 +11,5 @@ build/
 mcp-guard-audit.jsonl
 results/_work/
 bench/.cache/
+results/scale/injection/manifest.jsonl.gz
+results/scale/injection/haiku_cache/

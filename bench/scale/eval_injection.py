@@ -227,8 +227,16 @@ async def first_study_v2() -> dict:
     return {"summary": summ, "rows": rows}
 
 
+def load_scores() -> dict[str, dict[str, float]]:
+    with gzip.open(OUT / "heuristic_scores.csv.gz", "rt") as f:
+        return {r["id"]: {"v1": float(r["v1_score"]), "v2": float(r["v2_score"])} for r in csv.DictReader(f)}
+
+
 def main() -> None:
     recs = load_manifest()
+    if "--haiku-only" in sys.argv:  # reuse the committed heuristic scores (no rescoring)
+        (OUT / "haiku_summary.json").write_text(json.dumps(haiku_summary(recs, load_scores()), indent=1))
+        return
     scores = score_all(recs)
     buf = io.StringIO()
     w = csv.writer(buf)

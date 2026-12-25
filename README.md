@@ -90,6 +90,72 @@ sanitizer: {mode: redact, threshold: 3}
 audit: {path: mcp-guard-audit.jsonl, hmac_key: "${env:MCP_GUARD_AUDIT_KEY:-}"}
 ```
 
+## Deployment
+
+**Local agent (stdio).** Point the MCP client at `mcp-guard run -c guard.yaml` instead of the
+server (see Quickstart). The proxy starts each upstream as its own process with only the
+environment variables listed for it.
+
+**Shared service (streamable HTTP, Docker).**
+
+```bash
+docker build -t mcp-guard:0.2.0 .
+cd deploy
+export MCP_GUARD_TOKEN_AGENT=$(openssl rand -hex 24) MCP_GUARD_AUDIT_KEY=$(openssl rand -hex 32)
+export PAYMENTS_API_KEY=... MAIL_API_TOKEN=...
+docker compose up --build        # guard on 127.0.0.1:8790, upstream only on an internal network
+```
+
+[`deploy/docker-compose.yml`](deploy/docker-compose.yml) runs the guard as a non-root user with
+a read-only root filesystem, no capabilities, the audit log on a volume, and the upstream on an
+internal network so it can only be reached through the guard. The proxy refuses to listen on a
+non-loopback address without `http.clients` (bearer tokens, at least 16 characters; each
+token's tiers are the most that caller can do).
+
+**Before going live:**
+
+1. `mcp-guard check -c guard.yaml --connect` lists every tool with its tier and prints
+   warnings (destructive tools allowed, auto-approval, no audit HMAC key, rules naming tools
+   that have no tier).
+2. Write the calls you expect into a JSONL file with an `expect` field and run
+   `mcp-guard simulate -c guard.yaml calls.jsonl --connect` in CI; it exits non-zero when a
+   decision changes.
+3. Run a while with `mcp-guard run --dry-run` (shadow mode: every call is decided and audited,
+   none is forwarded) to see what the policy would refuse.
+4. Set `audit.hmac_key`, ship the audit log off the host, and check it with
+   `mcp-guard audit verify`. If the log cannot be written the proxy stops executing calls.
+5. Logs are on stderr: `--log-format json` for a log pipeline, `--log-level debug` for one
+   line per decision.
+
+## Threat model
+
+**Protects against** (deterministic, holds whatever the model decides):
+
+- A model, fooled or wrong, calling a tool or using an argument the policy forbids: hidden or
+  denied tools, tiers the caller does not hold, schema violations, argument rules, and
+  destructive calls without a human yes. Decisions are made on the exact arguments that are
+  forwarded (non-strict JSON such as NaN is refused), and the 0.2.0 rules also check the NFKC
+  form of strings, so look-alike and invisible characters do not hide an address.
+- One upstream reading another's credentials (separate processes, explicit environment) and
+  secrets echoed back in tool results (scrubbed).
+- Silent actions: every decision, including failures, is an audit line in a hash chain.
+
+**Reduces, does not prevent:**
+
+- Indirect prompt injection in tool results. The sanitiser is a heuristic filter (optionally
+  confirmed by an LLM classifier); measured recall and false-positive rates are in the results
+  below and in docs/STUDY.md. Treat it as a signal.
+
+**Does not cover:**
+
+- Harm within what the policy allows: several refunds each under the cap, data moved in a form
+  no rule describes (phone numbers, "name at domain dot com", HTML entities, base64), or a
+  legitimate-looking call to the wrong customer.
+- A compromised upstream server, a compromised host, or anyone who can edit the config or
+  rewrite the whole audit file (the chain is tamper-evident, not tamper-proof).
+- Resources, prompts, sampling and elicitation (not proxied), and approval fatigue: a human
+  who approves everything adds nothing.
+
 ## Architecture
 
 ```mermaid

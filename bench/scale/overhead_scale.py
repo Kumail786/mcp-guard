@@ -167,6 +167,20 @@ def audit_breakdown(audit: Path) -> dict:
     return out
 
 
+def keep_audit_sample(audit: Path, dest: Path, k: int = 200) -> None:
+    from collections import deque
+
+    head, tail = [], deque(maxlen=k)
+    with audit.open() as f:
+        for i, line in enumerate(f):
+            if i < k:
+                head.append(line)
+            else:
+                tail.append(line)
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    dest.write_text("".join(head) + "".join(tail))
+
+
 class Mem:
     """RSS samples of the guard process(es) during a run."""
 
@@ -337,6 +351,9 @@ async def latency_phase(transport: str, n: int, block: int, warmup: int, log) ->
     log(f"{now()} {transport}: verifying audit log ({audit.stat().st_size / 1e6:.0f} MB)")
     res["audit"] = audit_breakdown(audit)
     res["audit"]["expected_tool_call_entries"] = res["n_proxied"] + 2 * warmup
+    # Keep the head and tail lines as a sample; the full log (hundreds of MB) is deleted to save disk.
+    keep_audit_sample(audit, OUT / "raw" / f"audit_sample_{transport}.jsonl")
+    audit.unlink()
     return res
 
 
