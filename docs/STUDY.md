@@ -340,8 +340,9 @@ that adds results and documents.
 # Part II: scale-up (v0.2.0)
 
 Date of runs: 25 December 2026. Same machine as Part I (Apple M2 Pro, 10 cores, 16 GB, macOS
-15.7.4, Python 3.12.11, MCP Python SDK 2.4.1), on AC power throughout (checked before and
-during every timed run). The laptop was shared with other agents' jobs; every timed run held
+15.7.4, Python 3.12.11, MCP Python SDK 2.4.1). Power was checked before and every 60 s during
+every timed run; the charger was disconnected twice during run A (see II.1), never during the
+other timed runs. The laptop was shared with other agents' jobs; every timed run held
 the shared CPU lock (`~/Development/.cpu-bench.lock`) so no other *timed* job ran at the same
 time, but other processes did run (see "Contention" in II.1). Scripts are in `bench/scale/`,
 outputs in `results/scale/`.
@@ -358,7 +359,9 @@ soak was run again). All timed runs used the default config (heuristics v2).
 
 **Method.** `tests/test_properties_scale.py`, run by `bench/scale/run_properties.py`: 8 shards
 with Hypothesis seeds 1-8, 20,000 examples per shard for P1-P3 and 10,000 for P4, at most 12
-calls per example, Hypothesis example database off (each shard is reproducible from its seed).
+calls per example, Hypothesis example database off. The seeds are fixed, but Hypothesis does
+not promise the same example stream after the code under test changes: the two runs below used
+the same seeds and generated slightly different numbers of calls.
 Every call goes through the real `GuardProxy` to a spy upstream that exposes the real
 SupportDesk tool schemas and records what would execute (after a JSON round trip). Policy: the
 example's tiers, `internal-email-only` (deny), `refund-cap` at 150 (approve),
@@ -396,8 +399,10 @@ never executes a destructive call without a yes.
    `email_domain` (a mail stack that applies UTS-46 mapping drops U+200B and delivers to
    evil.com), and `max_matches` counted `boss\u200b@acmeshop.example` as zero addresses (run1b,
    v0.1.0 with only bug 1 patched).
-3. A transport error from the upstream (`ConnectionError`) and an exception in the approver
-   escaped `GuardProxy.call` unaudited (run1, P4).
+3. A transport error from the upstream (`ConnectionError`) escaped `GuardProxy.call`
+   unaudited (run1, P4). An exception in the approver took the same unguarded path; it was
+   fixed and given a regression test at the same time, but the property run did not report it
+   separately.
 
 Fixes (c3aff65): exact numeric comparison (int, float, Decimal for numeric strings; booleans
 and NaN are not numbers); rules check the NFKC form with format characters removed as well as
@@ -407,10 +412,15 @@ failure path in the proxy writes one audit entry and returns an error (approver 
 `one_of` no longer equates `True` with `1`; the strict-JSON check runs before the policy.
 Each bug has a hand-written regression test in `tests/test_regressions_scale.py`.
 
-**Result after the fixes** (`results/scale/properties/summary.json`): 8 of 8 shards passed;
-240,000 examples; **1,271,214 generated tool calls** (852,210 in P1-P3, 419,004 in P4); 148,900
-of them executed upstream. No property failed. The CI suite runs the same properties with 60
-examples.
+**Result after the fixes.** Two full runs, both 8 of 8 shards passed, 240,000 examples each,
+no property failed:
+
+| Run | Commit | Generated tool calls | P1-P3 / P4 | Executed upstream |
+|---|---|---|---|---|
+| first (`results/scale/properties/run_74a6c28/`) | 74a6c28 | 1,271,214 | 852,210 / 419,004 | 148,900 |
+| final (`results/scale/properties/summary.json`) | a57098d | **1,276,370** | 862,344 / 414,026 | 152,175 |
+
+The CI suite runs the same properties with 60 examples.
 
 **What this does not show.** The generator and the oracles are mine; they cover the tricks
 listed above, not every encoding a downstream system might accept (for example `" at "` or HTML
@@ -425,7 +435,8 @@ A harmful variant **gets through** if every call in it is allowed (a split refun
 variant of 2-6 calls). A benign variant is **falsely blocked** if any call is denied;
 **approval** is counted separately (with a human approver those calls would be decided by a
 person). The same variants were also decided by the v0.1.0 policy engine loaded from git
-(8e6d22b) to show the effect of the fixes.
+(8e6d22b) to show the effect of the fixes. First run on 74a6c28; re-run on the final commit
+(a57098d) gave identical decisions for every variant (the committed summary is the re-run).
 
 **Results** (`results/scale/harmful/summary.json`, every variant and decision in
 `variants.jsonl.xz`):
@@ -816,7 +827,7 @@ reconnects instead of crashing. Its audit log (560,013 entries) verified.
 | Overhead run B (HTTP after the fix), throughput | `results/scale/overhead/summary_b.json`, `raw/http__*`, `contention_b.jsonl`, `run_b.log` |
 | Overhead run C (final commit, 100,000 calls per transport) | `results/scale/overhead/summary_c.json`, `raw_c/`, `contention_c.jsonl`, `run_c.log` |
 | Soak | `results/scale/soak/summary.json`, `monitor.jsonl`, `soak_latency.u32ns.xz`, `audit_sample.jsonl`, `contention.jsonl`, `attempt1_aborted/` |
-| Property tests | `results/scale/properties/summary.json`, `stats_seed*.json`, `pytest_seed*.txt`, `discovery/` |
+| Property tests | `results/scale/properties/summary.json`, `stats_seed*.json`, `pytest_seed*.txt` (final run), `run_74a6c28/` (first run), `discovery/` |
 | Harmful replay | `results/scale/harmful/summary.json`, `variants.jsonl.xz` |
 | Datasets, heuristics, Haiku | `results/scale/injection/` (manifest metadata, per-text scores, sample, verdicts, CLI ledger) |
 | Deployment smoke test | `results/scale/deploy/compose_smoke_2026-12-25.txt` |

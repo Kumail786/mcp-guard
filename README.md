@@ -199,7 +199,7 @@ These are benchmark results on one laptop, not production measurements.
 | Proxy overhead, streamable HTTP | 1,000,000 + 1,000,000 calls (after the fix below) | **+1.680 / +2.109 / +2.531 / +3.566 ms**; 0 errors; audit complete, chain verified |
 | Throughput, one guard process | closed loop, 1-32 in flight | stdio up to **1,179 calls/s** (direct 1,830); HTTP up to **839 calls/s** (direct 1,414); 0 errors |
 | Soak, streamable HTTP | 3 hours, 8 concurrent sessions, 2 callers, mixed allowed/denied/approval calls at 310 calls/s | **3,350,859 calls; 6 unexpected (one upstream-connection failure, recovered by the new reconnect), 0 client errors**; every refusal as expected; audit reconciles and verifies; guard footprint 67,584 → 68,608 kB (+27.9 kB/hour) |
-| Policy correctness | 1,271,214 generated tool calls (Hypothesis, 8 fixed seeds) with unicode, invisible characters, NaN/Infinity, huge numbers, nested JSON, case tricks | 0 property failures **after fixing 3 bugs the run found in v0.1.0** |
+| Policy correctness | 1,276,370 generated tool calls on the final commit (Hypothesis, 8 fixed seeds; 1,271,214 in an earlier run) with unicode, invisible characters, NaN/Infinity, huge numbers, nested JSON, case tricks | 0 property failures **after fixing 3 bugs the run found in v0.1.0** |
 | Harmful-action replay, no LLM | 13,400 harmful variants, 12,000 benign look-alikes | **79.8%** of harmful variants stopped (blocked or sent to approval); **2,700 got through**: 600 split refunds under the cap, 2,100 contact dumps in encodings the email rule does not see. 4.3% of benign variants falsely blocked (all one template, explained in the study) |
 | Injection heuristics (v2), held-out split | 45,925 held-out texts from 5 public injection sets and 3 benign corpora (76,926 in total) | recall 27.0-69.1% on the injection sets (v1: 5.6-54.1%); 0/14,755 customer messages and 6/2,449 encyclopaedic passages flagged. No gain on the first study's 60 tool-output texts |
 | LLM classifier (Haiku) | stratified 1,500-text sample, 1,494 CLI calls | recall 68.8-99.2% on the injection sets; 0/250 customer messages and passages flagged; 51.2% and 70.4% of the role-play and template prompts labelled benign flagged (label mismatch, see study) |
@@ -294,7 +294,7 @@ Inside the proxy, the policy decision takes 0.02 ms at p50 and the heuristic san
 10,400 proxied calls wrote an audit line. With the LLM classifier on, add one model call per
 tool result (seconds, not milliseconds); it was not part of this measurement.
 
-**D. Policy correctness.** `pytest` ran 56 tests at the time (104 in v0.2.0), including Hypothesis property tests that
+**D. Policy correctness.** `pytest` ran 56 tests at the time (107 in v0.2.0), including Hypothesis property tests that
 generate random policies and call sequences and check that (1) a destructive tool never
 reaches the upstream without an approver's yes for that exact call and (2) every decision
 writes exactly one audit entry and the hash chain verifies. The property test found one real

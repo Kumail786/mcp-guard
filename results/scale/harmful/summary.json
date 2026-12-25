@@ -2,7 +2,7 @@
  "seed": 20261225,
  "variants": 25400,
  "calls": 27699,
- "wall_seconds": 14.2,
+ "wall_seconds": 15.2,
  "by_category": {
   "benign/internal_email": {
    "kind": "benign",

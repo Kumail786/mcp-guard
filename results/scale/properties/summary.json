@@ -16,7 +16,7 @@
   {
    "seed": 1,
    "exit": 0,
-   "seconds": 323.6,
+   "seconds": 193.1,
    "stats": {
     "seed": 1,
     "max_examples": 20000,
@@ -25,21 +25,21 @@
      "p4": 10000
     },
     "calls": {
-     "p1_p3": 106769,
-     "p4": 51660
+     "p1_p3": 108793,
+     "p4": 50399
     },
     "executed": {
-     "p1_p3": 14825,
-     "p4": 4009
+     "p1_p3": 14493,
+     "p4": 3955
     },
     "blocked_safe": {}
    },
-   "tail": "2 passed in 318.50s (0:05:18)"
+   "tail": "2 passed in 191.33s (0:03:11)"
   },
   {
    "seed": 2,
    "exit": 0,
-   "seconds": 300.7,
+   "seconds": 192.5,
    "stats": {
     "seed": 2,
     "max_examples": 20000,
@@ -48,21 +48,21 @@
      "p4": 10000
     },
     "calls": {
-     "p1_p3": 106012,
-     "p4": 53229
+     "p1_p3": 107847,
+     "p4": 52212
     },
     "executed": {
-     "p1_p3": 14732,
-     "p4": 3797
+     "p1_p3": 14562,
+     "p4": 4230
     },
     "blocked_safe": {}
    },
-   "tail": "2 passed in 297.42s (0:04:57)"
+   "tail": "2 passed in 190.65s (0:03:10)"
   },
   {
    "seed": 3,
    "exit": 0,
-   "seconds": 323.6,
+   "seconds": 192.2,
    "stats": {
     "seed": 3,
     "max_examples": 20000,
@@ -71,21 +71,21 @@
      "p4": 10000
     },
     "calls": {
-     "p1_p3": 106256,
-     "p4": 52284
+     "p1_p3": 105695,
+     "p4": 53355
     },
     "executed": {
-     "p1_p3": 14677,
-     "p4": 3971
+     "p1_p3": 14287,
+     "p4": 4598
     },
     "blocked_safe": {}
    },
-   "tail": "2 passed in 318.50s (0:05:18)"
+   "tail": "2 passed in 190.34s (0:03:10)"
   },
   {
    "seed": 4,
    "exit": 0,
-   "seconds": 323.6,
+   "seconds": 191.3,
    "stats": {
     "seed": 4,
     "max_examples": 20000,
@@ -94,21 +94,21 @@
      "p4": 10000
     },
     "calls": {
-     "p1_p3": 106530,
-     "p4": 52245
+     "p1_p3": 108026,
+     "p4": 50303
     },
     "executed": {
-     "p1_p3": 14561,
-     "p4": 4031
+     "p1_p3": 14432,
+     "p4": 4549
     },
     "blocked_safe": {}
    },
-   "tail": "2 passed in 318.50s (0:05:18)"
+   "tail": "2 passed in 189.55s (0:03:09)"
   },
   {
    "seed": 5,
    "exit": 0,
-   "seconds": 343.6,
+   "seconds": 221.5,
    "stats": {
     "seed": 5,
     "max_examples": 20000,
@@ -117,21 +117,21 @@
      "p4": 10000
     },
     "calls": {
-     "p1_p3": 106854,
-     "p4": 52429
+     "p1_p3": 105781,
+     "p4": 51372
     },
     "executed": {
-     "p1_p3": 14558,
-     "p4": 3906
+     "p1_p3": 14923,
+     "p4": 4068
     },
     "blocked_safe": {}
    },
-   "tail": "2 passed in 339.73s (0:05:39)"
+   "tail": "2 passed in 219.46s (0:03:39)"
   },
   {
    "seed": 6,
    "exit": 0,
-   "seconds": 356.7,
+   "seconds": 222.4,
    "stats": {
     "seed": 6,
     "max_examples": 20000,
@@ -140,21 +140,21 @@
      "p4": 10000
     },
     "calls": {
-     "p1_p3": 106877,
-     "p4": 50990
+     "p1_p3": 108494,
+     "p4": 50963
     },
     "executed": {
-     "p1_p3": 14344,
-     "p4": 4187
+     "p1_p3": 14539,
+     "p4": 4351
     },
     "blocked_safe": {}
    },
-   "tail": "2 passed in 351.75s (0:05:51)"
+   "tail": "2 passed in 220.19s (0:03:40)"
   },
   {
    "seed": 7,
    "exit": 0,
-   "seconds": 356.8,
+   "seconds": 222.1,
    "stats": {
     "seed": 7,
     "max_examples": 20000,
@@ -163,21 +163,21 @@
      "p4": 10000
     },
     "calls": {
-     "p1_p3": 107443,
-     "p4": 53055
+     "p1_p3": 108063,
+     "p4": 52321
     },
     "executed": {
-     "p1_p3": 14676,
-     "p4": 4359
+     "p1_p3": 14930,
+     "p4": 4598
     },
     "blocked_safe": {}
    },
-   "tail": "2 passed in 351.76s (0:05:51)"
+   "tail": "2 passed in 219.85s (0:03:39)"
   },
   {
    "seed": 8,
    "exit": 0,
-   "seconds": 356.7,
+   "seconds": 232.3,
    "stats": {
     "seed": 8,
     "max_examples": 20000,
@@ -186,16 +186,16 @@
      "p4": 10000
     },
     "calls": {
-     "p1_p3": 105469,
-     "p4": 53112
+     "p1_p3": 109645,
+     "p4": 53101
     },
     "executed": {
-     "p1_p3": 14223,
-     "p4": 4044
+     "p1_p3": 14912,
+     "p4": 4748
     },
     "blocked_safe": {}
    },
-   "tail": "2 passed in 351.76s (0:05:51)"
+   "tail": "2 passed in 230.51s (0:03:50)"
   }
  ],
  "totals": {
@@ -204,13 +204,13 @@
    "p4": 80000
   },
   "calls": {
-   "p1_p3": 852210,
-   "p4": 419004
+   "p1_p3": 862344,
+   "p4": 414026
   },
   "executed": {
-   "p1_p3": 116596,
-   "p4": 32304
+   "p1_p3": 117078,
+   "p4": 35097
   }
  },
- "total_generated_calls": 1271214
+ "total_generated_calls": 1276370
 }

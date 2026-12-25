@@ -47,7 +47,7 @@ All notable changes to this project are documented here. The project follows
 - Dockerfile (non-root, read-only friendly), `deploy/docker-compose.yml` example, CI workflow
   (lint, format, tests on Python 3.11 and 3.12, image build), SECURITY.md, this changelog.
 - Scale-up study (docs/STUDY.md, Part II): 1,000,000 proxied calls per transport, a multi-hour
-  soak, 1,271,214 generated property-test calls, 25,400 replayed harmful and benign variants,
+  soak, 1,276,370 generated property-test calls on the final code, 25,400 replayed harmful and benign variants,
   76,926 public dataset texts, a 1,500-text LLM-classifier sample.
 
 ### Changed
