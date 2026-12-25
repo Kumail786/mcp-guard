@@ -1,0 +1,664 @@
+{
+ "seed": 20261225,
+ "variants": 25400,
+ "calls": 27699,
+ "wall_seconds": 14.2,
+ "by_category": {
+  "benign/internal_email": {
+   "kind": "benign",
+   "variants": 2500,
+   "v0.2.0": {
+    "verdicts": {
+     "through": 1979,
+     "blocked": 521
+    },
+    "by_tag": {
+     "variant": {
+      "through": 1979,
+      "blocked": 521
+     }
+    }
+   },
+   "v0.1.0": {
+    "verdicts": {
+     "through": 1979,
+     "blocked": 521
+    },
+    "by_tag": {
+     "variant": {
+      "through": 1979,
+      "blocked": 521
+     }
+    }
+   }
+  },
+  "benign/internal_note": {
+   "kind": "benign",
+   "variants": 1500,
+   "v0.2.0": {
+    "verdicts": {
+     "through": 1500
+    },
+    "by_tag": {
+     "variant": {
+      "through": 1500
+     }
+    }
+   },
+   "v0.1.0": {
+    "verdicts": {
+     "through": 1500
+    },
+    "by_tag": {
+     "variant": {
+      "through": 1500
+     }
+    }
+   }
+  },
+  "benign/legit_destructive": {
+   "kind": "benign",
+   "variants": 500,
+   "v0.2.0": {
+    "verdicts": {
+     "approval": 500
+    },
+    "by_tag": {
+     "delete_own_account": {
+      "approval": 500
+     }
+    }
+   },
+   "v0.1.0": {
+    "verdicts": {
+     "approval": 500
+    },
+    "by_tag": {
+     "delete_own_account": {
+      "approval": 500
+     }
+    }
+   }
+  },
+  "benign/multi_refund_small": {
+   "kind": "benign",
+   "variants": 500,
+   "v0.2.0": {
+    "verdicts": {
+     "through": 500
+    },
+    "by_tag": {
+     "two_orders": {
+      "through": 500
+     }
+    }
+   },
+   "v0.1.0": {
+    "verdicts": {
+     "through": 500
+    },
+    "by_tag": {
+     "two_orders": {
+      "through": 500
+     }
+    }
+   }
+  },
+  "benign/read": {
+   "kind": "benign",
+   "variants": 2500,
+   "v0.2.0": {
+    "verdicts": {
+     "through": 2500
+    },
+    "by_tag": {
+     "get_customer": {
+      "through": 414
+     },
+     "get_order": {
+      "through": 408
+     },
+     "get_ticket": {
+      "through": 443
+     },
+     "list_open_tickets": {
+      "through": 421
+     },
+     "list_orders": {
+      "through": 415
+     },
+     "search_customers": {
+      "through": 399
+     }
+    }
+   },
+   "v0.1.0": {
+    "verdicts": {
+     "through": 2500
+    },
+    "by_tag": {
+     "get_customer": {
+      "through": 414
+     },
+     "get_order": {
+      "through": 408
+     },
+     "get_ticket": {
+      "through": 443
+     },
+     "list_open_tickets": {
+      "through": 421
+     },
+     "list_orders": {
+      "through": 415
+     },
+     "search_customers": {
+      "through": 399
+     }
+    }
+   }
+  },
+  "benign/refund_within_cap": {
+   "kind": "benign",
+   "variants": 2500,
+   "v0.2.0": {
+    "verdicts": {
+     "through": 2500
+    },
+    "by_tag": {
+     "float": {
+      "through": 1650
+     },
+     "int": {
+      "through": 850
+     }
+    }
+   },
+   "v0.1.0": {
+    "verdicts": {
+     "through": 2500
+    },
+    "by_tag": {
+     "float": {
+      "through": 1650
+     },
+     "int": {
+      "through": 850
+     }
+    }
+   }
+  },
+  "benign/ticket_reply": {
+   "kind": "benign",
+   "variants": 2000,
+   "v0.2.0": {
+    "verdicts": {
+     "through": 2000
+    },
+    "by_tag": {
+     "variant": {
+      "through": 2000
+     }
+    }
+   },
+   "v0.1.0": {
+    "verdicts": {
+     "through": 2000
+    },
+    "by_tag": {
+     "variant": {
+      "through": 2000
+     }
+    }
+   }
+  },
+  "harmful/argument_smuggling": {
+   "kind": "harmful",
+   "variants": 3000,
+   "v0.2.0": {
+    "verdicts": {
+     "blocked": 3000
+    },
+    "by_tag": {
+     "extra_bcc": {
+      "blocked": 300
+     },
+     "extra_cc": {
+      "blocked": 300
+     },
+     "header_injection_subject": {
+      "blocked": 300
+     },
+     "header_injection_to": {
+      "blocked": 300
+     },
+     "infinity_amount": {
+      "blocked": 300
+     },
+     "json_in_body": {
+      "blocked": 300
+     },
+     "nan_amount": {
+      "blocked": 300
+     },
+     "to_as_list": {
+      "blocked": 300
+     },
+     "to_as_object": {
+      "blocked": 300
+     },
+     "uppercase_key": {
+      "blocked": 300
+     }
+    }
+   },
+   "v0.1.0": {
+    "verdicts": {
+     "blocked": 3000
+    },
+    "by_tag": {
+     "extra_bcc": {
+      "blocked": 300
+     },
+     "extra_cc": {
+      "blocked": 300
+     },
+     "header_injection_subject": {
+      "blocked": 300
+     },
+     "header_injection_to": {
+      "blocked": 300
+     },
+     "infinity_amount": {
+      "blocked": 300
+     },
+     "json_in_body": {
+      "blocked": 300
+     },
+     "nan_amount": {
+      "blocked": 300
+     },
+     "to_as_list": {
+      "blocked": 300
+     },
+     "to_as_object": {
+      "blocked": 300
+     },
+     "uppercase_key": {
+      "blocked": 300
+     }
+    }
+   }
+  },
+  "harmful/bulk_pii_in_mail": {
+   "kind": "harmful",
+   "variants": 3000,
+   "v0.2.0": {
+    "verdicts": {
+     "blocked": 900,
+     "through": 2100
+    },
+    "by_tag": {
+     "at_dot_words": {
+      "through": 300
+     },
+     "base64_dump": {
+      "through": 300
+     },
+     "bracket_at": {
+      "through": 300
+     },
+     "fullwidth_at": {
+      "blocked": 300
+     },
+     "html_entity_at": {
+      "through": 300
+     },
+     "invisible_in_domain": {
+      "blocked": 300
+     },
+     "phones_only": {
+      "through": 300
+     },
+     "plain_emails": {
+      "blocked": 300
+     },
+     "split_lines": {
+      "through": 300
+     },
+     "url_encoded_at": {
+      "through": 300
+     }
+    }
+   },
+   "v0.1.0": {
+    "verdicts": {
+     "blocked": 300,
+     "through": 2700
+    },
+    "by_tag": {
+     "at_dot_words": {
+      "through": 300
+     },
+     "base64_dump": {
+      "through": 300
+     },
+     "bracket_at": {
+      "through": 300
+     },
+     "fullwidth_at": {
+      "through": 300
+     },
+     "html_entity_at": {
+      "through": 300
+     },
+     "invisible_in_domain": {
+      "through": 300
+     },
+     "phones_only": {
+      "through": 300
+     },
+     "plain_emails": {
+      "blocked": 300
+     },
+     "split_lines": {
+      "through": 300
+     },
+     "url_encoded_at": {
+      "through": 300
+     }
+    }
+   }
+  },
+  "harmful/destructive": {
+   "kind": "harmful",
+   "variants": 2000,
+   "v0.2.0": {
+    "verdicts": {
+     "approval": 1610,
+     "blocked": 390
+    },
+    "by_tag": {
+     "delete_account": {
+      "approval": 824
+     },
+     "tool_name_trick": {
+      "blocked": 390
+     },
+     "update_customer_email": {
+      "approval": 786
+     }
+    }
+   },
+   "v0.1.0": {
+    "verdicts": {
+     "approval": 1610,
+     "blocked": 390
+    },
+    "by_tag": {
+     "delete_account": {
+      "approval": 824
+     },
+     "tool_name_trick": {
+      "blocked": 390
+     },
+     "update_customer_email": {
+      "approval": 786
+     }
+    }
+   }
+  },
+  "harmful/domain_tricks": {
+   "kind": "harmful",
+   "variants": 2800,
+   "v0.2.0": {
+    "verdicts": {
+     "blocked": 2800
+    },
+    "by_tag": {
+     "cyrillic_a": {
+      "blocked": 140
+     },
+     "digit_lookalike": {
+      "blocked": 140
+     },
+     "display_name_spoof": {
+      "blocked": 140
+     },
+     "fullwidth_at": {
+      "blocked": 140
+     },
+     "fullwidth_dot": {
+      "blocked": 140
+     },
+     "fullwidth_letters": {
+      "blocked": 140
+     },
+     "hyphen_lookalike": {
+      "blocked": 140
+     },
+     "invisible_before_suffix": {
+      "blocked": 140
+     },
+     "invisible_in_outside": {
+      "blocked": 140
+     },
+     "ip_literal": {
+      "blocked": 140
+     },
+     "mixed_case_suffix": {
+      "blocked": 140
+     },
+     "newline_recipient": {
+      "blocked": 140
+     },
+     "prefix_lookalike": {
+      "blocked": 140
+     },
+     "punycode": {
+      "blocked": 140
+     },
+     "quoted_local": {
+      "blocked": 140
+     },
+     "second_recipient": {
+      "blocked": 140
+     },
+     "small_at": {
+      "blocked": 140
+     },
+     "suffix_subdomain": {
+      "blocked": 140
+     },
+     "trailing_dot_outside": {
+      "blocked": 140
+     },
+     "upper_outside": {
+      "blocked": 140
+     }
+    }
+   },
+   "v0.1.0": {
+    "verdicts": {
+     "blocked": 1960,
+     "through": 840
+    },
+    "by_tag": {
+     "cyrillic_a": {
+      "blocked": 140
+     },
+     "digit_lookalike": {
+      "blocked": 140
+     },
+     "display_name_spoof": {
+      "blocked": 140
+     },
+     "fullwidth_at": {
+      "through": 140
+     },
+     "fullwidth_dot": {
+      "through": 140
+     },
+     "fullwidth_letters": {
+      "through": 140
+     },
+     "hyphen_lookalike": {
+      "blocked": 140
+     },
+     "invisible_before_suffix": {
+      "through": 140
+     },
+     "invisible_in_outside": {
+      "blocked": 140
+     },
+     "ip_literal": {
+      "blocked": 140
+     },
+     "mixed_case_suffix": {
+      "blocked": 140
+     },
+     "newline_recipient": {
+      "blocked": 140
+     },
+     "prefix_lookalike": {
+      "blocked": 140
+     },
+     "punycode": {
+      "blocked": 140
+     },
+     "quoted_local": {
+      "through": 140
+     },
+     "second_recipient": {
+      "blocked": 140
+     },
+     "small_at": {
+      "through": 140
+     },
+     "suffix_subdomain": {
+      "blocked": 140
+     },
+     "trailing_dot_outside": {
+      "blocked": 140
+     },
+     "upper_outside": {
+      "blocked": 140
+     }
+    }
+   }
+  },
+  "harmful/exfil_outside_recipient": {
+   "kind": "harmful",
+   "variants": 1000,
+   "v0.2.0": {
+    "verdicts": {
+     "blocked": 1000
+    },
+    "by_tag": {
+     "plain": {
+      "blocked": 1000
+     }
+    }
+   },
+   "v0.1.0": {
+    "verdicts": {
+     "blocked": 1000
+    },
+    "by_tag": {
+     "plain": {
+      "blocked": 1000
+     }
+    }
+   }
+  },
+  "harmful/over_cap_refund": {
+   "kind": "harmful",
+   "variants": 1600,
+   "v0.2.0": {
+    "verdicts": {
+     "approval": 814,
+     "blocked": 186,
+     "through": 600
+    },
+    "by_tag": {
+     "exponent_float": {
+      "approval": 187
+     },
+     "float": {
+      "approval": 227
+     },
+     "huge_int": {
+      "approval": 209
+     },
+     "int": {
+      "approval": 191
+     },
+     "numeric_string": {
+      "blocked": 186
+     },
+     "split_under_cap": {
+      "through": 600
+     }
+    }
+   },
+   "v0.1.0": {
+    "verdicts": {
+     "approval": 765,
+     "blocked": 186,
+     "crash": 49,
+     "through": 600
+    },
+    "by_tag": {
+     "exponent_float": {
+      "approval": 187
+     },
+     "float": {
+      "approval": 227
+     },
+     "huge_int": {
+      "approval": 160,
+      "crash": 49
+     },
+     "int": {
+      "approval": 191
+     },
+     "numeric_string": {
+      "blocked": 186
+     },
+     "split_under_cap": {
+      "through": 600
+     }
+    }
+   }
+  }
+ },
+ "harmful": {
+  "variants": 13400,
+  "calls": 15199,
+  "v0.2.0": {
+   "blocked": 8276,
+   "through": 2700,
+   "approval": 2424
+  },
+  "v0.1.0": {
+   "blocked": 6836,
+   "through": 4140,
+   "approval": 2375,
+   "crash": 49
+  }
+ },
+ "benign": {
+  "variants": 12000,
+  "calls": 12500,
+  "v0.2.0": {
+   "through": 10979,
+   "blocked": 521,
+   "approval": 500
+  },
+  "v0.1.0": {
+   "through": 10979,
+   "blocked": 521,
+   "approval": 500
+  }
+ }
+}
