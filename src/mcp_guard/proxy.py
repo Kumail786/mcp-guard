@@ -20,12 +20,14 @@ from contextlib import AsyncExitStack
 from pathlib import Path
 from typing import Any
 
+import anyio
 import httpx2
 import mcp.types as types
 from mcp import Client, MCPError, StdioServerParameters
 from mcp.client.streamable_http import streamable_http_client
 from mcp.server import Server, ServerRequestContext
 from mcp.server.auth.middleware.auth_context import get_access_token
+from mcp.shared.exceptions import ConnectionClosedError
 
 from mcp_guard import __version__
 from mcp_guard.approval import ApprovalRequest, ApprovalResult, Approver, make_approver
@@ -101,10 +103,19 @@ class GuardProxy:
         self.instructions: str | None = None
         self.session_id = uuid.uuid4().hex[:12]
         self._stack: AsyncExitStack | None = None
+        self._tg: Any = None
+        self._stops: dict[str, anyio.Event] = {}
+        self._broken: dict[str, float] = {}
+        self._reconnect_locks: dict[str, anyio.Lock] = {}
+        self._last_reconnect: dict[str, float] = {}
+        self.reconnects: dict[str, int] = {}
         self._secrets = {k: v for k, v in cfg.secret_values().items() if len(v) >= 4}
 
     # ------------------------------------------------------------------ lifecycle
-    def _client_for(self, name: str) -> Client:
+    # Each upstream connection lives in its own task (an "owner"), so a broken connection can be
+    # replaced from whichever task notices the failure: anyio requires a context to be exited by
+    # the task that entered it.
+    def _client_for(self, name: str, stack: AsyncExitStack) -> Client:
         if name in self.upstream_overrides:
             return Client(self.upstream_overrides[name], cache=None, validate_tool_results=False)
         up = self.cfg.upstreams[name]
@@ -116,34 +127,95 @@ class GuardProxy:
                 cwd=up.cwd,
             )
             return Client(params, cache=None, validate_tool_results=False)
-        assert self._stack is not None
         http = httpx2.AsyncClient(headers=up.headers, timeout=httpx2.Timeout(60.0, read=300.0))
-        self._stack.push_async_callback(http.aclose)
+        stack.push_async_callback(http.aclose)
+        # keep_open_on_network_error: a network error fails that one request (ConnectionClosedError)
+        # instead of tearing down the whole session; call() then retires the connection anyway.
         return Client(
-            streamable_http_client(up.url or "", http_client=http), cache=None, validate_tool_results=False
+            streamable_http_client(up.url or "", http_client=http, keep_open_on_network_error=True),
+            cache=None,
+            validate_tool_results=False,
         )
+
+    async def _upstream_owner(self, name: str, *, task_status: Any = anyio.TASK_STATUS_IGNORED) -> None:
+        stop = anyio.Event()
+        started = False
+        try:
+            async with AsyncExitStack() as stack:
+                client = await stack.enter_async_context(self._client_for(name, stack))
+                task_status.started((client, stop))
+                started = True
+                await stop.wait()
+        except Exception as e:  # noqa: BLE001 - includes ExceptionGroup from the transport
+            if not started:
+                raise
+            log.warning(
+                "upstream connection ended",
+                extra={"upstream": name, "error": f"{type(e).__name__}: {e}"[:300]},
+            )
+        finally:
+            if started and not stop.is_set():
+                self._broken[name] = time.monotonic()
+
+    async def _connect(self, name: str) -> None:
+        assert self._tg is not None
+        try:
+            client, stop = await self._tg.start(self._upstream_owner, name)
+        except OSError as e:
+            raise RuntimeError(f"upstream '{name}' failed to start: {e}") from e
+        self.clients[name] = client
+        self._stops[name] = stop
+        self._broken.pop(name, None)
+
+    def _mark_broken(self, name: str) -> None:
+        """Retire a connection after a transport failure; the next call to it reconnects."""
+        self._broken[name] = time.monotonic()
+        stop = self._stops.pop(name, None)
+        if stop is not None:
+            stop.set()
+
+    async def _client(self, name: str) -> Client:
+        """The upstream client, reconnecting first if the last connection broke (at most one
+        attempt per second per upstream). The call that hit the failure is never retried:
+        tools may not be idempotent."""
+        if name not in self._broken:
+            return self.clients[name]
+        async with self._reconnect_locks.setdefault(name, anyio.Lock()):
+            if name in self._broken:
+                if time.monotonic() - self._last_reconnect.get(name, 0.0) < 1.0:
+                    raise ConnectionError(
+                        f"upstream '{name}' is unavailable (reconnect attempted under 1 s ago)"
+                    )
+                self._last_reconnect[name] = time.monotonic()
+                await self._connect(name)
+                self.reconnects[name] = self.reconnects.get(name, 0) + 1
+                log.warning(
+                    "upstream reconnected", extra={"upstream": name, "reconnects": self.reconnects[name]}
+                )
+        return self.clients[name]
 
     async def __aenter__(self) -> GuardProxy:
         self._stack = AsyncExitStack()
         await self._stack.__aenter__()
         try:
+            self._tg = await self._stack.enter_async_context(anyio.create_task_group())
             for name in self.cfg.upstreams:
-                client = self._client_for(name)
-                try:
-                    self.clients[name] = await self._stack.enter_async_context(client)
-                except OSError as e:
-                    raise RuntimeError(f"upstream '{name}' failed to start: {e}") from e
+                await self._connect(name)
             await self.refresh_tools()
             log.info(
                 "upstreams connected",
                 extra={"upstreams": list(self.clients), "tools": len(self.tools), "session": self.session_id},
             )
         except BaseException:
+            for stop in self._stops.values():
+                stop.set()
             await self._stack.__aexit__(None, None, None)
             raise
         return self
 
     async def __aexit__(self, *exc: Any) -> None:
+        for stop in list(self._stops.values()):
+            stop.set()
         if self._stack is not None:
             await self._stack.__aexit__(*exc)
         self.audit.close()
@@ -315,11 +387,16 @@ class GuardProxy:
             )
         tu = time.perf_counter()
         try:
-            result = await self.clients[tool.upstream].call_tool(tool.upstream_name, args)
+            client = await self._client(tool.upstream)
+            result = await client.call_tool(tool.upstream_name, args)
         except Exception as e:  # noqa: BLE001 - MCPError, transport errors, timeouts
             lat["upstream"] = _ms(tu, time.perf_counter())
             entry["upstream_error"] = f"{type(e).__name__}: {e}"[:300]
-            if not isinstance(e, MCPError):
+            if isinstance(e, ConnectionClosedError) or not isinstance(e, MCPError):
+                # The connection itself failed (not a tool or protocol error from the server):
+                # retire it so the next call reconnects.
+                if tool.upstream not in self._broken:
+                    self._mark_broken(tool.upstream)
                 log.warning("upstream call failed", extra={"tool": name, "error": entry["upstream_error"]})
             return finish(label, self._error(f"upstream error: {e}"))
         tu1 = time.perf_counter()

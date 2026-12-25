@@ -30,7 +30,6 @@ import statistics
 import subprocess
 import sys
 import time
-from contextlib import AsyncExitStack
 from pathlib import Path
 
 import anyio
@@ -140,6 +139,20 @@ def footprint_kb(pid: int) -> dict | None:
     return {"mem_kb": _kb(parts[1]), "cmprs_kb": _kb(parts[2])}
 
 
+def time_wait_sockets() -> int:
+    out = subprocess.run(["netstat", "-an", "-p", "tcp"], capture_output=True, text=True).stdout
+    return sum(1 for line in out.splitlines() if "TIME_WAIT" in line)
+
+
+def guard_log_count(path: Path, msg: str) -> int:
+    n = 0
+    with path.open() as f:
+        for line in f:
+            if f'"msg": "{msg}"' in line:
+                n += 1
+    return n
+
+
 def open_fds(pid: int) -> int | None:
     out = subprocess.run(["lsof", "-p", str(pid)], capture_output=True, text=True).stdout
     n = len(out.splitlines())
@@ -195,17 +208,30 @@ async def soak(duration: float, sessions_n: int, dashboards: int, rate: float, l
 
     lat = array.array("I")
     per_min: dict[int, list[int]] = {}
-    counts = {"calls": 0, "ok_expected": 0, "refused_expected": 0, "unexpected": 0, "exceptions": 0}
+    counts = {
+        "calls": 0,
+        "ok_expected": 0,
+        "refused_expected": 0,
+        "unexpected": 0,
+        "exceptions": 0,
+        "session_failures": 0,
+        "session_reopens": 0,
+    }
+    session_failures: list[str] = []
+    monitor_f = (OUT / "monitor.jsonl").open("w")
     by_tool: dict[str, int] = {}
     unexpected_examples: list[str] = []
     mem: list[dict] = []
     t_start = time.time()
     stop = [False]
 
+    rngs = [random.Random(1000 + i) for i in range(sessions_n)]
+
     async def client_loop(i: int, caller: str, s: Client):
-        rng = random.Random(1000 + i)
+        rng = rngs[i]
         interval = 1.0 / rate
         nxt = time.perf_counter()
+        consecutive_exc = 0
         while not stop[0]:
             nxt += interval
             delay = nxt - time.perf_counter()
@@ -230,9 +256,14 @@ async def soak(duration: float, sessions_n: int, dashboards: int, rate: float, l
             if exc:
                 counts["exceptions"] += 1
                 counts["unexpected"] += 1
+                consecutive_exc += 1
                 if len(unexpected_examples) < 20:
-                    unexpected_examples.append(f"{tool}: {exc}")
-            elif good:
+                    unexpected_examples.append(f"{now()} {tool}: {exc}")
+                if consecutive_exc >= 3:
+                    return  # the session looks dead: let the runner open a new one
+                continue
+            consecutive_exc = 0
+            if good:
                 counts["ok_expected" if expected == "ok" else "refused_expected"] += 1
             else:
                 counts["unexpected"] += 1
@@ -256,10 +287,15 @@ async def soak(duration: float, sessions_n: int, dashboards: int, rate: float, l
             if fp:
                 row["guard_footprint_kb"] = fp["mem_kb"]
                 row["guard_compressed_kb"] = fp["cmprs_kb"]
-            if time.time() - last_fd > 300:
+            if time.time() - last_fd > 60:
                 row["guard_fds"] = open_fds(guard.pid)
+                row["upstream_fds"] = open_fds(upstream.pid)
+                row["tcp_time_wait"] = time_wait_sockets()
+                row["counts"] = dict(counts)
                 last_fd = time.time()
             mem.append(row)
+            monitor_f.write(json.dumps(row) + "\n")
+            monitor_f.flush()
             await anyio.to_thread.run_sync(wait_for_ac, log)
             if int(t) % 600 < 10:
                 m = int(t // 60)
@@ -269,27 +305,58 @@ async def soak(duration: float, sessions_n: int, dashboards: int, rate: float, l
                 )
             await anyio.sleep(10)
 
-    async with AsyncExitStack() as stack:
-        sessions = []
-        for i in range(sessions_n):
-            caller = "dashboard" if i < dashboards else "agent"
-            http = httpx2.AsyncClient(timeout=60, headers={"Authorization": f"Bearer {TOKENS[caller]}"})
-            stack.push_async_callback(http.aclose)
-            c = await stack.enter_async_context(
-                Client(
-                    streamable_http_client(f"http://127.0.0.1:{p_guard}/mcp", http_client=http),
-                    cache=None,
-                    validate_tool_results=False,
+    async def session_runner(i: int, caller: str):
+        while not stop[0]:
+            try:
+                http = httpx2.AsyncClient(timeout=60, headers={"Authorization": f"Bearer {TOKENS[caller]}"})
+                async with (
+                    http,
+                    Client(
+                        streamable_http_client(
+                            f"http://127.0.0.1:{p_guard}/mcp",
+                            http_client=http,
+                            keep_open_on_network_error=True,
+                        ),
+                        cache=None,
+                        validate_tool_results=False,
+                    ) as c,
+                ):
+                    await c.list_tools()
+                    await client_loop(i, caller, c)
+            except Exception as e:  # noqa: BLE001 - includes ExceptionGroup from the transport
+                counts["session_failures"] += 1
+                if len(session_failures) < 50:
+                    session_failures.append(f"{now()} session {i}: {type(e).__name__}: {e}"[:300])
+            if not stop[0]:
+                counts["session_reopens"] += 1
+                await anyio.sleep(1)
+
+    async def checkpoint():
+        while not stop[0]:
+            await anyio.sleep(600)
+            (OUT / "checkpoint.json").write_text(
+                json.dumps(
+                    {
+                        "t": round(time.time() - t_start, 1),
+                        "counts": counts,
+                        "by_tool": by_tool,
+                        "unexpected_examples": unexpected_examples,
+                        "session_failures": session_failures,
+                        "guard_upstream_reconnects": guard_log_count(
+                            work / "guard_stderr.log", "upstream reconnected"
+                        ),
+                    }
                 )
             )
-            await c.list_tools()
-            sessions.append((caller, c))
-        async with anyio.create_task_group() as tg:
-            tg.start_soon(monitor)
-            for i, (caller, c) in enumerate(sessions):
-                tg.start_soon(client_loop, i, caller, c)
-            await anyio.sleep(duration)
-            stop[0] = True
+
+    async with anyio.create_task_group() as tg:
+        tg.start_soon(monitor)
+        tg.start_soon(checkpoint)
+        for i in range(sessions_n):
+            tg.start_soon(session_runner, i, "dashboard" if i < dashboards else "agent")
+        await anyio.sleep(duration)
+        stop[0] = True
+        tg.cancel_scope.cancel()
     wall = time.time() - t_start
     guard_alive = guard.poll() is None
     guard.terminate()
@@ -315,6 +382,8 @@ async def soak(duration: float, sessions_n: int, dashboards: int, rate: float, l
             **{k: quantile_sorted(s, p) / 1e6 for k, p in PCTS},
         },
         "unexpected_examples": unexpected_examples,
+        "session_failures": session_failures,
+        "guard_upstream_reconnects": guard_log_count(work / "guard_stderr.log", "upstream reconnected"),
         "guard_alive_at_end": guard_alive,
         "memory_samples": mem,
         "guard_rss_trend": slope_per_hour([(m["t"], m["guard_rss_kb"]) for m in mem], 600),

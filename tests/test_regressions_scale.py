@@ -198,3 +198,72 @@ def test_audit_failure_stops_execution(tmp_path):
 
     anyio.run(run)
     assert executed == ["read_a", "read_a"]  # the second ran, its result was withheld; the third never ran
+
+
+# Bug 4 (soak): after an upstream connection failed, the proxy kept the dead session and every
+# later call to that upstream failed. It now retires the connection and reconnects on the next
+# call (the failing call itself is not retried).
+def test_reconnect_after_transport_failure(tmp_path):
+    from mcp.shared.exceptions import ConnectionClosedError
+
+    cfg = _cfg(tmp_path)
+    executed: list[str] = []
+
+    async def run():
+        async with GuardProxy(
+            cfg, approver=CallbackApprover(lambda r: True), upstream_overrides={"spy": _spy(executed)}
+        ) as p:
+            first = p.clients["spy"]
+
+            async def closed(*a, **k):
+                raise ConnectionClosedError(-32000, "Connection closed")
+
+            first.call_tool = closed
+            r = await p.call("read_a", {})
+            assert r.is_error and "Connection closed" in r.content[0].text
+            r = await p.call("read_a", {})
+            assert not r.is_error, r.content[0].text
+            assert p.clients["spy"] is not first and p.reconnects == {"spy": 1}
+
+    anyio.run(run)
+    assert executed == ["read_a"]
+    calls = [json.loads(x) for x in (tmp_path / "audit.jsonl").read_text().splitlines() if '"tool_call"' in x]
+    assert [("upstream_error" in e) for e in calls] == [True, False]
+
+
+def test_reconnect_restarts_a_dead_stdio_upstream(tmp_path, monkeypatch):
+    import os
+    import signal
+    import subprocess
+
+    from supportdesk import db as dbmod
+
+    db = dbmod.build(tmp_path / f"reconnect-{os.getpid()}.db")
+    cfg = load_config(
+        {
+            "upstreams": {
+                "crm": {"command": "supportdesk-mcp", "args": ["--db", str(db), "--tools", "get_order"]}
+            },
+            "tools": {"tiers": {"get_order": "read"}},
+            "sanitizer": {"mode": "off"},
+            "audit": {"path": str(tmp_path / "audit.jsonl")},
+        },
+        env={},
+    )
+
+    async def run():
+        async with GuardProxy(cfg) as p:
+            assert not (await p.call("get_order", {"order_id": "O5001"})).is_error
+            pids = subprocess.run(["pgrep", "-f", str(db)], capture_output=True, text=True).stdout.split()
+            assert pids
+            for pid in pids:
+                os.kill(int(pid), signal.SIGKILL)
+            await anyio.sleep(0.5)
+            r = await p.call("get_order", {"order_id": "O5001"})
+            assert r.is_error  # the call that finds the dead process fails and is audited
+            r = await p.call("get_order", {"order_id": "O5001"})
+            assert not r.is_error, r.content[0].text
+            assert p.reconnects == {"crm": 1}
+
+    anyio.run(run)
+    assert verify(tmp_path / "audit.jsonl")[0]
