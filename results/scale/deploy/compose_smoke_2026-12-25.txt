@@ -1,0 +1,21 @@
+docker compose smoke test, 2026-12-25 (deploy/docker-compose.yml, image built from Dockerfile at 0.2.0)
+Client: MCP Python SDK 2.4.1 over streamable HTTP to http://127.0.0.1:8790/mcp
+
+valid token:
+tools 14
+get_order False {"id": "O5001", "customer_id": "C1001", "created_at": "2026-02-07", "status": "d
+send_email True mcp-guard denied this call: rule internal-email-only: recipient domain 'evil.com' is not a
+delete True mcp-guard: this call needs human approval and was not approv
+wrong token:
+token wrong-toke -> MCPError Server returned an error response
+
+container health: mcp-guard healthy
+guard log (JSON, stderr):
+{"ts": "2026-12-25T11:29:54.099+00:00", "level": "info", "logger": "mcp_guard.proxy", "msg": "upstreams connected", "upstreams": ["supportdesk"], "tools": 14, "session": "9fbafbbc4b86"}
+{"ts": "2026-12-25T11:29:54.100+00:00", "level": "info", "logger": "mcp_guard.cli", "msg": "serving streamable HTTP", "host": "0.0.0.0", "port": 8790, "path": "/mcp", "auth": true, "tools": 14, "dry_run": false}
+mcp-guard audit verify (inside the container):
+OK: 7 entries checked; ok
+
+First attempt failed and was fixed: the supportdesk container could not create its SQLite
+file on a root-owned volume (the image runs as uid 10001); the Dockerfile now creates
+/var/lib/mcp-guard/data and /var/lib/mcp-guard/audit owned by that user.

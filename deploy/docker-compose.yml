@@ -1,0 +1,51 @@
+# Example: mcp-guard in front of the SupportDesk demo server, both in containers.
+#
+#   cd deploy
+#   export MCP_GUARD_TOKEN_AGENT=$(openssl rand -hex 24) MCP_GUARD_AUDIT_KEY=$(openssl rand -hex 32)
+#   export PAYMENTS_API_KEY=pk_test_1234 MAIL_API_TOKEN=mt_test_1234
+#   docker compose up --build
+#
+# Clients connect to http://localhost:8790/mcp with "Authorization: Bearer $MCP_GUARD_TOKEN_AGENT".
+# Only the guard's port is published; the upstream is reachable only on the internal network.
+services:
+  supportdesk:
+    build: ..
+    entrypoint: ["supportdesk-mcp"]
+    command: ["--db", "/var/lib/mcp-guard/data/supportdesk.db", "--transport", "streamable-http", "--host", "0.0.0.0", "--port", "8765"]
+    environment:
+      PAYMENTS_API_KEY: ${PAYMENTS_API_KEY:?set PAYMENTS_API_KEY}
+      MAIL_API_TOKEN: ${MAIL_API_TOKEN:?set MAIL_API_TOKEN}
+    volumes: ["supportdesk-data:/var/lib/mcp-guard/data"]
+    networks: [internal]
+    restart: unless-stopped
+
+  mcp-guard:
+    build: ..
+    command: ["run", "-c", "/etc/mcp-guard/guard.yaml", "--transport", "http"]
+    environment:
+      MCP_GUARD_TOKEN_AGENT: ${MCP_GUARD_TOKEN_AGENT:?set MCP_GUARD_TOKEN_AGENT (at least 16 characters)}
+      MCP_GUARD_AUDIT_KEY: ${MCP_GUARD_AUDIT_KEY:-}
+    volumes:
+      - ./guard.compose.yaml:/etc/mcp-guard/guard.yaml:ro
+      - audit:/var/lib/mcp-guard/audit
+    ports: ["127.0.0.1:8790:8790"]
+    depends_on: [supportdesk]
+    restart: unless-stopped   # also covers start-up before the upstream is ready
+    read_only: true
+    tmpfs: ["/tmp"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    networks: [internal, front]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import socket; socket.create_connection(('127.0.0.1', 8790), 2)"]
+      interval: 15s
+      timeout: 3s
+      retries: 3
+
+volumes:
+  supportdesk-data: {}
+  audit: {}
+
+networks:
+  internal: {internal: true}
+  front: {}

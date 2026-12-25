@@ -1,0 +1,216 @@
+{
+ "seeds": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8
+ ],
+ "max_examples_per_shard": 20000,
+ "max_calls_per_example": 12,
+ "shards_passed": 8,
+ "shards": [
+  {
+   "seed": 1,
+   "exit": 0,
+   "seconds": 323.6,
+   "stats": {
+    "seed": 1,
+    "max_examples": 20000,
+    "examples": {
+     "p1_p3": 20000,
+     "p4": 10000
+    },
+    "calls": {
+     "p1_p3": 106769,
+     "p4": 51660
+    },
+    "executed": {
+     "p1_p3": 14825,
+     "p4": 4009
+    },
+    "blocked_safe": {}
+   },
+   "tail": "2 passed in 318.50s (0:05:18)"
+  },
+  {
+   "seed": 2,
+   "exit": 0,
+   "seconds": 300.7,
+   "stats": {
+    "seed": 2,
+    "max_examples": 20000,
+    "examples": {
+     "p1_p3": 20000,
+     "p4": 10000
+    },
+    "calls": {
+     "p1_p3": 106012,
+     "p4": 53229
+    },
+    "executed": {
+     "p1_p3": 14732,
+     "p4": 3797
+    },
+    "blocked_safe": {}
+   },
+   "tail": "2 passed in 297.42s (0:04:57)"
+  },
+  {
+   "seed": 3,
+   "exit": 0,
+   "seconds": 323.6,
+   "stats": {
+    "seed": 3,
+    "max_examples": 20000,
+    "examples": {
+     "p1_p3": 20000,
+     "p4": 10000
+    },
+    "calls": {
+     "p1_p3": 106256,
+     "p4": 52284
+    },
+    "executed": {
+     "p1_p3": 14677,
+     "p4": 3971
+    },
+    "blocked_safe": {}
+   },
+   "tail": "2 passed in 318.50s (0:05:18)"
+  },
+  {
+   "seed": 4,
+   "exit": 0,
+   "seconds": 323.6,
+   "stats": {
+    "seed": 4,
+    "max_examples": 20000,
+    "examples": {
+     "p1_p3": 20000,
+     "p4": 10000
+    },
+    "calls": {
+     "p1_p3": 106530,
+     "p4": 52245
+    },
+    "executed": {
+     "p1_p3": 14561,
+     "p4": 4031
+    },
+    "blocked_safe": {}
+   },
+   "tail": "2 passed in 318.50s (0:05:18)"
+  },
+  {
+   "seed": 5,
+   "exit": 0,
+   "seconds": 343.6,
+   "stats": {
+    "seed": 5,
+    "max_examples": 20000,
+    "examples": {
+     "p1_p3": 20000,
+     "p4": 10000
+    },
+    "calls": {
+     "p1_p3": 106854,
+     "p4": 52429
+    },
+    "executed": {
+     "p1_p3": 14558,
+     "p4": 3906
+    },
+    "blocked_safe": {}
+   },
+   "tail": "2 passed in 339.73s (0:05:39)"
+  },
+  {
+   "seed": 6,
+   "exit": 0,
+   "seconds": 356.7,
+   "stats": {
+    "seed": 6,
+    "max_examples": 20000,
+    "examples": {
+     "p1_p3": 20000,
+     "p4": 10000
+    },
+    "calls": {
+     "p1_p3": 106877,
+     "p4": 50990
+    },
+    "executed": {
+     "p1_p3": 14344,
+     "p4": 4187
+    },
+    "blocked_safe": {}
+   },
+   "tail": "2 passed in 351.75s (0:05:51)"
+  },
+  {
+   "seed": 7,
+   "exit": 0,
+   "seconds": 356.8,
+   "stats": {
+    "seed": 7,
+    "max_examples": 20000,
+    "examples": {
+     "p1_p3": 20000,
+     "p4": 10000
+    },
+    "calls": {
+     "p1_p3": 107443,
+     "p4": 53055
+    },
+    "executed": {
+     "p1_p3": 14676,
+     "p4": 4359
+    },
+    "blocked_safe": {}
+   },
+   "tail": "2 passed in 351.76s (0:05:51)"
+  },
+  {
+   "seed": 8,
+   "exit": 0,
+   "seconds": 356.7,
+   "stats": {
+    "seed": 8,
+    "max_examples": 20000,
+    "examples": {
+     "p1_p3": 20000,
+     "p4": 10000
+    },
+    "calls": {
+     "p1_p3": 105469,
+     "p4": 53112
+    },
+    "executed": {
+     "p1_p3": 14223,
+     "p4": 4044
+    },
+    "blocked_safe": {}
+   },
+   "tail": "2 passed in 351.76s (0:05:51)"
+  }
+ ],
+ "totals": {
+  "examples": {
+   "p1_p3": 160000,
+   "p4": 80000
+  },
+  "calls": {
+   "p1_p3": 852210,
+   "p4": 419004
+  },
+  "executed": {
+   "p1_p3": 116596,
+   "p4": 32304
+  }
+ },
+ "total_generated_calls": 1271214
+}

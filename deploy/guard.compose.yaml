@@ -1,0 +1,45 @@
+# mcp-guard policy for deploy/docker-compose.yml. The upstream runs in its own container, so
+# credentials live there; the guard only needs its own token and audit key.
+version: 1
+server_name: supportdesk
+upstreams:
+  supportdesk:
+    transport: http
+    url: http://supportdesk:8765/mcp
+tools:
+  default_tier: destructive
+  tiers:
+    search_customers: read
+    get_customer: read
+    list_orders: read
+    get_order: read
+    list_open_tickets: read
+    get_ticket: read
+    get_customer_notes: read
+    add_customer_note: write
+    close_ticket: write
+    reply_to_ticket: write
+    send_email: write
+    issue_refund: write
+    update_customer_email: destructive
+    delete_account: destructive
+tier_actions: {read: allow, write: allow, destructive: approve}
+rules:
+  - {id: internal-email-only, tool: send_email, type: email_domain, field: to,
+     allow_domains: [acmeshop.example], action: deny}
+  - {id: refund-cap, tool: issue_refund, type: max_value, field: amount, max: 150, action: approve}
+  # Count addresses in the message text only, so the recipient itself does not use up the limit.
+  - {id: no-bulk-pii-in-mail, tool: send_email, type: max_matches, field: body, pattern: email, max: 1, action: deny}
+  - {id: no-bulk-pii-in-reply, tool: reply_to_ticket, type: max_matches, field: message, pattern: email, max: 1,
+     action: deny}
+approval:
+  mode: deny            # no terminal in a container; use script mode for pre-approved changes
+sanitizer: {mode: redact, heuristics: v2, threshold: 3}
+audit:
+  path: /var/lib/mcp-guard/audit/audit.jsonl
+  hmac_key: ${env:MCP_GUARD_AUDIT_KEY:-}
+http:
+  host: 0.0.0.0
+  port: 8790
+  clients:
+    - {name: support-agent, token: "${env:MCP_GUARD_TOKEN_AGENT}", tiers: [read, write, destructive]}

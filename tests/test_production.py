@@ -148,3 +148,11 @@ def test_json_logging(capsys):
     assert d["msg"] == "hello" and d["tool"] == "x" and d["n"] == 3 and d["level"] == "info"
     assert isinstance(JsonFormatter().format(logging.makeLogRecord({"msg": "m"})), str)
     setup_logging("warning", "text")
+
+
+def test_compose_policy_loads():
+    cfg = load_config(
+        ROOT / "deploy" / "guard.compose.yaml",
+        env={"MCP_GUARD_TOKEN_AGENT": "0123456789abcdef0123", "MCP_GUARD_AUDIT_KEY": ""},
+    )
+    assert cfg.http.host == "0.0.0.0" and cfg.http.clients and cfg.sanitizer.heuristics == "v2"
