@@ -1,0 +1,23 @@
+2026-12-25T11:56:26+00:00 cpu lock acquired (mcp-guard overhead_scale) after 0 s
+2026-12-25T11:56:26+00:00 latency phase stdio: 1000000 calls per condition
+2026-12-25T12:48:55+00:00 stdio: verifying audit log (729 MB)
+2026-12-25T12:49:14+00:00 latency phase http: 1000000 calls per condition
+2026-12-25T12:58:54+00:00 on battery: pausing until the charger is plugged in
+2026-12-25T13:20:40+00:00 http: 400000/1000000 per condition, errors {'direct': 0, 'guard': 0}
+2026-12-25T13:24:52+00:00 on battery: pausing until the charger is plugged in
+2026-12-25T14:00:53+00:00 http: 900000/1000000 per condition, errors {'direct': 0, 'guard': 0}
+2026-12-25T14:08:37+00:00 http: verifying audit log (1038 MB)
+2026-12-25T14:10:12+00:00 tp stdio direct C=1: 1070 calls/s, errors 0
+2026-12-25T14:11:19+00:00 tp stdio guard C=1: 513 calls/s, errors 0
+2026-12-25T14:12:26+00:00 tp stdio direct C=8: 1760 calls/s, errors 0
+2026-12-25T14:13:34+00:00 tp stdio guard C=8: 1106 calls/s, errors 0
+2026-12-25T14:14:41+00:00 tp stdio direct C=32: 1707 calls/s, errors 0
+2026-12-25T14:15:49+00:00 tp stdio guard C=32: 1144 calls/s, errors 0
+2026-12-25T14:16:55+00:00 tp http direct C=1: 744 calls/s, errors 0
+2026-12-25T14:18:01+00:00 tp http guard C=1: 359 calls/s, errors 0
+2026-12-25T14:19:07+00:00 tp http direct C=8: 1354 calls/s, errors 0
+2026-12-25T14:20:13+00:00 tp http guard C=8: 739 calls/s, errors 0
+2026-12-25T14:21:21+00:00 tp http direct C=32: 1356 calls/s, errors 0
+2026-12-25T14:22:27+00:00 tp http guard C=32: 778 calls/s, errors 0
+2026-12-25T14:22:27+00:00 cpu lock released (mcp-guard overhead_scale)
+2026-12-25T14:22:28+00:00 done

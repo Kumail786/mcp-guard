@@ -73,6 +73,11 @@ async def test_http_tokens_and_scopes(make_cfg, upstreams):
                 "tok-support-0002", "issue_refund", {"order_id": "O5001", "amount": 1, "reason": "x"}
             )
             assert not r.is_error
+            # One session, many calls: header validation must not run tools/list per call.
+            http = httpx2.AsyncClient(headers={"Authorization": "Bearer tok-support-0002"})
+            async with http, Client(streamable_http_client(url, http_client=http), cache=None) as c:
+                for _ in range(5):
+                    assert not (await c.call_tool("get_order", {"order_id": "O5001"})).is_error
             uv.should_exit = True
 
     import json
@@ -80,4 +85,7 @@ async def test_http_tokens_and_scopes(make_cfg, upstreams):
 
     entries = [json.loads(x) for x in Path(cfg.audit.path).read_text().splitlines()]
     principals = [e["principal"] for e in entries if e["event"] == "tool_call"]
-    assert principals == ["dashboard", "dashboard", "support-bot"]
+    assert principals == ["dashboard", "dashboard", "support-bot"] + ["support-bot"] * 5
+    # Regression (scale-up): the SDK validated Mcp-Param-* headers by calling the tools/list
+    # handler on every tools/call, which doubled the audit log and the work per call.
+    assert sum(e["event"] == "list_tools" for e in entries) <= 4

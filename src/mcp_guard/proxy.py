@@ -393,10 +393,17 @@ class GuardProxy:
             principal, tiers = proxy.principal_from_request()
             return await proxy.call(params.name, params.arguments, principal=principal, principal_tiers=tiers)
 
+        def tool_input_schema(name: str) -> dict[str, Any] | None:
+            # Lets the SDK validate Mcp-Param-* headers on streamable HTTP without running the
+            # tools/list handler (and writing a list_tools audit entry) on every tools/call.
+            d = proxy.tool_defs.get(name)
+            return dict(d.input_schema) if d is not None and proxy.policy.is_listed(name) else None
+
         return Server(
             self.cfg.server_name,
             version=__version__,
             instructions=self.instructions,
+            get_tool_input_schema=tool_input_schema,
             on_list_tools=on_list_tools,
             on_call_tool=on_call_tool,
         )
